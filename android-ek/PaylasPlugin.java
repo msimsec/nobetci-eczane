@@ -50,6 +50,11 @@ public class PaylasPlugin extends Plugin {
         }
         try {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+            // Harita uygulaması yoksa boş seçim penceresi açılmasın: uygulama Google Haritalar bağlantısına düşer.
+            if (i.resolveActivity(getContext().getPackageManager()) == null) {
+                call.reject("harita uygulaması yok");
+                return;
+            }
             getActivity().startActivity(Intent.createChooser(i, "Harita uygulaması"));
             call.resolve();
         } catch (Exception e) {

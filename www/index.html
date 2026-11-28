@@ -44,7 +44,7 @@
     --danger-soft:rgba(208,86,76,0.14);
     --hero:#1B7F5A;
     --hero-text:#FFFFFF;
-    --hero-soft:rgba(255,255,255,0.78);
+    --hero-soft:rgba(255,255,255,0.92);
     --shadow:0 2px 10px rgba(0,0,0,0.25);
     --radius:16px;
     color-scheme:dark;
@@ -117,7 +117,7 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;
   }
   .hero .h-count b{font-size:22px;font-weight:800;}
-  .hero .h-count span{font-size:10.5px;color:var(--hero-soft);}
+  .hero .h-count span{font-size:11.5px;color:var(--hero-text);}
 
   .card{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);}
   .card h3{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--accent-text);}
@@ -188,7 +188,7 @@
   .result.warn{border-color:var(--amber);background:var(--amber-soft);}
   .result .r-text{flex:1;min-width:0;font-size:14px;}
   .result .r-text b{font-weight:700;}
-  .result .r-btn{border:0;background:transparent;color:var(--text);width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;}
+  .result .r-btn{border:0;background:transparent;color:var(--text);width:44px;height:44px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;}
   .result .r-btn svg{width:20px;height:20px;}
   /* Okuma sürerken hoparlör yerine durdur karesi görünür */
   #speakBtn .i-stop{display:none;}
@@ -198,11 +198,11 @@
 
   .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px;}
   .list-head h2{margin:0;font-size:15px;font-weight:700;color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .sort-btn{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);font-size:12.5px;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:6px;}
+  .sort-btn{flex:none;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);font-size:12.5px;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:6px;}
   .sort-btn svg{width:14px;height:14px;}
   .sort-btn.on{background:var(--accent-soft);border-color:var(--green);color:var(--accent-text);}
   .day-seg{margin-bottom:12px;}
-  .day-seg .seg button{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .day-seg .seg button{font-size:13px;height:auto;min-height:40px;padding:4px 6px;line-height:1.25;}
 
   .ph{
     background:var(--panel);border:1px solid var(--border);border-left:5px solid var(--green);
@@ -228,7 +228,8 @@
   .ph .p-act{display:grid;grid-template-columns:1fr 1fr 46px;gap:8px;margin-top:12px;}
   .ph .p-act button.share{height:46px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;}
   .ph .p-act button.share:active{filter:brightness(0.93);}
-  .ph .p-rep{display:block;margin-top:10px;font-size:12.5px;color:var(--text-soft);text-align:right;}
+  .ph .p-rep{display:block;width:max-content;margin:8px 0 -8px auto;padding:12px 0 10px 16px;font-size:12.5px;color:var(--text-soft);text-align:right;}
+  #searchInput{scroll-margin-top:14px;}
   .ph .p-act a{
     height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;
     text-decoration:none;font-weight:700;font-size:14.5px;border:1px solid var(--border);background:var(--card);color:var(--text);
@@ -274,7 +275,7 @@
   .set-row .s-t{font-weight:600;font-size:14.5px;}
   .set-row .s-s{font-size:12.5px;color:var(--text-soft);margin-top:2px;}
   .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:4px;}
-  .seg button{border:0;background:transparent;height:40px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--text-soft);padding:0 6px;}
+  .seg button{border:0;background:transparent;min-height:40px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--text-soft);padding:0 6px;}
   .seg button.sel{background:var(--green);color:#fff;}
   .sw{position:relative;width:52px;height:30px;flex:none;}
   .sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1;}
@@ -345,7 +346,6 @@
     background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:30;max-width:88vw;text-align:center;
   }
   @media (max-width:360px){
-    .pick{grid-template-columns:1fr;}
     .hero .h-date{font-size:17px;}
   }
 </style>
@@ -572,7 +572,7 @@
     <!-- Gizlilik (Görev & Not'taki düzen: verilen sözler + izinler). Metin uygulamanın gerçek davranışını anlatır;
          yeni izin, ağ isteği ya da dışa veri gönderen özellik eklenirse burası ve site-ankaraeczane/gizlilik.html birlikte güncellenir. -->
     <div class="card" id="privCard">
-      <h3>🛡️ Gizlilik</h3>
+      <h3><span aria-hidden="true">🛡️</span> Gizlilik</h3>
       <p class="pv-lead">Gizliliğiniz bizim için önemli. Bu uygulama eczane bulmanız için var; sizinle ilgili hiçbir şeyi bilmesi gerekmiyor.</p>
       <h4 class="pv-h">Size verdiğimiz sözler</h4>
       <ul class="pv-list">
@@ -585,7 +585,7 @@
       <h4 class="pv-h">İzinler ve telefonun servisleri</h4>
       <ul class="pv-list">
         <li><span class="pv-ic" aria-hidden="true">📍</span><div><b>Konum</b><small>Yalnız “Konumuma en yakın” ya da “Yakına göre” düğmesine basarsanız istenir. Konum bu telefonda mesafe hesabı için o an kullanılır; saklanmaz, hiçbir yere gönderilmez. Düğmeleri Ayarlar → Konum'dan kapatabilirsiniz.</small></div></li>
-        <li><span class="pv-ic" aria-hidden="true">🌐</span><div><b>İnternet</b><small>Nöbet listesi Ankara Eczacı Odası'nın sitesinden (aeo.org.tr) alınır; her sitede olduğu gibi IP adresiniz o sunucuda görülebilir. “Bulunamazsa en yakını göster” açıkken aradığınız yer adı koordinat için OpenStreetMap'e (Nominatim) gönderilir; konumunuz gönderilmez.</small></div></li>
+        <li><span class="pv-ic" aria-hidden="true">🌐</span><div><b>İnternet</b><small>Nöbet listesi Ankara Eczacı Odası'nın sitesinden (aeo.org.tr) alınır; her sitede olduğu gibi IP adresiniz o sunucuda görülebilir. “Bulunamazsa en yakını göster” açıkken aradığınız yer adı koordinat için OpenStreetMap'e (Nominatim) gönderilir (IP adresiniz orada da görülebilir); konumunuz gönderilmez.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🎤</span><div><b>Sesli arama</b><small>Uygulama mikrofon izni istemez; telefonun ses tanıma penceresi açılır ve konuşmanız o servise (çoğu telefonda Google) gider. Uygulamaya yalnız yazıya çevrilmiş metin gelir.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🗺️</span><div><b>Ara, Yol tarifi, Paylaş</b><small>Telefonunuzdaki başka bir uygulamayı açar (telefon, harita, mesajlaşma). Oraya eczanenin adı, adresi, telefonu ve konumu gider.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">📱</span><div><b>Telefonda saklananlar</b><small>Seçtiğiniz şehir ve ilçe, ayarlarınız ve son alınan nöbet listesi. Başka bir şey saklanmaz.</small></div></li>
@@ -596,7 +596,7 @@
 
     <!-- Geri bildirim: telefonun e-posta uygulaması açılır; alıcı SUPPORT_EMAIL. Adres boşken kart görünmez. -->
     <div class="card" id="fbCard" hidden>
-      <h3>💬 Geri bildirim</h3>
+      <h3><span aria-hidden="true">💬</span> Geri bildirim</h3>
       <p class="pv-lead">Bir hata mı buldunuz, ya da bir fikriniz mi var? Yazın, okuyalım. Her mesaj uygulamayı daha iyi yapıyor.</p>
       <ul class="pv-list pv-act" style="margin-top:12px">
         <li><a id="fbBug"><span class="pv-ic" aria-hidden="true">🐞</span><div><b>Hata bildir</b><small>Ne yaparken ne oldu? Ekran görüntüsünü e-postaya ekleyebilirsiniz.</small></div><span class="pv-ch" aria-hidden="true">›</span></a></li>
@@ -608,6 +608,7 @@
     <div class="card about" id="aboutCard">
       <h3>Hakkında</h3>
       <p id="aboutSrc"></p>
+      <p>Yer adından konum bulma: © OpenStreetMap katkıcıları (Nominatim).</p>
       <p id="aboutUpdated"><b>Son güncelleme:</b> —</p>
       <p>Nöbet listesi son anda değişebilir. Gitmeden önce eczaneyi arayın. Acil durumda 112'yi arayın.</p>
       <p>Bu uygulama Ankara Eczacı Odası'nın resmî uygulaması değildir; liste odanın herkese açık nöbet sayfasından okunur.</p>
@@ -618,7 +619,7 @@
 
 <nav class="app-tabs" id="appTabs" aria-label="Sekmeler">
   <div class="tabs-in">
-    <button type="button" data-tab="liste" class="active">
+    <button type="button" data-tab="liste" class="active" aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
       Eczaneler
     </button>
@@ -776,8 +777,8 @@ const SRC_AEO = {
     const list = [];
     boxes.forEach((box, i) => {
       const h4 = box.querySelector('h4'), p = box.querySelector('.text p');
-      const name = (h4 && h4.textContent || '').replace(/\s+/g, ' ').trim();
-      if(!name || !p) return;
+      const name = (h4 && h4.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+      if(!name || !p || list.length >= 1000) return;                 // beklenmedik büyüklükte cevap ekranı ve önbelleği doldurmasın
       // <p>adres <br> tarif <span>telefon</span></p>
       let address = '', note = '', afterBr = false, phone = '';
       p.childNodes.forEach(n => {
@@ -786,9 +787,9 @@ const SRC_AEO = {
         const t = n.textContent || '';
         if(afterBr) note += t; else address += t;
       });
-      address = address.replace(/\s+/g, ' ').trim();
-      note = note.replace(/\s+/g, ' ').trim().replace(/^[“"”]+|[“"”]+$/g, '').trim();
-      phone = phone.replace(/\s+/g, ' ').trim();
+      address = address.replace(/\s+/g, ' ').trim().slice(0, 400);
+      note = note.replace(/\s+/g, ' ').trim().replace(/^[“"”]+|[“"”]+$/g, '').trim().slice(0, 400);
+      phone = phone.replace(/\s+/g, ' ').trim().slice(0, 40);
       let lat = null, lng = null;
       box.querySelectorAll('a[href]').forEach(a => {
         const m = /[?&](?:query|q|daddr|destination)=(-?\d{1,2}\.\d+)(?:,|%2C)\s*(-?\d{1,3}\.\d+)/i.exec(a.getAttribute('href') || '');
@@ -999,7 +1000,14 @@ function findMatches(text){
 }
 // Yer adını koordinata çevirir (OpenStreetMap Nominatim; anahtar gerekmez).
 // Arama ilin sınır kutusuyla sınırlanır: aynı adlı yer başka ildeyse sonuç sayılmaz.
+// Nominatim kullanım koşulu: saniyede en çok bir istek, aynı sorgu yeniden sorulmaz (bulunan yer bellekte tutulur).
+const geoCache = new Map(); let geoLast = 0;
 async function geocode(place, city){
+  const gk = norm(place) + '|' + city;
+  if(geoCache.has(gk)) return geoCache.get(gk);
+  const wait = geoLast + 1100 - Date.now();
+  if(wait > 0 && wait <= 1100) await new Promise(c => setTimeout(c, wait));
+  geoLast = Date.now();
   const bb = sourceOf(city).bbox && sourceOf(city).bbox[city];
   const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=tr&accept-language=tr'
     + (bb ? '&bounded=1&viewbox=' + [bb[0], bb[3], bb[2], bb[1]].join(',') : '')
@@ -1011,6 +1019,8 @@ async function geocode(place, city){
   const lat = parseFloat(hit.lat), lng = parseFloat(hit.lon);
   if(!isFinite(lat) || !isFinite(lng)) return null;
   if(bb && (lng < bb[0] || lng > bb[2] || lat < bb[1] || lat > bb[3])) return null;
+  if(geoCache.size > 50) geoCache.clear();
+  geoCache.set(gk, { lat, lng });
   return { lat, lng };
 }
 // Nöbeti bitmiş eczane sayılmaz; nöbeti henüz başlamamış olanlar nöbettekilerden sonra gelir.
@@ -1342,7 +1352,7 @@ function openPicker(title, items, value, cb, from){
   pickCb = cb; pickFrom = from || null;
   $('pickTitle').textContent = title;
   $('pickList').innerHTML = items.map((it, i) =>
-    '<button type="button" class="opt' + (it.v === value ? ' sel' : '') + (it.n === 0 ? ' zero' : '') + '" data-i="' + i + '">'
+    '<button type="button" class="opt' + (it.v === value ? ' sel' : '') + (it.n === 0 ? ' zero' : '') + '"' + (it.v === value ? ' aria-current="true"' : '') + ' data-i="' + i + '">'
     + '<span>' + escapeHtml(it.t) + '</span>' + (it.n != null ? '<em>' + it.n + '</em>' : '') + '</button>').join('');
   $('pickList')._items = items;
   $('pickBd').hidden = false;
@@ -1601,7 +1611,7 @@ function applyTheme(){
   if(t !== 'dark' && t !== 'light') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
 }
-function segSet(id, val){ $(id).querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === val)); }
+function segSet(id, val){ $(id).querySelectorAll('button').forEach(b => { const s = b.dataset.v === val; b.classList.toggle('sel', s); b.setAttribute('aria-pressed', String(s)); }); }
 function segBind(id, fn){ $(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if(b) fn(b.dataset.v); }); }
 
 function renderSettings(){
@@ -1668,7 +1678,7 @@ function showView(tab){
   if(tab === 'ayarlar'){ setOpen = null; setApply(); }        // sekmeye her gelişte bölüm kutuları
   $('view-liste').hidden = tab !== 'liste';
   $('view-ayarlar').hidden = tab !== 'ayarlar';
-  $('appTabs').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $('appTabs').querySelectorAll('button').forEach(b => { const s = b.dataset.tab === tab; b.classList.toggle('active', s); if(s) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
   if(tab !== 'liste') stopSpeak();
 }
@@ -1729,6 +1739,8 @@ $('searchInput').addEventListener('input', e => {
   clearTimeout(typeTimer);
   typeTimer = setTimeout(() => { if(query.trim().length >= 2) runSearch(query, { full: false }); else { geoSeq++; searchRes = null; render(); } }, 220);
 });
+// Klavye açılınca sonuç klavyenin altında kalmasın: arama kutusu ekranın üstüne alınır, sonuç hemen altında görünür.
+$('searchInput').addEventListener('focus', e => { setTimeout(() => { if(document.activeElement === e.target) e.target.scrollIntoView({ block: 'start' }); }, 300); });
 $('searchInput').addEventListener('keydown', e => {
   if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(typeTimer); e.target.blur(); runSearch(query, { full: true }); }
 });

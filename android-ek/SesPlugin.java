@@ -111,11 +111,24 @@ public class SesPlugin extends Plugin {
                 r.put("ok", true);
             } else {
                 r.put("yok", true); // motor bağlantısı kopmuş: ses çıkmaz, uygulama bunu bilsin
+                motoruBirak();
             }
         } catch (Exception e) {
             r.put("yok", true);
+            motoruBirak();
         }
         call.resolve(r);
+    }
+
+    // Kopmuş motor bırakılır; sonraki okuma motoru yeniden kurar (yoksa uygulama kapanana dek okuma çalışmazdı).
+    private void motoruBirak() {
+        TextToSpeech m = tts;
+        tts = null;
+        ttsHazir = false;
+        try {
+            if (m != null) m.shutdown();
+        } catch (Exception ignored) {
+        }
     }
 
     private static JSObject yok() {

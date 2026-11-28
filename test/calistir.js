@@ -658,6 +658,25 @@ const CAP = () => {
     await ctx2.close(); await ctx.close();
   });
 
+  await dene('yer araması: aynı yer yeniden sorulmaz; seçili düğmeler ekran okuyucuya bildirilir; uzun alanlar kısaltılır', async () => {
+    const { ctx, page, durum } = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => YAPAY, yer: [39.92, 32.85] });
+    await page.waitForSelector('#list .ph');
+    for (let i = 0; i < 3; i++) {
+      await page.fill('#searchInput', 'ovacık'); await page.press('#searchInput', 'Enter');
+      await page.waitForSelector('#list .ph .p-km, #list .ph');
+      await page.waitForFunction(() => searchRes && searchRes.mode === 'near');
+      await page.click('#refreshBtn');                                                       // liste yenilenince arama yinelenir
+      await page.waitForFunction(() => !loading && searchRes && searchRes.mode === 'near');
+    }
+    assert.strictEqual(durum.yerIstek.length, 1);
+    assert.deepStrictEqual(await page.locator('#daySeg button').evaluateAll(b => b.map(x => x.getAttribute('aria-pressed'))), ['true', 'false']);
+    assert.strictEqual(await page.getAttribute('#appTabs button[data-tab="liste"]', 'aria-current'), 'page');
+    const uzun = await page.evaluate(() => SRC_AEO.parse('<div class="inline-box" data-district="ÇANKAYA"><h4>A ECZANESİ</h4><div class="text"><p>' + 'x'.repeat(5000) + '<br>t<span>0312</span></p></div></div>', '2026-11-21').list[0].address.length);
+    assert.strictEqual(uzun, 400);
+    assert.deepStrictEqual(durum.hata, []);
+    await ctx.close();
+  });
+
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {
     let s = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => '<div class="baska-yapi">yok</div>' });
     await s.page.waitForSelector('#retryBtn');
