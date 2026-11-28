@@ -490,7 +490,7 @@
     <div class="card" id="voiceCard">
       <h3>Sesli arama</h3>
       <div class="set-row">
-        <div><div class="s-t">Mikrofon düğmesi</div><div class="s-s">Cadde ya da mahalle adını söyleyerek ara</div></div>
+        <div><div class="s-t">Mikrofon düğmesi</div><div class="s-s">Cadde ya da mahalle adını söyleyerek arayın</div></div>
         <label class="sw"><input type="checkbox" id="setMic" aria-label="Mikrofon düğmesi"><i></i></label>
       </div>
       <div class="set-row">
@@ -517,7 +517,7 @@
       <details>
         <summary>Nöbetçi eczaneleri nasıl görürüm?</summary>
         <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir. Üstteki yeşil kartta nöbet günü ve nöbetçi sayısı yazar.</p>
-        <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz yukarıdaki <b>Açılışta gösterilecek yer</b> bölümünden sabit bir yer seçin.</p>
+        <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz Ayarlar → <b>Açılış yeri</b> bölümünden sabit bir yer seçin.</p>
       </details>
       <details>
         <summary>Gündüz neden “Şu an eczaneler açık” yazıyor?</summary>
@@ -527,18 +527,18 @@
       </details>
       <details>
         <summary>Yarının nöbetçilerine nasıl bakarım?</summary>
-        <p><b>Nöbet günü</b> satırındaki ikinci düğme bir sonraki günün listesini getirir. Bu liste o güne kadar değişebilir. Oda sonraki günü henüz yayımlamadıysa “henüz yayımlanmamış” yazar.</p>
+        <p><b>Nöbet günü</b> satırındaki ikinci düğme bir sonraki günün listesini getirir. Bu liste o güne kadar değişebilir. Oda sonraki günü henüz yayımlamadıysa “henüz yayımlanmamış” yazar. Sabah 09:30’dan önce ikinci düğme o günün akşamıdır; o liste nöbet değişince görünür.</p>
         <p>Nöbet sabah değişir. Sabah erken saatlerde ilk düğme hâlâ bir önceki günün nöbetini gösterir; bu doğrudur, o eczaneler sabaha kadar nöbetçidir.</p>
       </details>
       <details>
         <summary>Cadde ya da mahalle adıyla nasıl ararım?</summary>
         <p>Arama kutusuna cadde, sokak, mahalle ya da eczane adını yazın. Küçük yazım hataları sorun olmaz (“cinah” yazsanız da Cinnah bulunur). Arama seçili şehrin tamamında yapılır; ilçe seçiliyse o ilçedeki sonuçlar üstte gelir.</p>
-        <p>Adreste nöbetçi yoksa <b>En yakını bul</b> düğmesi, yazdığınız yere en yakın üç eczaneyi mesafesiyle gösterir.</p>
+        <p>Adreste nöbetçi yoksa yazdığınız yere en yakın üç eczane mesafesiyle gösterilir: klavyede <b>Ara</b>’ya basınca ya da sesli aramada kendiliğinden, yazarken <b>En yakını bul</b> düğmesiyle. Bunun için yer adı koordinata çevrilmek üzere OpenStreetMap’e gönderilir; Ayarlar → <b>Sesli arama</b> → <b>Bulunamazsa en yakını göster</b> ile kapatabilirsiniz.</p>
       </details>
       <details>
         <summary>Sesli arama ve sesli okuma</summary>
-        <p>Arama kutusunun yanındaki yeşil <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir ve sesli okunur.</p>
-        <p>Okumayı kesmek için sonuç satırındaki <b>kırmızı kare</b> düğmeye basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını yukarıdaki <b>Sesli arama</b> bölümünden ayarlayabilirsiniz.</p>
+        <p>Arama kutusunun yanındaki yeşil <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir; <b>Sonucu sesli oku</b> açıksa sesli de okunur.</p>
+        <p>Okumayı kesmek için sonuç satırındaki <b>kırmızı kare</b> düğmeye basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz.</p>
       </details>
       <details>
         <summary>Bana en yakın eczaneyi nasıl bulurum?</summary>
@@ -555,7 +555,7 @@
       </details>
       <details>
         <summary>İnternet yokken çalışır mı?</summary>
-        <p>Son alınan liste telefonda saklanır ve internet yokken de görünür; altında “çevrimdışı, kayıtlı liste” yazar. Liste eskiyse kırmızı uyarı çıkar. Yer adına göre en yakını bulma ve sonraki günün listesi internet ister.</p>
+        <p>Son alınan liste telefonda saklanır ve internet yokken de görünür; altında “yenilenemedi, kayıtlı liste” yazar. Liste eskiyse kırmızı uyarı çıkar. Yer adına göre en yakını bulma ve sonraki günün listesi internet ister.</p>
       </details>
       <details>
         <summary>Liste yanlışsa ya da eczane kapalıysa?</summary>
@@ -576,7 +576,7 @@
       <p class="pv-lead">Gizliliğiniz bizim için önemli. Bu uygulama eczane bulmanız için var; sizinle ilgili hiçbir şeyi bilmesi gerekmiyor.</p>
       <h4 class="pv-h">Size verdiğimiz sözler</h4>
       <ul class="pv-list">
-        <li><span class="pv-ic" aria-hidden="true">🔐</span><div><b>Hakkınızda veri toplamıyoruz</b><small>Hesap açmazsınız; sunucumuz yok, uygulama bize ya da başka birine hiçbir bilgi göndermez.</small></div></li>
+        <li><span class="pv-ic" aria-hidden="true">🔐</span><div><b>Hakkınızda veri toplamıyoruz</b><small>Hesap açmazsınız; sunucumuz yok, uygulama sizinle ilgili hiçbir bilgiyi bize ya da başka birine göndermez.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🚫</span><div><b>Reklam göstermiyoruz</b><small>Gece yarısı eczane ararken reklam beklemezsiniz.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">👁️</span><div><b>Sizi izlemiyoruz</b><small>Analiz, izleme ya da reklam aracı yok. Ne aradığınızı bilmiyoruz, bilmek de istemiyoruz.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">💸</span><div><b>Verilerinizi satmıyoruz</b><small>Satacak veri yok; hiçbirini toplamıyoruz.</small></div></li>
@@ -744,7 +744,7 @@ const OTHER = 'Diğer';
 const AEO_DISTRICTS = {
   'Ankara': ['Akyurt','Altındağ','Ayaş','Bala','Beypazarı','Çamlıdere','Çankaya','Çubuk','Elmadağ','Etimesgut','Evren','Gölbaşı','Güdül','Haymana',
     'Kahramankazan','Kalecik','Keçiören','Kızılcahamam','Mamak','Nallıhan','Polatlı','Pursaklar','Sincan','Şereflikoçhisar','Yenimahalle'],
-  'Kırıkkale': ['Bahşılı','Balışeyh','Delice','Karakeçili','Keskin','Merkez','Sulakyurt','Yahşihan']
+  'Kırıkkale': ['Bahşılı','Balışeyh','Çelebi','Delice','Karakeçili','Keskin','Merkez','Sulakyurt','Yahşihan']
 };
 function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
@@ -805,7 +805,7 @@ const SRC_AEO = {
     list.forEach(p => { if(p.district !== OTHER && !districts[p.city].includes(p.district)) districts[p.city].push(p.district); });
     Object.keys(districts).forEach(c => districts[c].sort((a, b) => a.localeCompare(b, 'tr')));
     // Sitenin uyarı satırı: "22.11.2026 saat 09:30'a kadar 21.11.2026 tarihli nöbet listesi geçerlidir."
-    // Baştaki tarih ve saat listenin geçerlilik sonudur; saat koda yazılmaz (ile ve güne göre değişir), siteden okunur.
+    // Baştaki tarih ve saat listenin geçerlilik sonudur; siteden okunur (site vermezse validEnd 09:30'u kullanır).
     let notice = '', duty = date || '', until = 0;
     const al = doc.querySelector('.alert-nobet');
     if(al){
@@ -864,8 +864,8 @@ function hoursText(p){
 /* ---------- Nöbet saatleri (Ankara ve Kırıkkale; kural kullanıcıdan, 2026-11-28) ----------
    Nöbet her gün ertesi sabah 09:30'da biter. Başlangıç: hafta içi ve cumartesi 19:00; pazar, resmî tatil ve bayramlarda 09:30
    (tam gün nöbet); arife günleri ve 28 Ekim'de 13:00. 09:30 ile başlangıç arasında eczaneler normal çalışır: liste o günün
-   nöbetçilerini gösterir ama nöbet henüz başlamamıştır. Bu saatler yalnız "şu an eczaneler açık" notu için kullanılır;
-   listenin geçerliliği yine sitenin kendi satırından okunur.
+   nöbetçilerini gösterir ama nöbet henüz başlamamıştır. Bu saatler "şu an eczaneler açık" notu için kullanılır;
+   listenin geçerliliği önce sitenin kendi satırından okunur, site vermezse 09:30 (validEnd).
    Dinî bayram tarihleri Diyanet'in dinî günler listesinden. Listede olmayan yılda not hiç gösterilmez (yanlış söylemesin);
    her yıl bir sonraki yıl eklenir. */
 const DUTY_END_MIN = 9 * 60 + 30;
@@ -902,7 +902,10 @@ function openSpeech(){ const o = openNow(); return o ? 'Şu an eczaneler açık.
 // Sesli okunacak arama sonucu: eczane listeleyen sonuçların başına gündüz notu eklenir.
 function resSpeech(){
   if(!searchRes || !searchRes.speech) return '';
-  return ((searchRes.mode === 'match' || searchRes.mode === 'near') ? openSpeech() : '') + searchRes.speech;
+  if(searchRes.mode !== 'match' && searchRes.mode !== 'near') return searchRes.speech;
+  // Sonraki gün görünümünde gün söylenir: yalnız dinleyen kişi yarının eczanesini bu gecenin sanmasın.
+  const nd = viewDay === 1 && nextState === 'ok' && nextData && nextData.duty ? dateLabel(new Date(nextData.duty + 'T12:00:00')) + ' nöbet günü için. ' : '';
+  return nd + openSpeech() + searchRes.speech;
 }
 
 /* ---------- Durum ---------- */
@@ -917,7 +920,8 @@ let searchRes = null;           // { q, mode:'match'|'near'|'none'|'busy', items
 let geoSeq = 0;
 let lastOpts = { full: false, near: false };     // son aramanın seçenekleri: liste yenilenince arama aynı biçimde yinelenir
 // Sonraki nöbet günü: viewDay 1 iken ekran nextData'yı gösterir (bellekte tutulur, saklanmaz).
-let viewDay = 0, nextData = null, nextState = '', nextSeq = 0;      // nextState: '' | 'loading' | 'ok' | 'none' | 'error'
+let oldShown = false;           // eski liste bir yükleme denemesinden sonra uyarıyla gösterildi mi
+let viewDay = 0, nextData = null, nextState = '', nextSeq = 0;      // nextState: '' | 'loading' | 'ok' | 'none' | 'early' | 'error'
 function V(){ return (viewDay === 1 && nextState === 'ok' && nextData) ? nextData : data; }   // ekranda gösterilen liste
 function nextDutyOf(d){ const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return ymd(x); }
 // Mesafeye göre sıralama: konum yalnız bellekte tutulur.
@@ -1129,6 +1133,8 @@ async function loadNext(){
   if(!data || !data.duty) return;
   const want = nextDutyOf(data.duty), src = sourceOf(selCity), seq = ++nextSeq;
   if(nextData && nextData.duty === want && (Date.now() - nextData.at) < CACHE_MIN * 60000){ nextState = 'ok'; render(); return; }
+  // Sabah nöbet değişmeden önce "sonraki gün" bugündür: site bugünün tarihine hâlâ önceki listeyi verir, istek yapılmaz.
+  if(want >= trNow().ymd && data.duty < trNow().ymd && !isOutdated(data)){ nextData = null; nextState = 'early'; render(); return; }
   nextData = null; nextState = 'loading'; render();
   try{
     const d = await src.fetchAll(want);
@@ -1139,6 +1145,11 @@ async function loadNext(){
   }catch(e){
     if(seq !== nextSeq) return;
     nextState = /eczane bulunamadı|listeyi vermedi/.test(String(e && e.message)) ? 'none' : 'error';
+  }
+  // Liste yüklenirken yapılan arama / en yakın sonucu geçerli günün listesinden çıkmıştı; gelen listeyle yinelenir.
+  if(nextState === 'ok' && searchRes && searchRes.mode !== 'busy'){
+    if(searchRes.here){ if(myPos) nearResult(myPos); else clearSearch(); }
+    else { runSearch(query, { full: lastOpts.full, near: lastOpts.near }); return; }
   }
   render();
 }
@@ -1174,10 +1185,10 @@ function reportHref(p, to){
     + '&body=' + encodeURIComponent('Eczane: ' + p.name + '\nAdres: ' + p.address + '\nİlçe: ' + p.district + (gun ? '\nNöbet günü: ' + gun : '')
       + '\nUygulama sürümü: ' + APP_VERSION + '\n\nSorun (ör. kapalıydı, adres yanlış, telefon yanlış):\n');
 }
-// Geri bildirim e-postası: metne yalnız uygulama sürümü ve Android sürümü / modeli eklenir; konum, arama ya da liste eklenmez.
+// Geri bildirim e-postası: metne yalnız uygulama sürümü ve Android sürümü eklenir; telefon modeli, konum, arama ya da liste eklenmez.
 function feedbackUrl(kind, to){
-  const ua = navigator.userAgent || '', m = ua.match(/Android\s+([\d.]+)(?:;\s*([^;)]+))?/);
-  const dev = m ? 'Android ' + m[1] + (m[2] && !/^wv$/i.test(m[2].trim()) ? ' · ' + m[2].replace(/\s*Build\/.*$/i, '').trim() : '') : '';
+  const m = (navigator.userAgent || '').match(/Android\s+([\d.]+)/);
+  const dev = m ? 'Android ' + m[1] : '';
   const info = ['Ankara Nöbetçi Eczane ' + APP_VERSION, dev].filter(Boolean).join(' · ');
   const subject = kind === 'hata' ? 'Hata bildirimi' : 'Öneri', lead = kind === 'hata' ? 'Ne yapıyordum, ne oldu:' : 'Önerim:';
   return 'mailto:' + (to || SUPPORT_EMAIL) + '?subject=' + encodeURIComponent('Ankara Nöbetçi Eczane — ' + subject)
@@ -1350,8 +1361,9 @@ function closePicker(){
 }
 function cityItems(){ return CITIES.map(c => ({ v: c, t: c })); }
 function distItems(city, withCount){
-  return [{ v: ALL, t: 'Tüm ilçeler', n: withCount && data ? countIn(city, ALL) : null }]
-    .concat(districtsOf(city).map(d => ({ v: d, t: d, n: withCount && data ? countIn(city, d) : null })));
+  const cnt = withCount && data && !(viewDay === 1 && nextState !== 'ok');      // sonraki gün gelmediyse sayı gösterilmez
+  return [{ v: ALL, t: 'Tüm ilçeler', n: cnt ? countIn(city, ALL) : null }]
+    .concat(districtsOf(city).map(d => ({ v: d, t: d, n: cnt ? countIn(city, d) : null })));
 }
 function renderPickers(){
   if(!CITIES.includes(selCity)) selCity = CITIES[0];
@@ -1378,7 +1390,8 @@ function render(){
   }
   const n = countIn(selCity, selDist);
   // Eski liste: yenisi gelene kadar gösterilmez; gelmezse uyarıyla gösterilir.
-  const old = !nextView && isOutdated(data), waitNew = old && loading;
+  const old = !nextView && isOutdated(data);
+  const waitNew = old && loading && !oldShown;      // uyarıyla bir kez gösterilen eski liste, yeniden denemeler sırasında gizlenmez
   $('heroCount').textContent = data && !waitNew && !nextWait ? String(n) : '–';
   const place = selDist === ALL ? selCity : selCity + ' · ' + selDist;
   $('heroSub').textContent = loading && !data ? 'Liste yükleniyor…' : place;
@@ -1451,8 +1464,9 @@ function render(){
     // Sonraki gün: yükleniyor / yayımlanmamış / alınamadı
     if(nextState === 'loading' || nextState === '') list.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
     else {
-      list.innerHTML = '<div class="empty"><b>' + (nextState === 'none' ? 'Bu günün listesi henüz yayımlanmamış' : 'Liste alınamadı') + '</b>'
-        + (nextState === 'none' ? 'Oda sonraki günün nöbet listesini henüz vermiyor. Daha sonra yeniden deneyin.' : 'İnternet bağlantısını kontrol edin.')
+      list.innerHTML = '<div class="empty"><b>' + (nextState === 'early' ? 'Bu günün listesi sabah 09:30’dan sonra görünür' : nextState === 'none' ? 'Bu günün listesi henüz yayımlanmamış' : 'Liste alınamadı') + '</b>'
+        + (nextState === 'early' ? 'Şu an önceki günün nöbeti sürüyor; oda yeni listeyi nöbet değişince verir.'
+          : nextState === 'none' ? 'Oda sonraki günün nöbet listesini henüz vermiyor. Daha sonra yeniden deneyin.' : 'Liste alınamadı; biraz sonra yeniden deneyin.')
         + '<br><button class="btn" type="button" id="dayBack">Geçerli listeye dön</button> <button class="btn primary" type="button" id="dayRetry">Yeniden dene</button></div>';
       $('dayBack').onclick = () => setDay(0);
       $('dayRetry').onclick = () => loadNext();
@@ -1488,7 +1502,7 @@ function render(){
   $('footNote').innerHTML = data
     ? 'Kaynak: <a href="' + escapeHtml(src.url) + '" target="_blank" rel="noopener">' + escapeHtml(src.ad) + '</a>'
       + ' · Güncelleme ' + clock(new Date((vd || data).at))
-      + (data.stale && !nextView ? ' · <b>çevrimdışı, kayıtlı liste</b>' : '') + '<br>Gitmeden önce eczaneyi arayın.'
+      + (data.stale && !nextView ? ' · <b>yenilenemedi, kayıtlı liste</b>' : '') + '<br>Gitmeden önce eczaneyi arayın.'
     : '';
   $('aboutUpdated').innerHTML = '<b>Son güncelleme:</b> ' + (data ? escapeHtml(dateLabel(new Date(data.at)) + ' ' + clock(new Date(data.at))) : '—');
   renderSettings();
@@ -1510,7 +1524,7 @@ function cacheRead(id){
 // Seçili şehir başka bir kaynağa aitse eldeki liste bırakılır, o kaynağın kayıtlı listesi (varsa) alınır.
 function syncSource(){
   const id = sourceOf(selCity).id;
-  if(!data || data.src !== id){ data = cacheRead(id); loadError = ''; loadDetail = ''; }
+  if(!data || data.src !== id){ data = cacheRead(id); loadError = ''; loadDetail = ''; oldShown = false; }
 }
 // Listenin geçerlilik sonu: site söylediyse o an; söylemediyse listenin alındığı andan sonraki ilk nöbet değişimi
 // (09:30, Türkiye saati). Gece yarısı sayılmaz: nöbet sabaha kadar sürer.
@@ -1562,15 +1576,16 @@ async function load(force){
     data = { src: src.id, duty: d.duty, districts: d.districts, list, at: Date.now(), notice: d.notice || '', until: d.until || 0 };
     data.late = !!(data.until && data.at >= data.until);      // cevap geldi ama site henüz yeni nöbet listesine geçmemiş
     if(!isOutdated(data)) retryN = 0;
+    oldShown = isOutdated(data);                               // eski kaldıysa artık uyarıyla ekranda; yeniden denemelerde gizlenmez
     lsSet(cacheKey(src.id), JSON.stringify(data));
     scheduleTurn();
     // Açık arama yeni listeyle yinelenir. Süren konum araması bölünmez (sonucu zaten yeni listeye göre çıkar);
     // "konumuma en yakın" sonucu aynı konumla yeniden hesaplanır, eski nöbetin eczaneleri ekranda kalmaz.
-    if(searchRes && searchRes.here){ if(myPos && searchRes.mode === 'near') nearResult(myPos); }
+    if(searchRes && searchRes.here){ if(searchRes.mode === 'near'){ if(myPos) nearResult(myPos); else clearSearch(); } }
     else if(searchRes && searchRes.mode !== 'busy'){ loading = false; runSearch(query, { full: lastOpts.full, near: lastOpts.near }); return; }
   }catch(e){
     if(seq !== loadSeq) return;
-    if(data){ data.stale = true; data.late = false; if(!isOutdated(data)) toast('Liste yenilenemedi, kayıtlı liste gösteriliyor'); scheduleTurn(); }
+    if(data){ data.stale = true; data.late = false; oldShown = isOutdated(data); if(!isOutdated(data)) toast('Liste yenilenemedi, kayıtlı liste gösteriliyor'); scheduleTurn(); }
     else {
       loadDetail = String((e && e.message) || e || '').slice(0, 200);
       loadError = !NATIVE_APP ? 'Tarayıcı bu siteyi doğrudan okuyamaz (CORS). Uygulama telefonda çalışır.'
@@ -1691,7 +1706,7 @@ $('oldRetry').addEventListener('click', () => load(true));
 $('micBtn').addEventListener('click', micListen);
 $('locBtn').addEventListener('click', nearMe);
 $('resultClose').addEventListener('click', () => { clearSearch(); render(); });
-$('setLoc').addEventListener('change', e => { lsSet(LS.loc, e.target.checked ? '1' : '0'); if(!e.target.checked){ sortNear = false; myPos = null; } locShow(); render(); });
+$('setLoc').addEventListener('change', e => { lsSet(LS.loc, e.target.checked ? '1' : '0'); if(!e.target.checked){ sortNear = false; myPos = null; if(searchRes && searchRes.here) clearSearch(); } locShow(); render(); });
 $('sortBtn').addEventListener('click', toggleSort);
 segBind('daySeg', v => setDay(Number(v)));
 segBind('navSeg', v => { lsSet(LS.nav, v); renderSettings(); });
@@ -1739,7 +1754,7 @@ if(window.matchMedia){
   if(mq.addEventListener) mq.addEventListener('change', applyTheme);
 }
 // Uygulama öne gelince liste eskiyse yenilenir (nöbet günü sabah değişir).
-document.addEventListener('visibilitychange', () => { if(!document.hidden){ scheduleTurn(); load(false); } else stopSpeak(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ render(); scheduleTurn(); load(false); } else stopSpeak(); });
 
 /* ---------- Açılış ---------- */
 (function init(){

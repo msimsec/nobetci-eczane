@@ -3,8 +3,8 @@
 Ankara ve Kırıkkale için ilçe seçilir, o günün nöbetçi eczaneleri listelenir. Mikrofon düğmesiyle cadde ya da mahalle adı söylenerek aranır; istenirse sonuç sesli okunur. Önce Android (Capacitor).
 
 - **Kapsam:** Ankara ve Kırıkkale. Başka iller için yapılan çalışma `arsiv/diger-iller/` klasöründe arşivlendi.
-- **Veri:** Ankara Eczacı Odası (Ankara ve Kırıkkale). Liste, odanın nöbetçi eczaneler sayfasının kendi kullandığı istekle alınır: `https://www.aeo.org.tr/getPharmacies/YYYY-AA-GG` (telefonun bugünkü tarihi). İstek telefondan doğrudan gider; arada sunucu ve API anahtarı yok.
-- **Nöbet günü:** Nöbetin değiştiği saat koda yazılmaz. Sabah nöbet değişene kadar site bir önceki günün listesini verir ve hangi saate kadar geçerli olduğunu söyler; uygulama o saati okur, saat gelince listeyi yeniler. Güncel liste alınamazsa eldeki eski liste kırmızı "Bu liste güncel olmayabilir" uyarısıyla gösterilir.
+- **Veri:** Ankara Eczacı Odası (Ankara ve Kırıkkale). Liste, odanın nöbetçi eczaneler sayfasının kendi kullandığı istekle alınır: `https://www.aeo.org.tr/getPharmacies/YYYY-AA-GG` (Türkiye'nin bugünkü tarihi). İstek telefondan doğrudan gider; arada sunucu ve API anahtarı yok.
+- **Nöbet günü:** Sabah nöbet değişene kadar site bir önceki günün listesini verir ve hangi saate kadar geçerli olduğunu söyler; uygulama o saati okur, saat gelince listeyi yeniler. Güncel liste alınamazsa eldeki eski liste kırmızı "Bu liste güncel olmayabilir" uyarısıyla gösterilir.
 - **Web kodu:** `www/index.html` (tek dosya, build adımı yok). Yazı tipi `www/vendor/fonts/inter` (SIL OFL 1.1).
 - **Test:** `test/calistir.js` ve `test/ornek/` (aşağıda).
 - **Android'e özgü kod:** `android-ek/` (`SesPlugin.java`: telefonun ses tanıma penceresi ve metin okuma motoru; `MainActivity.java`).
@@ -47,6 +47,6 @@ Uygulamayı Playwright ile açar; siteye istek gitmez, `aeo.org.tr` ve Nominatim
 - "Konumuma en yakın" telefonun konumunu yalnız mesafe hesabı için kullanır; konum saklanmaz ve dışarı gönderilmez. Mesafeler kuş uçuşudur.
 - Tarayıcıda (bilgisayarda `index.html` açılınca) liste gelmez: tarayıcı başka sitenin sayfasını okutmaz (CORS). Uygulama telefonda Capacitor'ın yerel HTTP'siyle okur.
 - Kaynak resmî bir API değil. Oda cevabın yapısını değiştirirse `SRC_AEO.parse` güncellenir.
-- Ankara Eczacı Odası'nın sitesi nöbet saatlerini vermez (hafta içi akşam, pazar tam gün gibi); uygulama yalnız hangi günün listesinin geçerli olduğunu gösterir.
+- Ankara Eczacı Odası'nın sitesi nöbet saatlerini vermez (hafta içi akşam, pazar tam gün gibi); uygulama hangi günün listesinin geçerli olduğunu gösterir; gündüz "şu an eczaneler açık" notu için Ankara'nın genel nöbet saatleri (19:00 / 13:00 / 09:30) kodda yazılıdır.
 - "Bulunamazsa en yakını göster" açıkken aranan yer adı konum için OpenStreetMap'e (Nominatim) gönderilir; Ayarlar'dan kapatılabilir.
-- Yeni il ya da API eklemek için `index.html` içindeki `SOURCES` dizisine yeni kaynak yazılır; ekran kodu değişmez.
+- Kapsam yalnız Ankara ve Kırıkkale'dir; API eklenmez. Başka iller için yapılan çalışma `arsiv/diger-iller/` altındadır.

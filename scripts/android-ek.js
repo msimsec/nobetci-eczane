@@ -57,6 +57,7 @@ if (!mf.includes(isaret)) {
   mf = yeni;
 }
 mf = mf.replace(/android:allowBackup="true"/, 'android:allowBackup="false"');
+if (!/android:allowBackup="false"/.test(mf)) console.warn('UYARI: AndroidManifest.xml içinde allowBackup="false" yapılamadı; Gizlilik sayfası "Google yedeklemesi kapalı" diyor, elle denetleyin.');
 
 // 4) Konum izni
 const konumIsaret = '<!-- nobetci-eczane: konum -->';

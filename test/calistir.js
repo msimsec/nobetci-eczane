@@ -39,7 +39,7 @@ const CAP = () => {
   // ayar: { konum: [lat, lon] (telefon konumu; verilmezse izin yok),
   //         saat, cevap(url) → html | null (bağlantı yok) | {bozuk}, yer: [lat, lon] | null, sahteSaat }
   async function sayfaAc(ayar) {
-    const ctx = await tarayici.newContext(Object.assign({ viewport: { width: 390, height: 800 }, locale: 'tr-TR', timezoneId: 'Europe/Istanbul' },
+    const ctx = await tarayici.newContext(Object.assign({ viewport: { width: 390, height: 800 }, locale: 'tr-TR', timezoneId: ayar.dilim || 'Europe/Istanbul' },
       ayar.konum ? { geolocation: { latitude: ayar.konum[0], longitude: ayar.konum[1] }, permissions: ['geolocation'] } : {}));
     const page = await ctx.newPage();
     const durum = { ayar, istekler: [], yerIstek: [], hata: [] };
@@ -202,7 +202,7 @@ const CAP = () => {
     durum.ayar.cevap = () => null;
     await page.clock.setFixedTime(new Date('2026-11-22T09:10:00+03:00'));                   // 30 dk'dan eski ama hâlâ geçerli
     await page.reload();
-    await page.waitForSelector('#footNote:has-text("çevrimdışı")');
+    await page.waitForSelector('#footNote:has-text("yenilenemedi")');
     assert.strictEqual(await page.locator('#oldBox').isHidden(), true);
     await page.clock.setFixedTime(new Date('2026-11-22T09:31:00+03:00'));
     await page.reload();
@@ -565,6 +565,97 @@ const CAP = () => {
     await page.click('#resultClose');
     d = await durumu(); assert.strictEqual(d.on, false); assert.ok(d.sus >= 2);
     await ctx.close();
+  });
+
+  await dene('geçerlilik: site saat vermediyse liste gece yarısı değil 09:30’da eskir; istek Türkiye tarihiyle yapılır', async () => {
+    const { ctx, page, durum } = await sayfaAc({ saat: '2026-11-24T22:00:00+03:00', cevap: () => YAPAY });
+    await page.waitForSelector('#list .ph');
+    durum.ayar.cevap = () => null;                                                          // gece 02:00, bağlantı yok
+    await page.clock.setFixedTime(new Date('2026-11-25T02:00:00+03:00'));
+    await page.reload();
+    await page.waitForSelector('#footNote:has-text("yenilenemedi")');
+    assert.strictEqual(await page.locator('#oldBox').isHidden(), true);                     // nöbet sabaha kadar sürer: liste eski değil
+    assert.strictEqual((await adlar(page)).length, 5);
+    await page.clock.setFixedTime(new Date('2026-11-25T09:31:00+03:00'));                    // 09:30 geçti: artık eski
+    await page.reload();
+    await page.waitForSelector('#oldBox:not([hidden])');
+    await ctx.close();
+    // Saat dilimi Tokyo olan telefon: Türkiye'de 24 Kasım 20:00 iken Tokyo'da 25 Kasım'dır; istenen gün Türkiye'ninkidir
+    const t = await sayfaAc({ saat: '2026-11-24T20:00:00+03:00', dilim: 'Asia/Tokyo', cevap: () => YAPAY });
+    await t.page.waitForSelector('#list .ph');
+    assert.strictEqual(t.durum.istekler[0], 'https://www.aeo.org.tr/getPharmacies/2026-11-24');
+    await t.ctx.close();
+  });
+
+  await dene('sonraki gün: yüklenirken yapılan arama gelen listeyle yinelenir; sesli yanıt günü söyler; 09:30’dan önce istek yapılmaz', async () => {
+    const YARIN = YAPAY.replace(/CİNNAH/g, 'YARINKİ').replace(/ALİ PAŞA/g, 'ÖBÜR').replace(/ETLİK/g, 'BAŞKA');
+    let birak; const bekle = new Promise(c => { birak = c; });
+    const { ctx, page, durum } = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', ses: true,
+      cevap: async url => { if (url.endsWith('2026-11-22')) { await bekle; return YARIN; } return YAPAY; } });
+    await page.waitForSelector('#list .ph');
+    await page.click('#daySeg button[data-v="1"]');
+    await page.waitForSelector('#list .skel');
+    await page.fill('#searchInput', 'cinnah caddesi'); await page.press('#searchInput', 'Enter');
+    birak();
+    await page.waitForSelector('#list .p-name:has-text("YARINKİ")');
+    assert.deepStrictEqual(await adlar(page), ['YARINKİ ÖRNEK ECZANESİ']);                   // bugünün eczanesi yarının listesi diye görünmez
+    await page.click('#speakBtn');
+    const okunan = await page.evaluate(() => window.__ses.oku[window.__ses.oku.length - 1].metin);
+    assert.ok(okunan.startsWith('22 Kasım Pazar nöbet günü için. '), okunan);
+    await ctx.close();
+    // Sabah 08:00: geçerli liste dünün; "sonraki gün" bugündür ve site onu 09:30'dan önce vermez
+    const s = await sayfaAc({ saat: '2026-11-25T08:00:00+03:00', cevap: () => uyari('25.11.2026', '24.11.2026') + YAPAY });
+    await s.page.waitForSelector('#list .ph');
+    assert.deepStrictEqual(await s.page.locator('#daySeg button').allInnerTexts(), ['24 Kasım Salı', '25 Kasım Çarşamba']);
+    await s.page.click('#daySeg button[data-v="1"]');
+    await s.page.waitForSelector('#dayBack');
+    assert.ok((await metin(s.page, '#list')).includes('sabah 09:30’dan sonra görünür'));
+    assert.strictEqual(s.durum.istekler.length, 1);
+    await s.page.click('#distBtn');                                                          // liste yokken ilçe sayıları gösterilmez
+    assert.strictEqual(await s.page.locator('#pickList .opt em').count(), 0);
+    assert.deepStrictEqual(s.durum.hata, []);
+    await s.ctx.close();
+  });
+
+  await dene('arka plandan dönüşte gündüz notu güncellenir; uyarıyla gösterilen eski liste yeniden denemede kaybolmaz', async () => {
+    const { ctx, page, durum } = await sayfaAc({ saat: '2026-11-23T18:50:00+03:00', sahteSaat: true, cevap: () => YAPAY });
+    await page.waitForSelector('#list .ph');
+    assert.strictEqual(await page.locator('#openBox').isVisible(), true);
+    await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.__gizli }); window.__gizli = true; document.dispatchEvent(new Event('visibilitychange')); });
+    await page.clock.fastForward(15 * 60000);                                                // 19:05, uygulama arka planda
+    await page.evaluate(() => { window.__gizli = false; document.dispatchEvent(new Event('visibilitychange')); });
+    await page.waitForSelector('#openBox', { state: 'hidden' });
+    // Ertesi sabah 09:31, bağlantı yok: eski liste uyarıyla görünür; yeniden deneme sürerken de ekranda kalır
+    durum.ayar.cevap = () => null;
+    await page.clock.fastForward(14 * 3600000 + 26 * 60000);
+    await page.waitForSelector('#oldBox:not([hidden])');
+    assert.strictEqual((await adlar(page)).length, 5);
+    let birak; const bekle = new Promise(c => { birak = c; });
+    durum.ayar.cevap = async () => { await bekle; return null; };
+    const once = durum.istekler.length;
+    await page.clock.fastForward(11 * 60000);
+    await page.waitForFunction(() => loading);
+    assert.ok(durum.istekler.length > once);
+    assert.strictEqual((await adlar(page)).length, 5);
+    assert.strictEqual(await page.locator('#list .skel').count(), 0);
+    birak();
+    await ctx.close();
+  });
+
+  await dene('konum ayarı kapatılınca "en yakın" sonucu kalkar; geri bildirimde telefon modeli yok; Çelebi ilçe listesinde', async () => {
+    const { ctx, page } = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => YAPAY, konum: [39.969, 32.831] });
+    await page.waitForSelector('#list .ph');
+    await page.click('#locBtn');
+    await page.waitForSelector('#resultBox:not([hidden])');
+    await page.evaluate(() => { const c = document.getElementById('setLoc'); c.checked = false; c.dispatchEvent(new Event('change')); });
+    assert.strictEqual(await page.locator('#resultBox').isHidden(), true);
+    assert.strictEqual(await page.evaluate(() => searchRes), null);
+    const ctx2 = await tarayici.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-A546B Build/UP1A) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36' });
+    const p2 = await ctx2.newPage(); await p2.goto(adres);
+    const govde = decodeURIComponent(await p2.evaluate(() => feedbackUrl('hata')));
+    assert.ok(govde.endsWith('· Android 14') && !govde.includes('SM-A546B'), govde);
+    assert.ok(await p2.evaluate(() => AEO_DISTRICTS['Kırıkkale'].includes('Çelebi')));
+    await ctx2.close(); await ctx.close();
   });
 
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {
