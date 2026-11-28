@@ -818,9 +818,9 @@ const SRC_AEO = {
     }
     return { duty, districts, list, notice, until };
   },
-  // date verilmezse telefonun bugünkü tarihi istenir; sonraki nöbet günü için tarih verilir.
+  // date verilmezse Türkiye'nin bugünkü tarihi istenir (telefonun saat dilimi farklı olabilir); sonraki nöbet günü için tarih verilir.
   async fetchAll(date){
-    date = date || ymd(new Date());
+    date = date || trNow().ymd;
     let r = await httpGet(this.listUrl(date), { 'Accept': 'application/json, text/plain, */*' });
     if(typeof r === 'string'){
       try{ r = JSON.parse(r); }
@@ -1512,23 +1512,28 @@ function syncSource(){
   const id = sourceOf(selCity).id;
   if(!data || data.src !== id){ data = cacheRead(id); loadError = ''; loadDetail = ''; }
 }
-// Liste eski mi: site geçerlilik sonunu söylediyse o an geçince, söylemediyse liste önceki bir günde alındıysa.
-function isOutdated(d){
-  if(!d) return false;
-  if(d.until) return Date.now() >= d.until;
-  return new Date(d.at).toDateString() !== new Date().toDateString();
+// Listenin geçerlilik sonu: site söylediyse o an; söylemediyse listenin alındığı andan sonraki ilk nöbet değişimi
+// (09:30, Türkiye saati). Gece yarısı sayılmaz: nöbet sabaha kadar sürer.
+function validEnd(d){
+  if(d.until) return d.until;
+  const off = 3 * 3600000, turn = DUTY_END_MIN * 60000;
+  let t = Math.floor((d.at + off) / 864e5) * 864e5 - off + turn;
+  if(t <= d.at) t += 864e5;
+  return t;
 }
+// Liste eski mi: geçerlilik sonu geçtiyse.
+function isOutdated(d){ return !!d && Date.now() >= validEnd(d); }
 // Gelecekte alınmış görünen liste (telefon saati sonradan düzeltilmiş) taze sayılmaz.
 function isFresh(d){ if(!d) return false; const age = Date.now() - d.at; return age >= 0 && age < CACHE_MIN * 60000 && !isOutdated(d); }
-// Uygulama açıkken nöbet değişirse (sitenin söylediği saat ya da gece yarısı) liste kendiliğinden yenilenir.
+// Uygulama açıkken nöbet değişirse (sitenin söylediği saat; söylemediyse 09:30) liste kendiliğinden yenilenir.
 let turnTimer = null, retryN = 0;
 const RETRY_SEC = [60, 120, 300, 600];          // eski listeyle kalındıysa yeniden deneme aralıkları
 function scheduleTurn(){
   clearTimeout(turnTimer);
   if(!data) return;
-  const now = Date.now(), mid = new Date(); mid.setHours(24, 0, 5, 0);
+  const now = Date.now();
   const stale = isOutdated(data);
-  let next = stale ? now + RETRY_SEC[Math.min(retryN, RETRY_SEC.length - 1)] * 1000 : (data.until > now ? data.until + 5000 : mid.getTime());
+  let next = stale ? now + RETRY_SEC[Math.min(retryN, RETRY_SEC.length - 1)] * 1000 : validEnd(data) + 5000;
   // Bir eczanenin nöbeti başlayınca / bitince ekran yeniden çizilir (liste yeniden istenmez).
   data.list.forEach(p => { [p.from, p.to].forEach(t => { if(t && t > now && t + 1000 < next) next = t + 1000; }); });
   // Nöbetin başladığı / bittiği saatlerde (09:30, 13:00, 19:00 Türkiye saati) gündüz notu için ekran yeniden çizilir.
