@@ -151,6 +151,9 @@
   .sheet-list .opt.zero em{opacity:0.55;}
   .notice{border:1px solid var(--amber);background:var(--amber-soft);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:13.5px;}
   /* Eski liste uyarısı: gösterilen liste güncel nöbete ait olmayabilir */
+  /* Gündüz: eczaneler açık, nöbet henüz başlamadı */
+  .notice.open{border-color:var(--green);background:var(--accent-soft);}
+  .notice.open b{color:var(--accent-text);}
   .notice.old{border:2px solid var(--danger);background:var(--danger-soft);padding:12px 14px;font-size:14px;}
   .notice.old b{display:block;font-size:15px;font-weight:800;color:var(--danger);margin-bottom:3px;}
   .notice.old .btn{margin-top:10px;}
@@ -408,6 +411,7 @@
       <span id="oldText"></span><br>
       <button class="btn" id="oldRetry" type="button">Yeniden dene</button>
     </div>
+    <div class="notice open" id="openBox" hidden role="status"></div>
     <div class="notice" id="noticeBox" hidden></div>
 
     <div class="result" id="resultBox" hidden role="status" aria-live="polite">
@@ -514,6 +518,12 @@
         <summary>Nöbetçi eczaneleri nasıl görürüm?</summary>
         <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir. Üstteki yeşil kartta nöbet günü ve nöbetçi sayısı yazar.</p>
         <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz yukarıdaki <b>Açılışta gösterilecek yer</b> bölümünden sabit bir yer seçin.</p>
+      </details>
+      <details>
+        <summary>Gündüz neden “Şu an eczaneler açık” yazıyor?</summary>
+        <p>Hafta içi ve cumartesi günleri nöbet akşam <b>19:00</b>'da başlar ve ertesi sabah <b>09:30</b>'a kadar sürer. Gündüz bütün eczaneler açık olduğu için uygulama bunu üstte söyler; listedeki eczaneler o akşamın nöbetçileridir.</p>
+        <p><b>Pazar</b> günleri, resmî tatillerde ve bayramlarda nöbet sabah 09:30'dan ertesi sabah 09:30'a kadar tam gündür. <b>Arife</b> günleri ve <b>28 Ekim</b>'de nöbet 13:00'te başlar.</p>
+        <p>Bu saatler Ankara ve Kırıkkale'deki genel uygulamadır; özel bir günde değişmiş olabilir. Emin olmak için eczaneyi arayın.</p>
       </details>
       <details>
         <summary>Yarının nöbetçilerine nasıl bakarım?</summary>
@@ -849,6 +859,50 @@ function hoursText(p){
   const st = dutyState(p), end = new Date(p.to), mid = end.getHours() === 0 && end.getMinutes() === 0;
   const endTxt = mid ? dayWord(p.to - 60000) + '24:00' : dayWord(p.to) + clock(end);
   return st === 2 ? 'Nöbeti bitti · ' + endTxt : st === 1 ? 'Henüz nöbetçi değil · başlangıç ' + dayWord(p.from) + clock(new Date(p.from)) : 'Nöbetçi · bitiş ' + endTxt;
+}
+
+/* ---------- Nöbet saatleri (Ankara ve Kırıkkale; kural kullanıcıdan, 2026-11-28) ----------
+   Nöbet her gün ertesi sabah 09:30'da biter. Başlangıç: hafta içi ve cumartesi 19:00; pazar, resmî tatil ve bayramlarda 09:30
+   (tam gün nöbet); arife günleri ve 28 Ekim'de 13:00. 09:30 ile başlangıç arasında eczaneler normal çalışır: liste o günün
+   nöbetçilerini gösterir ama nöbet henüz başlamamıştır. Bu saatler yalnız "şu an eczaneler açık" notu için kullanılır;
+   listenin geçerliliği yine sitenin kendi satırından okunur.
+   Dinî bayram tarihleri Diyanet'in dinî günler listesinden. Listede olmayan yılda not hiç gösterilmez (yanlış söylemesin);
+   her yıl bir sonraki yıl eklenir. */
+const DUTY_END_MIN = 9 * 60 + 30;
+const DUTY_FIXED_FULL = ['01-01', '04-23', '05-01', '05-19', '07-15', '08-30', '10-29'];
+const DUTY_FIXED_HALF = ['10-28'];
+const DUTY_RELIG = {
+  2026: { full: ['03-20', '03-21', '03-22', '05-27', '05-28', '05-29', '05-30'], half: ['03-19', '05-26'] },
+  2027: { full: ['03-09', '03-10', '03-11', '05-16', '05-17', '05-18', '05-19'], half: ['03-08', '05-15'] },
+  2028: { full: ['02-26', '02-27', '02-28', '05-05', '05-06', '05-07', '05-08'], half: ['02-25', '05-04'] }
+};
+// Türkiye saatiyle (UTC+3) an: telefonun saat dilimine bakılmaz.
+function trNow(ms){
+  const d = new Date((ms == null ? Date.now() : ms) + 3 * 3600000), p2 = n => String(n).padStart(2, '0');
+  const md = p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  return { y: d.getUTCFullYear(), md, ymd: d.getUTCFullYear() + '-' + md, dow: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+// O gün nöbetin başladığı dakika (09:30 = tam gün nöbet); yıl tabloda yoksa null.
+function dutyStartMin(t){
+  const r = DUTY_RELIG[t.y];
+  if(!r) return null;
+  if(t.dow === 0 || DUTY_FIXED_FULL.includes(t.md) || r.full.includes(t.md)) return DUTY_END_MIN;
+  if(DUTY_FIXED_HALF.includes(t.md) || r.half.includes(t.md)) return 13 * 60;
+  return 19 * 60;
+}
+// Şu an eczaneler normal çalışma saatinde mi (nöbet henüz başlamadı)? Öyleyse { ek: "19:00’da" }, değilse null.
+// Yalnız ekrandaki liste bugünün güncel listesiyse söylenir.
+function openNow(){
+  const t = trNow(), st = dutyStartMin(t);
+  if(st == null || t.min < DUTY_END_MIN || t.min >= st) return null;
+  if(!data || data.duty !== t.ymd || viewDay === 1 || isOutdated(data)) return null;
+  return { ek: st === 13 * 60 ? '13:00’te' : '19:00’da' };
+}
+function openSpeech(){ const o = openNow(); return o ? 'Şu an eczaneler açık. Nöbet saat ' + o.ek + ' başlıyor. ' : ''; }
+// Sesli okunacak arama sonucu: eczane listeleyen sonuçların başına gündüz notu eklenir.
+function resSpeech(){
+  if(!searchRes || !searchRes.speech) return '';
+  return ((searchRes.mode === 'match' || searchRes.mode === 'near') ? openSpeech() : '') + searchRes.speech;
 }
 
 /* ---------- Durum ---------- */
@@ -1220,7 +1274,7 @@ function stopSpeak(){
   if(P && P.sus){ try{ P.sus(); }catch(e){} }
   else if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
 }
-function autoSpeak(text){ if(lsGet(LS.speak, '1') === '1') speak(text); }
+function autoSpeak(text){ if(lsGet(LS.speak, '1') === '1') speak(searchRes && text === searchRes.speech ? resSpeech() : text); }
 
 /* ---------- 5) Ekran ---------- */
 function telHref(phone){
@@ -1332,6 +1386,10 @@ function render(){
   $('locBtn').disabled = !!(searchRes && searchRes.here && searchRes.mode === 'busy');
 
   // Sitenin uyarısı (ör. sabah nöbet değişene kadar dünkü liste geçerli)
+  // Gündüz notu: eczaneler açık, nöbet henüz başlamadı
+  const opn = openNow(), ob = $('openBox');
+  ob.hidden = !opn;
+  if(opn) ob.innerHTML = '<b>Şu an eczaneler açık.</b> Nöbet saat ' + opn.ek + ' başlar; aşağıdaki eczaneler o saatten sonra nöbetçidir.';
   const nb = $('noticeBox');
   nb.hidden = nextView ? nextState !== 'ok' : !(data && data.notice && !searchRes && !old);
   nb.textContent = nextView ? 'Bu, bir sonraki nöbet gününün listesidir; o güne kadar değişebilir.' : ((data && data.notice) || '');
@@ -1473,6 +1531,9 @@ function scheduleTurn(){
   let next = stale ? now + RETRY_SEC[Math.min(retryN, RETRY_SEC.length - 1)] * 1000 : (data.until > now ? data.until + 5000 : mid.getTime());
   // Bir eczanenin nöbeti başlayınca / bitince ekran yeniden çizilir (liste yeniden istenmez).
   data.list.forEach(p => { [p.from, p.to].forEach(t => { if(t && t > now && t + 1000 < next) next = t + 1000; }); });
+  // Nöbetin başladığı / bittiği saatlerde (09:30, 13:00, 19:00 Türkiye saati) gündüz notu için ekran yeniden çizilir.
+  const day0 = Math.floor((now + 3 * 3600000) / 864e5) * 864e5 - 3 * 3600000;
+  [570, 780, 1140, 1440 + 570].forEach(m => { const t = day0 + m * 60000 + 1000; if(t > now && t < next) next = t; });
   turnTimer = setTimeout(() => { if(document.hidden) return; if(isOutdated(data)){ if(stale) retryN++; load(true); } else { render(); scheduleTurn(); } }, Math.max(1000, next - now));
 }
 
@@ -1640,7 +1701,7 @@ $('list').addEventListener('click', async e => {
     if(!(await openInMapApp(p))) window.open(dir.href, '_blank', 'noopener');
   }
 });
-$('speakBtn').addEventListener('click', () => { if(speaking) stopSpeak(); else if(searchRes) speak(searchRes.speech); });
+$('speakBtn').addEventListener('click', () => { if(speaking) stopSpeak(); else if(searchRes) speak(resSpeech()); });
 $('searchClear').addEventListener('click', () => { clearSearch(); render(); $('searchInput').focus(); });
 let typeTimer = null;
 $('searchInput').addEventListener('input', e => {

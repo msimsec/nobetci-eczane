@@ -123,7 +123,7 @@ const CAP = () => {
     assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Koyu');
     await page.click('#setHome [data-set="helpCard"]');
     // Yardım: başlıklar kapalı gelir, dokununca açılır
-    assert.strictEqual(await page.locator('#helpCard details').count(), 10);
+    assert.strictEqual(await page.locator('#helpCard details').count(), 11);
     assert.ok((await page.locator('#helpCard').innerHTML()).includes('ankaraeczane@simsec.app'));
     assert.strictEqual(await page.locator('#helpCard details[open]').count(), 0);
     await page.click('#helpCard summary:has-text("Sesli arama")');
@@ -488,6 +488,58 @@ const CAP = () => {
     assert.deepStrictEqual(await page.evaluate(() => [SRC_AEO.label('ÇANKAYA '), SRC_AEO.label('kazan'), SRC_AEO.cityOf('KIRIKKALE MERKEZ', ''), telHref('0312 555 01 01 / 02')]),
       ['Çankaya', 'Kahramankazan', 'Kırıkkale', 'tel:03125550101']);
     await ctx.close();
+  });
+
+  await dene('gündüz: "şu an eczaneler açık" notu çıkar, sesli yanıtın başına eklenir, nöbet başlayınca kalkar', async () => {
+    // 23 Kasım 2026 Pazartesi 14:00: eczaneler açık, nöbet 19:00'da
+    const { ctx, page } = await sayfaAc({ saat: '2026-11-23T14:00:00+03:00', sahteSaat: true, cevap: () => YAPAY, ses: true });
+    await page.waitForSelector('#list .ph');
+    assert.strictEqual(await metin(page, '#openBox'), 'Şu an eczaneler açık. Nöbet saat 19:00’da başlar; aşağıdaki eczaneler o saatten sonra nöbetçidir.');
+    assert.strictEqual((await adlar(page)).length, 5);                                      // liste yine hemen görünür
+    await page.fill('#searchInput', 'cinnah'); await page.clock.runFor(400);
+    await page.waitForSelector('#speakBtn:not([hidden])');
+    assert.strictEqual(await page.locator('#openBox').isVisible(), true);
+    await page.click('#speakBtn');
+    assert.ok((await page.evaluate(() => window.__ses.oku[0].metin)).startsWith('Şu an eczaneler açık. Nöbet saat 19:00’da başlıyor. cinnah için nöbetçi eczane:'));
+    await page.click('#resultClose');
+    await page.click('#daySeg button[data-v="1"]'); await page.clock.runFor(100);            // sonraki gün görünümünde not yok
+    assert.strictEqual(await page.locator('#openBox').isHidden(), true);
+    await page.click('#daySeg button[data-v="0"]');
+    assert.strictEqual(await page.locator('#openBox').isVisible(), true);
+    await page.clock.fastForward(5 * 3600000 + 5000);                                        // 19:00 geçti: nöbet başladı
+    await page.waitForSelector('#openBox', { state: 'hidden' });
+    assert.strictEqual((await adlar(page)).length, 5);
+    await ctx.close();
+  });
+
+  await dene('nöbet saatleri: pazar ve bayram tam gün, arife ve 28 Ekim 13:00, sabah 09:30 öncesi önceki nöbet', async () => {
+    const { ctx, page } = await sayfaAc({ saat: '2026-11-22T14:00:00+03:00', cevap: () => YAPAY });   // pazar
+    await page.waitForSelector('#list .ph');
+    assert.strictEqual(await page.locator('#openBox').isHidden(), true);
+    const bas = an => page.evaluate(a => { const t = trNow(Date.parse(a)), st = dutyStartMin(t); return st == null ? null : (t.min >= 570 && t.min < st ? 'açık→' + st : 'nöbet'); }, an);
+    assert.strictEqual(await bas('2026-11-23T09:29:00+03:00'), 'nöbet');                    // pazartesi sabah: pazarın nöbeti sürüyor
+    assert.strictEqual(await bas('2026-11-23T09:30:00+03:00'), 'açık→1140');
+    assert.strictEqual(await bas('2026-11-23T18:59:00+03:00'), 'açık→1140');
+    assert.strictEqual(await bas('2026-11-23T19:00:00+03:00'), 'nöbet');
+    assert.strictEqual(await bas('2026-11-28T12:00:00+03:00'), 'açık→1140');                // cumartesi
+    assert.strictEqual(await bas('2026-11-29T12:00:00+03:00'), 'nöbet');                    // pazar
+    assert.strictEqual(await bas('2026-10-28T12:00:00+03:00'), 'açık→780');                 // 28 Ekim: 13:00
+    assert.strictEqual(await bas('2026-10-28T13:00:00+03:00'), 'nöbet');
+    assert.strictEqual(await bas('2026-10-29T12:00:00+03:00'), 'nöbet');                    // Cumhuriyet Bayramı
+    assert.strictEqual(await bas('2027-03-08T12:00:00+03:00'), 'açık→780');                 // Ramazan Bayramı arifesi
+    assert.strictEqual(await bas('2027-03-09T12:00:00+03:00'), 'nöbet');                    // bayramın 1. günü
+    assert.strictEqual(await bas('2027-05-15T12:00:00+03:00'), 'açık→780');                 // Kurban arifesi (cumartesi)
+    assert.strictEqual(await bas('2027-05-19T12:00:00+03:00'), 'nöbet');
+    assert.strictEqual(await bas('2028-02-28T12:00:00+03:00'), 'nöbet');                    // bayramın 3. günü, pazartesi
+    assert.strictEqual(await bas('2026-01-01T12:00:00+03:00'), 'nöbet');
+    assert.strictEqual(await bas('2029-06-05T12:00:00+03:00'), null);                       // tabloda olmayan yıl: not gösterilmez
+    assert.strictEqual(await bas('2026-11-23T21:30:00Z'), 'nöbet');                         // Türkiye saatiyle 24 Kasım 00:30
+    await ctx.close();
+    // Saat dilimi başka olan telefonda da Türkiye saati esas alınır (Tokyo 20:00 = Türkiye 14:00)
+    const s2 = await tarayici.newContext({ timezoneId: 'Asia/Tokyo' }); const p2 = await s2.newPage();
+    await p2.goto(adres);
+    assert.strictEqual(await p2.evaluate(() => { const t = trNow(Date.parse('2026-11-23T20:00:00+09:00')); return t.ymd + ' ' + t.min; }), '2026-11-23 840');
+    await s2.close();
   });
 
   await dene('sesli okuma: hoparlör düğmesi okurken "durdur" olur, basınca okuma kesilir, bitince kendiliğinden döner', async () => {
