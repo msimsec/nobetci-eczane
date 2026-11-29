@@ -1,35 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Küçük widget (2×1; 2×2'ye büyütülebilir): yalnız uygulama simgesi ve kırmızı konum düğmesi, yazı yok (kullanıcı, 2026-11-29).
-     Simge uygulamayı listeyle açar; konum düğmesi en yakın nöbetçi eczaneye yol tarifini başlatır.
-     RemoteViews yalnız temel görünümleri destekler: LinearLayout, ImageView, TextView. İçerik ortalanır. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Küçük widget (1×1): yalnız uygulama simgesi (kullanıcı, 2026-11-29: "1×1 olsa, sadece iconlu olsa").
+     Dokununca en yakın nöbetçi eczaneye yol tarifi başlar. Uygulamanın kendi kısayolundan ayırt edilsin diye
+     köşesinde küçük kırmızı konum rozeti var. Zemin yok: ana ekranda simge gibi durur. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_git"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_zemin"
-    android:gravity="center"
-    android:orientation="horizontal"
-    android:padding="8dp">
+    android:contentDescription="@string/widget_git_aciklama">
 
-    <ImageView
-        android:id="@+id/w_ac"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:contentDescription="@string/widget_baslik"
-        android:src="@mipmap/ic_launcher" />
-
-    <LinearLayout
-        android:id="@+id/w_git"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="10dp"
-        android:background="@drawable/widget_dugme"
-        android:contentDescription="@string/widget_git_aciklama"
-        android:gravity="center">
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center">
 
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_gravity="top|start"
             android:contentDescription="@null"
-            android:src="@drawable/widget_konum" />
-    </LinearLayout>
-</LinearLayout>
+            android:src="@mipmap/ic_launcher" />
+
+        <FrameLayout
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/widget_rozet">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/widget_konum" />
+        </FrameLayout>
+    </FrameLayout>
+</FrameLayout>
