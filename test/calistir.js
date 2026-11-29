@@ -772,11 +772,12 @@ const CAP = () => {
     await page.waitForSelector('#list .ph');
     await page.reload(); await page.waitForSelector('#list .ph');                            // aynı oturumda yeniden oynamaz
     assert.strictEqual(await page.locator('#acilis').count(), 0);
-    // Yeni oturum: başta simgenin kırmızısı (telefonun durağan açılış ekranı), renk seçimi yeşil olsa da değişmez; dokununca hemen kalkar
+    // Yeni oturum: iğne durağan açılış ekranındaki boyuttan sıçramadan büyür, rengi değişmez; dokununca hemen kalkar
     const p2 = await ctx.newPage(); await p2.goto(adres);
-    const renk = t => p2.evaluate(t => { window.__acilisCiz(t); return document.querySelector('#acilis .ac-s0').getAttribute('stop-color'); }, t);
-    assert.strictEqual(await renk(0), 'rgb(232,51,79)');
-    assert.strictEqual(await renk(1000), 'rgb(232,51,79)');                                   // yeşil seçiliyken de simgenin kırmızısı kalır
+    const olcek = t => p2.evaluate(t => { window.__acilisCiz(t); return parseFloat(document.querySelector('#acilis .ac-art').style.transform.slice(6)); }, t);
+    const o = []; for (let t = 0; t <= 1300; t += 50) o.push(await olcek(t));
+    assert.ok(o[0] > 0.41 && o[0] < 0.43 && o.every((x, i) => i === 0 || (x >= o[i - 1] - 1e-9 && x <= 1.0001)), 'iğne sıçramadan, geri dönmeden büyümeli: ' + o.join(' '));
+    assert.strictEqual(await p2.evaluate(() => document.querySelector('#acilis .ac-s0').getAttribute('stop-color')), '#E8334F');   // yeşil seçiliyken de simgenin kırmızısı
     const t0 = Date.now(); await p2.locator('#acilis').dispatchEvent('pointerdown');
     await p2.waitForSelector('#acilis', { state: 'detached', timeout: 3000 });
     assert.ok(Date.now() - t0 < 1500, 'dokununca atlanmadı');

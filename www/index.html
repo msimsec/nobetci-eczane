@@ -112,8 +112,8 @@
   html.acilis #acilis{display:block;position:fixed;inset:0;z-index:1200;overflow:hidden;background:#170E0F;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
   #acilis .ac-bg,#acilis .ac-glow,#acilis .ac-art,#acilis .ac-title,#acilis .ac-tag{position:absolute;}
   #acilis .ac-bg{inset:0;background:linear-gradient(180deg,#2B1B1D 0%,#120A0B 100%);opacity:0;}
-  #acilis .ac-glow{left:50%;top:41%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;}
-  #acilis .ac-art{left:50%;top:41%;width:300px;height:300px;margin:-150px 0 0 -150px;transform:scale(.42);}
+  #acilis .ac-glow{left:50%;top:41%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(224,58,83,.30) 0%,rgba(224,58,83,0) 62%);}
+  #acilis .ac-art{left:50%;top:41%;width:300px;height:300px;margin:-150px 0 0 -150px;transform:scale(.42);will-change:transform,opacity;}
   #acilis .ac-title{left:12px;right:12px;top:calc(63% + 4px);text-align:center;color:#fff;font:700 26px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.2px;opacity:0;}
   #acilis .ac-tag{left:8px;right:8px;top:calc(63% + 58px);text-align:center;color:rgba(255,255,255,.82);font:500 15px/1.25 Inter,system-ui,sans-serif;letter-spacing:.2px;opacity:0;}
 
@@ -404,21 +404,20 @@
   <div class="ac-bg"></div><div class="ac-glow"></div>
   <svg class="ac-art" viewBox="0 0 512 512">
     <defs><linearGradient id="acG" x1="0" y1="0" x2="1" y2="1"><stop class="ac-s0" offset="0" stop-color="#E8334F"/><stop class="ac-s1" offset="1" stop-color="#A50D26"/></linearGradient></defs>
-    <ellipse class="ac-ring" cx="256" cy="412" rx="58" ry="12" fill="none" stroke-width="5" opacity="0"/>
-    <ellipse class="ac-ring2" cx="256" cy="412" rx="58" ry="12" fill="none" stroke-width="4" opacity="0"/>
+    <ellipse class="ac-ring" cx="256" cy="412" rx="58" ry="12" fill="none" stroke="#E03A53" stroke-width="4" style="opacity:0;transform-origin:256px 412px"/>
     <ellipse class="ac-sh" cx="256" cy="412" rx="58" ry="12" fill="#000" opacity="0.35"/>
     <g class="ac-pin">
       <path d="M256 408 C196 330 158 282 158 220 A98 98 0 1 1 354 220 C354 282 316 330 256 408Z" fill="url(#acG)"/>
       <circle cx="256" cy="220" r="62" fill="#fff"/>
-      <rect class="ac-h" x="218" y="208" width="76" height="24" rx="7"/>
-      <rect class="ac-v" x="244" y="182" width="24" height="76" rx="7"/>
+      <rect x="218" y="208" width="76" height="24" rx="7" fill="#C8102E"/>
+      <rect x="244" y="182" width="24" height="76" rx="7" fill="#C8102E"/>
     </g>
   </svg>
   <div class="ac-title">Ankara Nöbetçi Eczane</div>
   <div class="ac-tag">Tek dokunuşla nöbetçi eczanenizi bulun</div>
 </div>
 <script>
-// Açılış animasyonu: iğne büyür → hafifçe kalkıp yerine düşer, yerde halka yayılır → artı çizilir → ad ve slogan → perde yukarı çekilir.
+// Açılış animasyonu: iğne yumuşakça büyür → yerde tek halka yayılır → ad ve slogan belirir → perde yukarı çekilir.
 // Toplam ACILIS_SURE ms; dokununca perdeye atlar. Takılı kalmasın diye başladıktan en geç ACILIS_SURE + 2,5 sn sonra kalkar.
 var ACILIS_SURE = 1750, acilisAcik = document.documentElement.classList.contains('acilis');
 function acilisKapat(){
@@ -430,44 +429,26 @@ function acilisKapat(){
 (function(){
   const el = document.getElementById('acilis');
   if(!acilisAcik){ if(el) el.remove(); return; }
-  // İğne her zaman simgenin kırmızısıdır, renk seçimine göre boyanmaz: telefonun durağan açılış ekranı kırmızı olduğu için
-  // yeşil seçiliyken kırmızıdan yeşile dönüş göze batıyordu (kullanıcının telefon testi, 2026-11-29).
-  const C = { s0: [[232, 51, 79], [232, 51, 79]], s1: [[165, 13, 38], [165, 13, 38]], x: [[200, 16, 46], [200, 16, 46]], g: [[224, 58, 83], [224, 58, 83]] };
-  const K = ACILIS_SURE / 2250, T = { grow: [0, 450], drop: [380, 800], ring: [760, 1350], plusH: [700, 950], plusV: [860, 1120], pop: [1100, 1320], title: [900, 1250], tag: [1100, 1450], exit: [1800, 2250] };
+  // İğne her zaman simgenin kırmızısıdır, renk seçimine göre boyanmaz (yeşil seçiliyken kırmızıdan yeşile dönüş göze batıyordu).
+  const K = ACILIS_SURE / 2250, T = { grow: [0, 700], ring: [550, 1350], title: [600, 1050], tag: [850, 1300], exit: [1800, 2250] };
   Object.keys(T).forEach(k => { T[k] = T[k].map(x => x * K); });
   const clamp = x => Math.min(1, Math.max(0, x)), prog = (t, r) => clamp((t - r[0]) / (r[1] - r[0]));
   const easeOut = x => 1 - Math.pow(1 - x, 3), easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  const backOut = x => 1 + 2.6 * Math.pow(x - 1, 3) + 1.6 * Math.pow(x - 1, 2), lerp = (a, b, x) => a + (b - a) * x;
-  const bounce = x => { const n = 7.5625, d = 2.75; if(x < 1 / d) return n * x * x; if(x < 2 / d){ x -= 1.5 / d; return n * x * x + .75; } if(x < 2.5 / d){ x -= 2.25 / d; return n * x * x + .9375; } x -= 2.625 / d; return n * x * x + .984375; };
-  const mix = (c, x) => 'rgb(' + c[0].map((v, i) => Math.round(lerp(v, c[1][i], x))).join(',') + ')';
-  const q = c => el.querySelector(c), bg = q('.ac-bg'), glow = q('.ac-glow'), art = q('.ac-art'), pin = q('.ac-pin'), sh = q('.ac-sh'), ring = q('.ac-ring'), ring2 = q('.ac-ring2'),
-        ph = q('.ac-h'), pv = q('.ac-v'), s0 = q('.ac-s0'), s1 = q('.ac-s1'), title = q('.ac-title'), tag = q('.ac-tag');
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const q = c => el.querySelector(c), bg = q('.ac-bg'), glow = q('.ac-glow'), art = q('.ac-art'), ring = q('.ac-ring'), title = q('.ac-title'), tag = q('.ac-tag');
+  // Sakin akış (kullanıcının telefon testi, 2026-11-29: ilk hâli "çok titriyor"): sıçrama, yere düşme, artının silinip çizilmesi
+  // ve ikinci halka kaldırıldı. Yalnız yumuşak büyüme, tek halka, yazıların belirmesi ve perde. Kare başına yalnız transform / opacity değişir.
   function render(t){
     bg.style.opacity = easeOut(prog(t, [0, 350 * K]));
-    const cx = easeInOut(prog(t, T.grow));                                     // simgenin kırmızısından seçili renge
-    s0.setAttribute('stop-color', mix(C.s0, cx)); s1.setAttribute('stop-color', mix(C.s1, cx));
-    ph.setAttribute('fill', mix(C.x, cx)); pv.setAttribute('fill', mix(C.x, cx));
-    const gc = C.g[0].map((v, i) => Math.round(lerp(v, C.g[1][i], cx))).join(',');
-    glow.style.background = 'radial-gradient(circle,rgba(' + gc + ',.30) 0%,rgba(' + gc + ',0) 62%)';
-    ring.setAttribute('stroke', 'rgb(' + gc + ')'); ring2.setAttribute('stroke', 'rgb(' + gc + ')');
     glow.style.opacity = .9 * easeOut(prog(t, T.grow));
     const ex = easeInOut(prog(t, T.exit));
-    art.style.transform = 'scale(' + (lerp(.42, 1, backOut(prog(t, T.grow))) * (1 + .05 * Math.sin(Math.PI * prog(t, T.pop))) * (1 + .5 * ex)) + ')';
+    art.style.transform = 'scale(' + (lerp(.42, 1, easeOut(prog(t, T.grow))) * (1 + .5 * ex)) + ')';
     art.style.opacity = 1 - ex;
-    const d = prog(t, T.drop), up = d < .35 ? easeOut(d / .35) : 1 - bounce((d - .35) / .65), lift = 46 * up;
-    pin.setAttribute('transform', 'translate(0 ' + (-lift) + ')');
-    sh.setAttribute('rx', 58 - lift * .5); sh.setAttribute('opacity', .35 - lift * .004);
-    const r1 = prog(t, T.ring), r2 = prog(t, [T.ring[0] + 180 * K, T.ring[1] + 180 * K]);
-    ring.setAttribute('rx', 58 + 120 * easeOut(r1)); ring.setAttribute('ry', 12 + 25 * easeOut(r1)); ring.setAttribute('opacity', r1 > 0 && r1 < 1 ? .8 * (1 - r1) : 0);
-    ring2.setAttribute('rx', 58 + 120 * easeOut(r2)); ring2.setAttribute('ry', 12 + 25 * easeOut(r2)); ring2.setAttribute('opacity', r2 > 0 && r2 < 1 ? .6 * (1 - r2) : 0);
-    // artı: başta tam (durağan açılış ekranındaki gibi) görünür; iğne kalkarken silinir, yere değince yeniden çizilir
-    const hide = prog(t, [T.drop[0], T.drop[0] + 120 * K]);
-    const h = t < T.plusH[0] ? 1 - hide : easeOut(prog(t, T.plusH)), v = t < T.plusV[0] ? 1 - hide : easeOut(prog(t, T.plusV));
-    ph.setAttribute('width', 76 * h); ph.setAttribute('x', 256 - 38 * h); ph.setAttribute('opacity', h > 0 ? 1 : 0);
-    pv.setAttribute('height', 76 * v); pv.setAttribute('y', 220 - 38 * v); pv.setAttribute('opacity', v > 0 ? 1 : 0);
+    const r1 = prog(t, T.ring), rs = 1 + 1.6 * easeOut(r1);
+    ring.style.transform = 'scale(' + rs + ')'; ring.style.opacity = r1 > 0 && r1 < 1 ? .55 * (1 - r1) : 0;
     const ti = easeOut(prog(t, T.title)), ta = easeOut(prog(t, T.tag));
-    title.style.opacity = ti * (1 - ex); title.style.transform = 'translateY(' + ((1 - ti) * 14 - ex * 20) + 'px)';
-    tag.style.opacity = ta * (1 - ex); tag.style.transform = 'translateY(' + ((1 - ta) * 10 - ex * 20) + 'px)';
+    title.style.opacity = ti * (1 - ex); title.style.transform = 'translateY(' + ((1 - ti) * 10 - ex * 20) + 'px)';
+    tag.style.opacity = ta * (1 - ex); tag.style.transform = 'translateY(' + ((1 - ta) * 8 - ex * 20) + 'px)';
     el.style.transform = 'translateY(' + (-100 * easeInOut(prog(t, [T.exit[0] + 120 * K, T.exit[1]]))) + '%)';
     el.style.borderRadius = '0 0 ' + (40 * ex) + 'px ' + (40 * ex) + 'px';
   }
