@@ -1,5 +1,6 @@
 // "npx cap add android" ile üretilen Android projesine uygulamanın kendi parçalarını ekler:
-//   1) SesPlugin.java, PaylasPlugin.java ve MainActivity.java (android-ek/ klasöründen)
+//   1) SesPlugin.java, PaylasPlugin.java, WidgetPlugin.java, EnYakinWidget.java, SeritWidget.java ve MainActivity.java (android-ek/ klasöründen);
+//      widget alıcıları manifest'e, düzenleri ve yazıları android-ek/res/ ile res/ altına
 //   2) AndroidManifest.xml'e ses tanıma / sesli okuma için <queries> bloğu (Android 11+ paket görünürlüğü)
 //   3) Google'a otomatik uygulama yedeği kapatılır (allowBackup=false)
 //   4) Konum izni ("Konumuma en yakın" düğmesi; izin düğmeye basılınca sorulur)
@@ -25,7 +26,7 @@ if (!fs.existsSync(ana)) {
 // 1) Java dosyaları
 const javaHedef = path.join(ana, 'java', ...paket.split('.'));
 fs.mkdirSync(javaHedef, { recursive: true });
-for (const ad of ['SesPlugin.java', 'PaylasPlugin.java', 'MainActivity.java']) {
+for (const ad of ['SesPlugin.java', 'PaylasPlugin.java', 'WidgetPlugin.java', 'EnYakinWidget.java', 'SeritWidget.java', 'MainActivity.java']) {
   let kod = fs.readFileSync(path.join(kok, 'android-ek', ad), 'utf8');
   kod = kod.replace(/^package\s+[\w.]+;/m, 'package ' + paket + ';');
   fs.writeFileSync(path.join(javaHedef, ad), kod);
@@ -65,6 +66,20 @@ if (!mf.includes(haritaIsaret)) {
   const blok = ['', '    ' + haritaIsaret, '    <queries>', '        <intent>', '            <action android:name="android.intent.action.VIEW" />',
     '            <data android:scheme="geo" />', '        </intent>', '    </queries>', ''].join('\n');
   mf = mf.replace(/(<manifest\b[^>]*>)/, '$1\n' + blok);
+}
+
+// Ana ekran widget'ları: alıcılar <application> içine yazılır (düzenleri ve yazıları android-ek/res/ ile kopyalanır).
+const widgetIsaret = '<!-- nobetci-eczane: widget -->';
+if (!mf.includes(widgetIsaret)) {
+  const alici = (sinif, ad, bilgi) => [
+    '        <receiver android:name=".' + sinif + '" android:exported="true" android:label="@string/' + ad + '">',
+    '            <intent-filter>', '                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />', '            </intent-filter>',
+    '            <meta-data android:name="android.appwidget.provider" android:resource="@xml/' + bilgi + '" />',
+    '        </receiver>'].join('\n');
+  const blok = ['        ' + widgetIsaret, alici('EnYakinWidget', 'widget_enyakin_ad', 'widget_enyakin_info'), alici('SeritWidget', 'widget_serit_ad', 'widget_serit_info'), ''].join('\n');
+  const yeni = mf.replace(/([ \t]*<\/application>)/, blok + '$1');
+  if (yeni === mf) console.warn('UYARI: AndroidManifest.xml içinde </application> bulunamadı; widget alıcıları eklenemedi.');
+  mf = yeni;
 }
 
 // 4) Konum izni
@@ -134,4 +149,4 @@ if (fs.existsSync(adYol) && cfg.appName) {
   adNot = 'uygulama adı "' + cfg.appName + '", simge altı "' + simgeAdi + '"';
 }
 
-console.log('Android ekleri yerleştirildi: ' + path.relative(kok, javaHedef) + ' (SesPlugin, PaylasPlugin, MainActivity), AndroidManifest.xml (<queries>, konum izni, allowBackup=false), ' + surumNot + ', ' + simgeNot + ', ' + adNot + '.');
+console.log('Android ekleri yerleştirildi: ' + path.relative(kok, javaHedef) + ' (SesPlugin, PaylasPlugin, WidgetPlugin, iki widget, MainActivity), AndroidManifest.xml (<queries>, konum izni, widget alıcıları, allowBackup=false), ' + surumNot + ', ' + simgeNot + ', ' + adNot + '.');
