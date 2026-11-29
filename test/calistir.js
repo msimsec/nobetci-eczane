@@ -123,7 +123,7 @@ const CAP = () => {
     assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Koyu');
     await page.click('#setHome [data-set="helpCard"]');
     // Yardım: başlıklar kapalı gelir, dokununca açılır
-    assert.strictEqual(await page.locator('#helpCard details').count(), 12);
+    assert.strictEqual(await page.locator('#helpCard details').count(), 13);
     assert.ok((await page.locator('#helpCard').innerHTML()).includes('ankaraeczane@simsec.app'));
     assert.strictEqual(await page.locator('#helpCard details[open]').count(), 0);
     await page.click('#helpCard summary:has-text("Sesli arama")');
@@ -698,6 +698,20 @@ const CAP = () => {
     assert.strictEqual(await page.getAttribute('html', 'data-accent'), 'red');                // ilk boyamada da kırmızı
     await ayar(page, 'lookCard');
     assert.strictEqual(await page.getAttribute('#accentSeg button[data-v="red"]', 'aria-pressed'), 'true');
+    await ctx.close();
+  });
+
+  await dene('gündüz: sitenin geçerlilik satırı ayrı kutu olmaz, gündüz notuna eklenir; akşam yine ayrı kutuda görünür', async () => {
+    const { ctx, page } = await sayfaAc({ saat: '2026-11-25T14:00:00+03:00', cevap: () => uyari('26.11.2026', '25.11.2026') + YAPAY });
+    await page.waitForSelector('#list .ph');
+    assert.strictEqual(await metin(page, '#openBox'), 'Şu an eczaneler açık. Nöbet 19:00’da başlar. Liste 26 Kasım 09:30’a kadar geçerli.');
+    assert.strictEqual(await page.locator('#noticeBox').isHidden(), true);
+    assert.deepStrictEqual(await page.evaluate(() => [[8, 0], [9, 30], [13, 0], [19, 0], [20, 0], [0, 0], [7, 45], [6, 0]].map(x => untilText(Date.UTC(2026, 10, 26, x[0] - 3, x[1])).split('’')[1])),
+      ['e', 'a', 'e', 'a', 'ye', 'a', 'e', 'ya']);
+    await page.clock.setFixedTime(new Date('2026-11-25T20:00:00+03:00'));                     // akşam: gündüz notu yok, sitenin satırı görünür
+    await page.reload(); await page.waitForSelector('#list .ph');
+    assert.strictEqual(await page.locator('#openBox').isHidden(), true);
+    assert.ok((await metin(page, '#noticeBox')).includes("09:30'a kadar"));
     await ctx.close();
   });
 
