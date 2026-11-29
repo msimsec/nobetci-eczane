@@ -5,7 +5,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.widget.RemoteViews;
 
-/** Küçük widget (2×2): "En yakın" düğmesi uygulamayı açar, en yakın nöbetçi eczaneye yol tarifi başlatılır. */
+/** Küçük widget (2×1): simge uygulamayı açar; kırmızı konum düğmesi en yakın nöbetçi eczaneye yol tarifini başlatır. */
 public class EnYakinWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
