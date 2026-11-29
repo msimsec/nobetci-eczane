@@ -1,5 +1,6 @@
 // Uygulama simgesini ve açılış ekranını android-ek/res/ altına üretir ("npm run simge:uret").
-// Kaynak çizim bu dosyadadır (kırmızı konum iğnesi içinde artı, koyu zemin; eczane tabelası kırmızısı). Çıktılar depoda durur;
+// Kaynak çizim bu dosyadadır (kırmızı konum iğnesi içinde "E", koyu zemin; eczane tabelasındaki kırmızı E).
+// Aynı çizim www/index.html içindeki açılış animasyonunda (#acilis) da durur: biri değişirse öteki de değişir. Çıktılar depoda durur;
 // "npm run android:hazirla" onları Android projesine kopyalar. Yalnız çizim değişince yeniden çalıştırılır.
 // Playwright gerekir (npm test ile aynı).
 const fs = require('fs');
@@ -18,7 +19,7 @@ const ZEMIN = '<rect width="512" height="512" fill="url(#n)"/>';
 const IGNE = '<ellipse cx="256" cy="412" rx="58" ry="12" fill="#000" opacity="0.35"/>'
   + '<path d="M256 408 C196 330 158 282 158 220 A98 98 0 1 1 354 220 C354 282 316 330 256 408Z" fill="url(#g)"/>'
   + '<circle cx="256" cy="220" r="62" fill="#fff"/>'
-  + '<rect x="218" y="208" width="76" height="24" rx="7" fill="#C8102E"/><rect x="244" y="182" width="24" height="76" rx="7" fill="#C8102E"/>';
+  + '<rect x="229" y="180" width="16" height="80" rx="4.5" fill="#C8102E"/><rect x="229" y="180" width="52.8" height="16" rx="4.5" fill="#C8102E"/><rect x="229" y="212" width="45.4" height="16" rx="4.5" fill="#C8102E"/><rect x="229" y="244" width="52.8" height="16" rx="4.5" fill="#C8102E"/>';
 const svg = (govde, ek) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" ' + (ek || '') + '>' + DEFS + govde + '</svg>';
 // Uyarlanır simge katmanları 108 dp'dir, görünen alan ortadaki 72 dp: çizim 2/3 ölçekle ortaya konur.
 const ON = svg('<g transform="translate(85.33 85.33) scale(0.6667)">' + IGNE + '</g>');
