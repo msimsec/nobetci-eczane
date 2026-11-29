@@ -19,7 +19,7 @@ Bu uygulama Görev & Not gibi "hiçbir ağ isteği yapmaz" diyemez. Formlarda di
 | Mağaza metinleri (ad, kısa ve tam açıklama) | Yazılmadı |
 | Ekran görüntüleri ve öne çıkan görsel | Üretilmedi |
 | 512 × 512 mağaza simgesi | Üretilmedi (çizim `scripts/simge-uret.js` içinde hazır) |
-| Sitenin açılması (`ankaraeczane.simsec.app`) | Firebase sertifikası bekleniyor |
+| Sitenin açılması (`ankaraeczane.simsec.app`) | Tamam (2026-11-29; gizlilik adresi `https://ankaraeczane.simsec.app/gizlilik.html`) |
 | Uygulama kimliğinin kesinleşmesi | Şu an `app.simsec.eczane`; mağazadan sonra değişmez (bölüm 4) |
 | Ankara Eczacı Odası'ndan izin | Karar verilmedi (zorunlu değil, önerildi) |
 
