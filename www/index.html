@@ -236,6 +236,7 @@
   .ph.near{border-left-color:var(--amber);}
   .sub-head{margin:16px 4px 10px;font-size:13px;font-weight:700;color:var(--text-soft);}
   .sub-head:first-child{margin-top:0;}
+  .sub-head span{font-weight:500;}
   .more{text-align:center;margin:14px 0 4px;font-size:13.5px;color:var(--text-soft);}
   .more .btn{display:block;margin:8px auto 0;}
   .ph .p-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
@@ -546,7 +547,7 @@
       <h3>Yardım</h3>
       <details>
         <summary>Nöbetçi eczaneleri nasıl görürüm?</summary>
-        <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir; ilçe penceresinde her ilçenin yanında o günkü nöbetçi sayısı yazar. Üstteki renkli kartta nöbet günü ve nöbetçi sayısı görünür. Uygulama yalnız <b>Ankara</b> ve <b>Kırıkkale</b>'yi kapsar.</p>
+        <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir; başka ilçelerde 10 km içinde nöbetçi varsa en yakın üçü altta <b>Yakın ilçelerde</b> başlığıyla gösterilir (nöbet bölgeleri ilçe sınırına denk gelebilir). <b>Tüm ilçeler</b> şehrin tamamını gösterir; ilçe penceresinde her ilçenin yanında o günkü nöbetçi sayısı yazar. Üstteki renkli kartta nöbet günü ve nöbetçi sayısı görünür. Uygulama yalnız <b>Ankara</b> ve <b>Kırıkkale</b>'yi kapsar.</p>
         <p>Liste uygulama açılınca ve nöbet değişince kendiliğinden yenilenir; sağ üstteki <b>yenile</b> düğmesiyle siz de yenileyebilirsiniz.</p>
         <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz Ayarlar → <b>Açılış yeri</b> bölümünden sabit bir yer seçin.</p>
       </details>
@@ -1375,7 +1376,7 @@ const ICO_SHARE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" s
 function cardHtml(it){
   const p = it.p, tel = telHref(p.phone);
   // km: arama / en yakın sonucundaki mesafe (rozet yalnız mesafe); dkm: mesafeye göre sıralı listede ilçenin yanına yazılan mesafe
-  const badge = it.km != null ? kmText(it.km) : [p.district === OTHER ? '' : p.district, it.dkm != null ? kmText(it.dkm) : ''].filter(Boolean).join(' · ');
+  const badge = it.km != null ? kmText(it.km) : [p.district === OTHER ? '' : p.district, it.dkm != null ? kmText(it.dkm) : it.nkm != null ? kmText(it.nkm) : ''].filter(Boolean).join(' · ');
   const st = dutyState(p), hrs = hoursText(p);
   return '<article class="ph' + (it.km != null ? ' near' : '') + (st === 2 ? ' off' : '') + '">'
     + '<div class="p-top"><div class="p-name">' + escapeHtml(p.name) + '</div>'
@@ -1391,6 +1392,22 @@ function cardHtml(it){
     + '</div>'
     + (SUPPORT_EMAIL ? '<a class="p-rep" href="' + escapeHtml(reportHref(p, SUPPORT_EMAIL)) + '">Yanlış bilgi bildir</a>' : '')
     + '</article>';
+}
+
+// Komşu ilçeler (kullanıcı, 2026-11-29; mağaza yorumları: "nöbet bölgeleri ilçe sınırında, komşu ilçeye de bakmak gerekiyor").
+// İlçe seçiliyken başka ilçelerdeki en yakın nöbetçiler: en çok NEAR_DIST_N tane, NEAR_DIST_KM içinde. Mesafe, "Yakına göre"
+// açıksa kullanıcının konumuna, değilse seçili ilçedeki nöbetçilerin ortasına göredir (konum izni gerekmez). Yakında yoksa boş döner.
+const NEAR_DIST_KM = 10, NEAR_DIST_N = 3;
+function nearDistricts(){
+  const vd = V();
+  if(!vd || selDist === ALL) return { items: [], me: false };
+  const own = vd.list.filter(p => p.city === selCity && p.district === selDist && p.lat != null && dutyState(p) !== 2);
+  const me = !!(sortNear && myPos);
+  if(!me && !own.length) return { items: [], me };
+  const c = me ? myPos : { lat: own.reduce((a, p) => a + p.lat, 0) / own.length, lng: own.reduce((a, p) => a + p.lng, 0) / own.length };
+  const key = me ? 'dkm' : 'nkm';
+  return { me, items: vd.list.filter(p => !(p.city === selCity && p.district === selDist) && p.lat != null && dutyState(p) !== 2)
+    .map(p => ({ p, d: haversineKm(c, p) })).filter(x => x.d <= NEAR_DIST_KM).sort((a, b) => a.d - b.d).slice(0, NEAR_DIST_N).map(x => ({ p: x.p, [key]: x.d })) };
 }
 
 function districtsOf(city){ const vd = V(); return (vd && vd.districts && vd.districts[city]) || sourceOf(city).fixedDistricts[city] || []; }
@@ -1566,7 +1583,11 @@ function render(){
       + (searchRes.fuzzy && lsGet(LS.near, '1') === '1'
         ? '<div class="more">Aradığınız bunlar değilse<button class="btn" type="button" id="nearBtn">En yakını bul</button></div>' : '');
     if($('nearBtn')) $('nearBtn').onclick = () => runSearch(query, { full: true, near: true });
-  } else list.innerHTML = items.map(cardHtml).join('');
+  } else {
+    const nd = searchRes ? { items: [] } : nearDistricts();
+    list.innerHTML = items.map(cardHtml).join('')
+      + (nd.items.length ? '<div class="sub-head">Yakın ilçelerde' + (nd.me ? '' : ' <span>· mesafe seçili ilçedeki nöbetçilere göre</span>') + '</div>' + nd.items.map(cardHtml).join('') : '');
+  }
 
   const src = sourceOf(selCity);
   $('footNote').innerHTML = data

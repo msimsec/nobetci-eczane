@@ -737,6 +737,24 @@ const CAP = () => {
     await s.ctx.close();
   });
 
+  await dene('komşu ilçe: ilçe seçiliyken 10 km içindeki başka ilçe nöbetçileri "Yakın ilçelerde" başlığıyla gelir', async () => {
+    const { ctx, page } = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => YAPAY, konum: [39.969, 32.831] });
+    await page.waitForSelector('#list .ph');
+    assert.strictEqual(await page.locator('#list .sub-head').count(), 0);                    // "Tüm ilçeler"de başlık yok
+    await page.evaluate(() => { selDist = 'Çankaya'; render(); });
+    assert.deepStrictEqual(await adlar(page), ['CİNNAH ÖRNEK ECZANESİ', 'ALİ PAŞA ECZANESİ', 'ETLİK ECZANESİ']);   // 37 km'deki Kazan gelmez
+    assert.ok((await metin(page, '#list .sub-head')).startsWith('Yakın ilçelerde'));
+    assert.strictEqual(await metin(page, '#list .ph:last-of-type .p-dist'), 'Keçiören · 8,0 km');
+    assert.strictEqual(await metin(page, '#heroCount'), '2');                                // sayı yalnız seçili ilçe
+    await page.click('#sortBtn');                                                            // "Yakına göre": mesafe kullanıcının konumuna göre
+    await page.waitForFunction(() => sortNear);
+    assert.strictEqual(await metin(page, '#list .sub-head'), 'Yakın ilçelerde');
+    assert.ok(/^Keçiören · \d/.test(await metin(page, '#list .ph:last-of-type .p-dist')));
+    await page.fill('#searchInput', 'cinnah'); await page.waitForSelector('#resultBox:not([hidden])');
+    assert.strictEqual(await page.locator('#list .sub-head').count(), 0);                    // aramada yok
+    await ctx.close();
+  });
+
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {
     let s = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => '<div class="baska-yapi">yok</div>' });
     await s.page.waitForSelector('#retryBtn');
