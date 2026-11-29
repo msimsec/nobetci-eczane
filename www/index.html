@@ -575,7 +575,7 @@
       </details>
       <details>
         <summary>Bana en yakın eczaneyi nasıl bulurum?</summary>
-        <p><b>Konumuma en yakın nöbetçi</b> düğmesi, seçili şehre ve ilçeye bakmadan size en yakın beş eczaneyi gösterir. Liste başlığındaki <b>Yakına göre</b> düğmesi ise bütün listeyi yakından uzağa sıralar ve her kartta mesafeyi yazar.</p>
+        <p><b>Konumuma en yakın nöbetçi</b> düğmesi, seçili şehre ve ilçeye bakmadan size en yakın beş eczaneyi gösterir; ilçe seçimi <b>Tüm ilçeler</b>'e döner. Liste başlığındaki <b>Yakına göre</b> düğmesi ise bütün listeyi yakından uzağa sıralar ve her kartta mesafeyi yazar.</p>
         <p>İlk kullanımda telefon konum izni ister. Mesafeler kuş uçuşudur; yol mesafesi daha uzun olabilir. Konumunuz yalnız bu telefonda hesap için kullanılır, saklanmaz, hiçbir yere gönderilmez.</p>
         <p>Ankara ve Kırıkkale dışındaysanız uygulama bunu söyler. Haritadaki yeri bilinmeyen eczane sıralamada sona düşer. Bu düğmeleri Ayarlar → <b>Konum</b> bölümünden kapatabilirsiniz.</p>
       </details>
@@ -1152,11 +1152,17 @@ function nearMe(){
   const seq = ++geoSeq;
   clearTimeout(typeTimer); stopSpeak();
   query = ''; $('searchInput').value = ''; $('searchClear').hidden = true;
+  // Sonuç ilçe seçimine bakmaz; seçili ilçe ekranda kalırsa "o ilçenin en yakınları" sanılır (kullanıcı, 2026-11-29).
+  // İlçe "Tüm ilçeler"e döner, şehir konumun bulunduğu il olur. Konum alınamazsa önceki seçim geri gelir.
+  const prevCity = selCity, prevDist = selDist;
+  selDist = ALL;
   searchRes = { q: '', mode: 'busy', items: [], speech: '', here: true }; render();
   navigator.geolocation.getCurrentPosition(async pos => {
     if(seq !== geoSeq) return;
     const pt = { lat: pos.coords.latitude, lng: pos.coords.longitude }, c = cityAt(pt);
     myPos = pt;
+    if(c && c !== selCity && sourceOf(c) === sourceOf(selCity)) selCity = c;
+    saveSel();
     if(c && sourceOf(c) !== sourceOf(selCity)){                 // konum başka bir kaynağın ilinde: o ile geçilir
       selCity = c; selDist = ALL; saveSel(); syncSource(); render();
       await load(false);
@@ -1166,6 +1172,7 @@ function nearMe(){
     nearResult(pt); render();
   }, err => {
     if(seq !== geoSeq) return;
+    if(selCity === prevCity && selDist === ALL) selDist = prevDist;
     const msg = err && err.code === 1 ? 'Konum izni verilmedi. İzni telefonun uygulama ayarlarından açabilirsiniz.'
       : 'Konum alınamadı. Telefonda konumun açık olduğunu kontrol edin.';
     searchRes = { q: '', mode: 'none', items: [], speech: '', here: true, msg }; render();

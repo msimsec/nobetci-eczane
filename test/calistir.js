@@ -715,6 +715,28 @@ const CAP = () => {
     await ctx.close();
   });
 
+  await dene('konumuma en yakın: seçili ilçe "Tüm ilçeler"e döner; izin verilmezse seçim yerinde kalır', async () => {
+    const { ctx, page } = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => YAPAY, konum: [39.969, 32.831] });
+    await page.waitForSelector('#list .ph');
+    await page.evaluate(() => { selDist = 'Çankaya'; saveSel(); render(); });
+    assert.strictEqual(await metin(page, '#distBtn'), 'Çankaya');
+    await page.click('#locBtn');
+    await page.waitForFunction(() => searchRes && searchRes.mode === 'near');
+    assert.strictEqual(await metin(page, '#distBtn'), 'Tüm ilçeler');
+    assert.strictEqual(await metin(page, '#cityBtn'), 'Ankara');
+    assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem(LS.sel)).dist), '');
+    await page.click('#resultClose');
+    assert.strictEqual(await metin(page, '#distBtn'), 'Tüm ilçeler');
+    await ctx.close();
+    const s = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => YAPAY });       // konum izni yok
+    await s.page.waitForSelector('#list .ph');
+    await s.page.evaluate(() => { selDist = 'Çankaya'; saveSel(); render(); });
+    await s.page.click('#locBtn');
+    await s.page.waitForFunction(() => searchRes && searchRes.mode === 'none');
+    assert.strictEqual(await metin(s.page, '#distBtn'), 'Çankaya');
+    await s.ctx.close();
+  });
+
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {
     let s = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => '<div class="baska-yapi">yok</div>' });
     await s.page.waitForSelector('#retryBtn');

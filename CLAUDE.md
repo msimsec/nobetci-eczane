@@ -44,7 +44,7 @@ Ankara ve Kırıkkale için ilçe seçilince o günün nöbetçi eczanelerini li
 - **Arama seçili şehrin tamamında yapılır; ilçe seçiliyse o ilçedeki eşleşmeler üstte**, diğerleri "Diğer ilçelerde" başlığıyla altta gösterilir (kullanıcı, 2026-11-22).
 - Birebir eşleşme yoksa benzer yazıma bakılır (`fuzzyMatch`: 5+ harfli sözcükte 1, 8+ harflide 2 harf fark; sayı ve kısa sözcük birebir). Benzer sonuçlar "tam eşleşme yok" diye gösterilir, altında "En yakını bul" kalır.
 - Konum araması ilin sınır kutusuyla sınırlanır (`SRC_AEO.bbox`); kutu dışında çıkan yer sayılmaz. Yeni kaynak eklenirse illerinin kutusunu vermelidir.
-- **Konumuma en yakın** (kullanıcı, 2026-11-22): `#locBtn` → `nearMe`, tarayıcının `navigator.geolocation`'ı (ayrı eklenti yok; izni Capacitor'ın WebView'ı sorar). Konum yalnız telefonda mesafe hesabında kullanılır, saklanmaz, dışarı gitmez. Şehir seçimine bakmaz, en yakın beş eczane. Ayarlar'dan kapatılır.
+- **Konumuma en yakın** (kullanıcı, 2026-11-22): `#locBtn` → `nearMe`, tarayıcının `navigator.geolocation`'ı (ayrı eklenti yok; izni Capacitor'ın WebView'ı sorar). Konum yalnız telefonda mesafe hesabında kullanılır, saklanmaz, dışarı gitmez. Şehir seçimine bakmaz, en yakın beş eczane. **Düğmeye basınca ilçe seçimi "Tüm ilçeler"e döner, şehir konumun ili olur** (kullanıcı, 2026-11-29: seçili ilçe ekranda kalınca kafa karıştırıyordu); konum alınamazsa önceki seçim geri gelir. Ayarlar'dan kapatılır.
 - "Yol tarifi" Google Haritalar'ın yol tarifi bağlantısını açar (`maps/dir`, başlangıç verilmez).
 - **API eklenmiyor.** Bakılanlar (NosyAPI, Turkpidya) `arsiv/diger-iller/README.md`'de.
 
