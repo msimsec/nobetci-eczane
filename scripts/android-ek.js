@@ -57,6 +57,15 @@ if (!mf.includes(isaret)) {
   mf = yeni;
 }
 mf = mf.replace(/android:allowBackup="true"/, 'android:allowBackup="false"');
+if (!/android:allowBackup="false"/.test(mf)) console.warn('UYARI: AndroidManifest.xml içinde allowBackup="false" yapılamadı; Gizlilik sayfası "Google yedeklemesi kapalı" diyor, elle denetleyin.');
+
+// Harita uygulaması var mı diye bakabilmek için (PaylasPlugin.harita) geo: bağlantısı görünür kılınır.
+const haritaIsaret = '<!-- nobetci-eczane: harita -->';
+if (!mf.includes(haritaIsaret)) {
+  const blok = ['', '    ' + haritaIsaret, '    <queries>', '        <intent>', '            <action android:name="android.intent.action.VIEW" />',
+    '            <data android:scheme="geo" />', '        </intent>', '    </queries>', ''].join('\n');
+  mf = mf.replace(/(<manifest\b[^>]*>)/, '$1\n' + blok);
+}
 
 // 4) Konum izni
 const konumIsaret = '<!-- nobetci-eczane: konum -->';

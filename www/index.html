@@ -44,7 +44,7 @@
     --danger-soft:rgba(208,86,76,0.14);
     --hero:#1B7F5A;
     --hero-text:#FFFFFF;
-    --hero-soft:rgba(255,255,255,0.78);
+    --hero-soft:rgba(255,255,255,0.92);
     --shadow:0 2px 10px rgba(0,0,0,0.25);
     --radius:16px;
     color-scheme:dark;
@@ -117,7 +117,7 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;
   }
   .hero .h-count b{font-size:22px;font-weight:800;}
-  .hero .h-count span{font-size:10.5px;color:var(--hero-soft);}
+  .hero .h-count span{font-size:11.5px;color:var(--hero-text);}
 
   .card{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);}
   .card h3{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--accent-text);}
@@ -151,6 +151,9 @@
   .sheet-list .opt.zero em{opacity:0.55;}
   .notice{border:1px solid var(--amber);background:var(--amber-soft);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:13.5px;}
   /* Eski liste uyarısı: gösterilen liste güncel nöbete ait olmayabilir */
+  /* Gündüz: eczaneler açık, nöbet henüz başlamadı */
+  .notice.open{border-color:var(--green);background:var(--accent-soft);}
+  .notice.open b{color:var(--accent-text);}
   .notice.old{border:2px solid var(--danger);background:var(--danger-soft);padding:12px 14px;font-size:14px;}
   .notice.old b{display:block;font-size:15px;font-weight:800;color:var(--danger);margin-bottom:3px;}
   .notice.old .btn{margin-top:10px;}
@@ -185,7 +188,7 @@
   .result.warn{border-color:var(--amber);background:var(--amber-soft);}
   .result .r-text{flex:1;min-width:0;font-size:14px;}
   .result .r-text b{font-weight:700;}
-  .result .r-btn{border:0;background:transparent;color:var(--text);width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;}
+  .result .r-btn{border:0;background:transparent;color:var(--text);width:44px;height:44px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;}
   .result .r-btn svg{width:20px;height:20px;}
   /* Okuma sürerken hoparlör yerine durdur karesi görünür */
   #speakBtn .i-stop{display:none;}
@@ -195,11 +198,11 @@
 
   .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px;}
   .list-head h2{margin:0;font-size:15px;font-weight:700;color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .sort-btn{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);font-size:12.5px;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:6px;}
+  .sort-btn{flex:none;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);font-size:12.5px;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:6px;}
   .sort-btn svg{width:14px;height:14px;}
   .sort-btn.on{background:var(--accent-soft);border-color:var(--green);color:var(--accent-text);}
   .day-seg{margin-bottom:12px;}
-  .day-seg .seg button{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .day-seg .seg button{font-size:13px;height:auto;min-height:40px;padding:4px 6px;line-height:1.25;}
 
   .ph{
     background:var(--panel);border:1px solid var(--border);border-left:5px solid var(--green);
@@ -225,7 +228,8 @@
   .ph .p-act{display:grid;grid-template-columns:1fr 1fr 46px;gap:8px;margin-top:12px;}
   .ph .p-act button.share{height:46px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;}
   .ph .p-act button.share:active{filter:brightness(0.93);}
-  .ph .p-rep{display:block;margin-top:10px;font-size:12.5px;color:var(--text-soft);text-align:right;}
+  .ph .p-rep{display:block;width:max-content;margin:8px 0 -8px auto;padding:12px 0 10px 16px;font-size:12.5px;color:var(--text-soft);text-align:right;}
+  #searchInput{scroll-margin-top:14px;}
   .ph .p-act a{
     height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;
     text-decoration:none;font-weight:700;font-size:14.5px;border:1px solid var(--border);background:var(--card);color:var(--text);
@@ -271,7 +275,7 @@
   .set-row .s-t{font-weight:600;font-size:14.5px;}
   .set-row .s-s{font-size:12.5px;color:var(--text-soft);margin-top:2px;}
   .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:4px;}
-  .seg button{border:0;background:transparent;height:40px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--text-soft);padding:0 6px;}
+  .seg button{border:0;background:transparent;min-height:40px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--text-soft);padding:0 6px;}
   .seg button.sel{background:var(--green);color:#fff;}
   .sw{position:relative;width:52px;height:30px;flex:none;}
   .sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1;}
@@ -342,7 +346,6 @@
     background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:30;max-width:88vw;text-align:center;
   }
   @media (max-width:360px){
-    .pick{grid-template-columns:1fr;}
     .hero .h-date{font-size:17px;}
   }
 </style>
@@ -408,6 +411,7 @@
       <span id="oldText"></span><br>
       <button class="btn" id="oldRetry" type="button">Yeniden dene</button>
     </div>
+    <div class="notice open" id="openBox" hidden role="status"></div>
     <div class="notice" id="noticeBox" hidden></div>
 
     <div class="result" id="resultBox" hidden role="status" aria-live="polite">
@@ -486,7 +490,7 @@
     <div class="card" id="voiceCard">
       <h3>Sesli arama</h3>
       <div class="set-row">
-        <div><div class="s-t">Mikrofon düğmesi</div><div class="s-s">Cadde ya da mahalle adını söyleyerek ara</div></div>
+        <div><div class="s-t">Mikrofon düğmesi</div><div class="s-s">Cadde ya da mahalle adını söyleyerek arayın</div></div>
         <label class="sw"><input type="checkbox" id="setMic" aria-label="Mikrofon düğmesi"><i></i></label>
       </div>
       <div class="set-row">
@@ -513,22 +517,28 @@
       <details>
         <summary>Nöbetçi eczaneleri nasıl görürüm?</summary>
         <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir. Üstteki yeşil kartta nöbet günü ve nöbetçi sayısı yazar.</p>
-        <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz yukarıdaki <b>Açılışta gösterilecek yer</b> bölümünden sabit bir yer seçin.</p>
+        <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz Ayarlar → <b>Açılış yeri</b> bölümünden sabit bir yer seçin.</p>
+      </details>
+      <details>
+        <summary>Gündüz neden “Şu an eczaneler açık” yazıyor?</summary>
+        <p>Hafta içi ve cumartesi günleri nöbet akşam <b>19:00</b>'da başlar ve ertesi sabah <b>09:30</b>'a kadar sürer. Gündüz bütün eczaneler açık olduğu için uygulama bunu üstte söyler; listedeki eczaneler o akşamın nöbetçileridir.</p>
+        <p><b>Pazar</b> günleri, resmî tatillerde ve bayramlarda nöbet sabah 09:30'dan ertesi sabah 09:30'a kadar tam gündür. <b>Arife</b> günleri ve <b>28 Ekim</b>'de nöbet 13:00'te başlar.</p>
+        <p>Bu saatler Ankara ve Kırıkkale'deki genel uygulamadır; özel bir günde değişmiş olabilir. Emin olmak için eczaneyi arayın.</p>
       </details>
       <details>
         <summary>Yarının nöbetçilerine nasıl bakarım?</summary>
-        <p><b>Nöbet günü</b> satırındaki ikinci düğme bir sonraki günün listesini getirir. Bu liste o güne kadar değişebilir. Oda sonraki günü henüz yayımlamadıysa “henüz yayımlanmamış” yazar.</p>
+        <p><b>Nöbet günü</b> satırındaki ikinci düğme bir sonraki günün listesini getirir. Bu liste o güne kadar değişebilir. Oda sonraki günü henüz yayımlamadıysa “henüz yayımlanmamış” yazar. Sabah 09:30’dan önce ikinci düğme o günün akşamıdır; o liste nöbet değişince görünür.</p>
         <p>Nöbet sabah değişir. Sabah erken saatlerde ilk düğme hâlâ bir önceki günün nöbetini gösterir; bu doğrudur, o eczaneler sabaha kadar nöbetçidir.</p>
       </details>
       <details>
         <summary>Cadde ya da mahalle adıyla nasıl ararım?</summary>
         <p>Arama kutusuna cadde, sokak, mahalle ya da eczane adını yazın. Küçük yazım hataları sorun olmaz (“cinah” yazsanız da Cinnah bulunur). Arama seçili şehrin tamamında yapılır; ilçe seçiliyse o ilçedeki sonuçlar üstte gelir.</p>
-        <p>Adreste nöbetçi yoksa <b>En yakını bul</b> düğmesi, yazdığınız yere en yakın üç eczaneyi mesafesiyle gösterir.</p>
+        <p>Adreste nöbetçi yoksa yazdığınız yere en yakın üç eczane mesafesiyle gösterilir: klavyede <b>Ara</b>’ya basınca ya da sesli aramada kendiliğinden, yazarken <b>En yakını bul</b> düğmesiyle. Bunun için yer adı koordinata çevrilmek üzere OpenStreetMap’e gönderilir; Ayarlar → <b>Sesli arama</b> → <b>Bulunamazsa en yakını göster</b> ile kapatabilirsiniz.</p>
       </details>
       <details>
         <summary>Sesli arama ve sesli okuma</summary>
-        <p>Arama kutusunun yanındaki yeşil <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir ve sesli okunur.</p>
-        <p>Okumayı kesmek için sonuç satırındaki <b>kırmızı kare</b> düğmeye basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını yukarıdaki <b>Sesli arama</b> bölümünden ayarlayabilirsiniz.</p>
+        <p>Arama kutusunun yanındaki yeşil <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir; <b>Sonucu sesli oku</b> açıksa sesli de okunur.</p>
+        <p>Okumayı kesmek için sonuç satırındaki <b>kırmızı kare</b> düğmeye basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz.</p>
       </details>
       <details>
         <summary>Bana en yakın eczaneyi nasıl bulurum?</summary>
@@ -545,7 +555,7 @@
       </details>
       <details>
         <summary>İnternet yokken çalışır mı?</summary>
-        <p>Son alınan liste telefonda saklanır ve internet yokken de görünür; altında “çevrimdışı, kayıtlı liste” yazar. Liste eskiyse kırmızı uyarı çıkar. Yer adına göre en yakını bulma ve sonraki günün listesi internet ister.</p>
+        <p>Son alınan liste telefonda saklanır ve internet yokken de görünür; altında “yenilenemedi, kayıtlı liste” yazar. Liste eskiyse kırmızı uyarı çıkar. Yer adına göre en yakını bulma ve sonraki günün listesi internet ister.</p>
       </details>
       <details>
         <summary>Liste yanlışsa ya da eczane kapalıysa?</summary>
@@ -562,11 +572,11 @@
     <!-- Gizlilik (Görev & Not'taki düzen: verilen sözler + izinler). Metin uygulamanın gerçek davranışını anlatır;
          yeni izin, ağ isteği ya da dışa veri gönderen özellik eklenirse burası ve site-ankaraeczane/gizlilik.html birlikte güncellenir. -->
     <div class="card" id="privCard">
-      <h3>🛡️ Gizlilik</h3>
+      <h3><span aria-hidden="true">🛡️</span> Gizlilik</h3>
       <p class="pv-lead">Gizliliğiniz bizim için önemli. Bu uygulama eczane bulmanız için var; sizinle ilgili hiçbir şeyi bilmesi gerekmiyor.</p>
       <h4 class="pv-h">Size verdiğimiz sözler</h4>
       <ul class="pv-list">
-        <li><span class="pv-ic" aria-hidden="true">🔐</span><div><b>Hakkınızda veri toplamıyoruz</b><small>Hesap açmazsınız; sunucumuz yok, uygulama bize ya da başka birine hiçbir bilgi göndermez.</small></div></li>
+        <li><span class="pv-ic" aria-hidden="true">🔐</span><div><b>Hakkınızda veri toplamıyoruz</b><small>Hesap açmazsınız; sunucumuz yok, uygulama sizinle ilgili hiçbir bilgiyi bize ya da başka birine göndermez.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🚫</span><div><b>Reklam göstermiyoruz</b><small>Gece yarısı eczane ararken reklam beklemezsiniz.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">👁️</span><div><b>Sizi izlemiyoruz</b><small>Analiz, izleme ya da reklam aracı yok. Ne aradığınızı bilmiyoruz, bilmek de istemiyoruz.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">💸</span><div><b>Verilerinizi satmıyoruz</b><small>Satacak veri yok; hiçbirini toplamıyoruz.</small></div></li>
@@ -575,7 +585,7 @@
       <h4 class="pv-h">İzinler ve telefonun servisleri</h4>
       <ul class="pv-list">
         <li><span class="pv-ic" aria-hidden="true">📍</span><div><b>Konum</b><small>Yalnız “Konumuma en yakın” ya da “Yakına göre” düğmesine basarsanız istenir. Konum bu telefonda mesafe hesabı için o an kullanılır; saklanmaz, hiçbir yere gönderilmez. Düğmeleri Ayarlar → Konum'dan kapatabilirsiniz.</small></div></li>
-        <li><span class="pv-ic" aria-hidden="true">🌐</span><div><b>İnternet</b><small>Nöbet listesi Ankara Eczacı Odası'nın sitesinden (aeo.org.tr) alınır; her sitede olduğu gibi IP adresiniz o sunucuda görülebilir. “Bulunamazsa en yakını göster” açıkken aradığınız yer adı koordinat için OpenStreetMap'e (Nominatim) gönderilir; konumunuz gönderilmez.</small></div></li>
+        <li><span class="pv-ic" aria-hidden="true">🌐</span><div><b>İnternet</b><small>Nöbet listesi Ankara Eczacı Odası'nın sitesinden (aeo.org.tr) alınır; her sitede olduğu gibi IP adresiniz o sunucuda görülebilir. “Bulunamazsa en yakını göster” açıkken aradığınız yer adı koordinat için OpenStreetMap'e (Nominatim) gönderilir (IP adresiniz orada da görülebilir); konumunuz gönderilmez.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🎤</span><div><b>Sesli arama</b><small>Uygulama mikrofon izni istemez; telefonun ses tanıma penceresi açılır ve konuşmanız o servise (çoğu telefonda Google) gider. Uygulamaya yalnız yazıya çevrilmiş metin gelir.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🗺️</span><div><b>Ara, Yol tarifi, Paylaş</b><small>Telefonunuzdaki başka bir uygulamayı açar (telefon, harita, mesajlaşma). Oraya eczanenin adı, adresi, telefonu ve konumu gider.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">📱</span><div><b>Telefonda saklananlar</b><small>Seçtiğiniz şehir ve ilçe, ayarlarınız ve son alınan nöbet listesi. Başka bir şey saklanmaz.</small></div></li>
@@ -586,7 +596,7 @@
 
     <!-- Geri bildirim: telefonun e-posta uygulaması açılır; alıcı SUPPORT_EMAIL. Adres boşken kart görünmez. -->
     <div class="card" id="fbCard" hidden>
-      <h3>💬 Geri bildirim</h3>
+      <h3><span aria-hidden="true">💬</span> Geri bildirim</h3>
       <p class="pv-lead">Bir hata mı buldunuz, ya da bir fikriniz mi var? Yazın, okuyalım. Her mesaj uygulamayı daha iyi yapıyor.</p>
       <ul class="pv-list pv-act" style="margin-top:12px">
         <li><a id="fbBug"><span class="pv-ic" aria-hidden="true">🐞</span><div><b>Hata bildir</b><small>Ne yaparken ne oldu? Ekran görüntüsünü e-postaya ekleyebilirsiniz.</small></div><span class="pv-ch" aria-hidden="true">›</span></a></li>
@@ -598,6 +608,7 @@
     <div class="card about" id="aboutCard">
       <h3>Hakkında</h3>
       <p id="aboutSrc"></p>
+      <p>Yer adından konum bulma: © OpenStreetMap katkıcıları (Nominatim).</p>
       <p id="aboutUpdated"><b>Son güncelleme:</b> —</p>
       <p>Nöbet listesi son anda değişebilir. Gitmeden önce eczaneyi arayın. Acil durumda 112'yi arayın.</p>
       <p>Bu uygulama Ankara Eczacı Odası'nın resmî uygulaması değildir; liste odanın herkese açık nöbet sayfasından okunur.</p>
@@ -608,7 +619,7 @@
 
 <nav class="app-tabs" id="appTabs" aria-label="Sekmeler">
   <div class="tabs-in">
-    <button type="button" data-tab="liste" class="active">
+    <button type="button" data-tab="liste" class="active" aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
       Eczaneler
     </button>
@@ -734,7 +745,7 @@ const OTHER = 'Diğer';
 const AEO_DISTRICTS = {
   'Ankara': ['Akyurt','Altındağ','Ayaş','Bala','Beypazarı','Çamlıdere','Çankaya','Çubuk','Elmadağ','Etimesgut','Evren','Gölbaşı','Güdül','Haymana',
     'Kahramankazan','Kalecik','Keçiören','Kızılcahamam','Mamak','Nallıhan','Polatlı','Pursaklar','Sincan','Şereflikoçhisar','Yenimahalle'],
-  'Kırıkkale': ['Bahşılı','Balışeyh','Delice','Karakeçili','Keskin','Merkez','Sulakyurt','Yahşihan']
+  'Kırıkkale': ['Bahşılı','Balışeyh','Çelebi','Delice','Karakeçili','Keskin','Merkez','Sulakyurt','Yahşihan']
 };
 function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
@@ -766,8 +777,8 @@ const SRC_AEO = {
     const list = [];
     boxes.forEach((box, i) => {
       const h4 = box.querySelector('h4'), p = box.querySelector('.text p');
-      const name = (h4 && h4.textContent || '').replace(/\s+/g, ' ').trim();
-      if(!name || !p) return;
+      const name = (h4 && h4.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+      if(!name || !p || list.length >= 1000) return;                 // beklenmedik büyüklükte cevap ekranı ve önbelleği doldurmasın
       // <p>adres <br> tarif <span>telefon</span></p>
       let address = '', note = '', afterBr = false, phone = '';
       p.childNodes.forEach(n => {
@@ -776,9 +787,9 @@ const SRC_AEO = {
         const t = n.textContent || '';
         if(afterBr) note += t; else address += t;
       });
-      address = address.replace(/\s+/g, ' ').trim();
-      note = note.replace(/\s+/g, ' ').trim().replace(/^[“"”]+|[“"”]+$/g, '').trim();
-      phone = phone.replace(/\s+/g, ' ').trim();
+      address = address.replace(/\s+/g, ' ').trim().slice(0, 400);
+      note = note.replace(/\s+/g, ' ').trim().replace(/^[“"”]+|[“"”]+$/g, '').trim().slice(0, 400);
+      phone = phone.replace(/\s+/g, ' ').trim().slice(0, 40);
       let lat = null, lng = null;
       box.querySelectorAll('a[href]').forEach(a => {
         const m = /[?&](?:query|q|daddr|destination)=(-?\d{1,2}\.\d+)(?:,|%2C)\s*(-?\d{1,3}\.\d+)/i.exec(a.getAttribute('href') || '');
@@ -795,7 +806,7 @@ const SRC_AEO = {
     list.forEach(p => { if(p.district !== OTHER && !districts[p.city].includes(p.district)) districts[p.city].push(p.district); });
     Object.keys(districts).forEach(c => districts[c].sort((a, b) => a.localeCompare(b, 'tr')));
     // Sitenin uyarı satırı: "22.11.2026 saat 09:30'a kadar 21.11.2026 tarihli nöbet listesi geçerlidir."
-    // Baştaki tarih ve saat listenin geçerlilik sonudur; saat koda yazılmaz (ile ve güne göre değişir), siteden okunur.
+    // Baştaki tarih ve saat listenin geçerlilik sonudur; siteden okunur (site vermezse validEnd 09:30'u kullanır).
     let notice = '', duty = date || '', until = 0;
     const al = doc.querySelector('.alert-nobet');
     if(al){
@@ -808,9 +819,9 @@ const SRC_AEO = {
     }
     return { duty, districts, list, notice, until };
   },
-  // date verilmezse telefonun bugünkü tarihi istenir; sonraki nöbet günü için tarih verilir.
+  // date verilmezse Türkiye'nin bugünkü tarihi istenir (telefonun saat dilimi farklı olabilir); sonraki nöbet günü için tarih verilir.
   async fetchAll(date){
-    date = date || ymd(new Date());
+    date = date || trNow().ymd;
     let r = await httpGet(this.listUrl(date), { 'Accept': 'application/json, text/plain, */*' });
     if(typeof r === 'string'){
       try{ r = JSON.parse(r); }
@@ -851,6 +862,53 @@ function hoursText(p){
   return st === 2 ? 'Nöbeti bitti · ' + endTxt : st === 1 ? 'Henüz nöbetçi değil · başlangıç ' + dayWord(p.from) + clock(new Date(p.from)) : 'Nöbetçi · bitiş ' + endTxt;
 }
 
+/* ---------- Nöbet saatleri (Ankara ve Kırıkkale; kural kullanıcıdan, 2026-11-28) ----------
+   Nöbet her gün ertesi sabah 09:30'da biter. Başlangıç: hafta içi ve cumartesi 19:00; pazar, resmî tatil ve bayramlarda 09:30
+   (tam gün nöbet); arife günleri ve 28 Ekim'de 13:00. 09:30 ile başlangıç arasında eczaneler normal çalışır: liste o günün
+   nöbetçilerini gösterir ama nöbet henüz başlamamıştır. Bu saatler "şu an eczaneler açık" notu için kullanılır;
+   listenin geçerliliği önce sitenin kendi satırından okunur, site vermezse 09:30 (validEnd).
+   Dinî bayram tarihleri Diyanet'in dinî günler listesinden. Listede olmayan yılda not hiç gösterilmez (yanlış söylemesin);
+   her yıl bir sonraki yıl eklenir. */
+const DUTY_END_MIN = 9 * 60 + 30;
+const DUTY_FIXED_FULL = ['01-01', '04-23', '05-01', '05-19', '07-15', '08-30', '10-29'];
+const DUTY_FIXED_HALF = ['10-28'];
+const DUTY_RELIG = {
+  2026: { full: ['03-20', '03-21', '03-22', '05-27', '05-28', '05-29', '05-30'], half: ['03-19', '05-26'] },
+  2027: { full: ['03-09', '03-10', '03-11', '05-16', '05-17', '05-18', '05-19'], half: ['03-08', '05-15'] },
+  2028: { full: ['02-26', '02-27', '02-28', '05-05', '05-06', '05-07', '05-08'], half: ['02-25', '05-04'] }
+};
+// Türkiye saatiyle (UTC+3) an: telefonun saat dilimine bakılmaz.
+function trNow(ms){
+  const d = new Date((ms == null ? Date.now() : ms) + 3 * 3600000), p2 = n => String(n).padStart(2, '0');
+  const md = p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  return { y: d.getUTCFullYear(), md, ymd: d.getUTCFullYear() + '-' + md, dow: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+// O gün nöbetin başladığı dakika (09:30 = tam gün nöbet); yıl tabloda yoksa null.
+function dutyStartMin(t){
+  const r = DUTY_RELIG[t.y];
+  if(!r) return null;
+  if(t.dow === 0 || DUTY_FIXED_FULL.includes(t.md) || r.full.includes(t.md)) return DUTY_END_MIN;
+  if(DUTY_FIXED_HALF.includes(t.md) || r.half.includes(t.md)) return 13 * 60;
+  return 19 * 60;
+}
+// Şu an eczaneler normal çalışma saatinde mi (nöbet henüz başlamadı)? Öyleyse { ek: "19:00’da" }, değilse null.
+// Yalnız ekrandaki liste bugünün güncel listesiyse söylenir.
+function openNow(){
+  const t = trNow(), st = dutyStartMin(t);
+  if(st == null || t.min < DUTY_END_MIN || t.min >= st) return null;
+  if(!data || data.duty !== t.ymd || viewDay === 1 || isOutdated(data)) return null;
+  return { ek: st === 13 * 60 ? '13:00’te' : '19:00’da' };
+}
+function openSpeech(){ const o = openNow(); return o ? 'Şu an eczaneler açık. Nöbet saat ' + o.ek + ' başlıyor. ' : ''; }
+// Sesli okunacak arama sonucu: eczane listeleyen sonuçların başına gündüz notu eklenir.
+function resSpeech(){
+  if(!searchRes || !searchRes.speech) return '';
+  if(searchRes.mode !== 'match' && searchRes.mode !== 'near') return searchRes.speech;
+  // Sonraki gün görünümünde gün söylenir: yalnız dinleyen kişi yarının eczanesini bu gecenin sanmasın.
+  const nd = viewDay === 1 && nextState === 'ok' && nextData && nextData.duty ? dateLabel(new Date(nextData.duty + 'T12:00:00')) + ' nöbet günü için. ' : '';
+  return nd + openSpeech() + searchRes.speech;
+}
+
 /* ---------- Durum ---------- */
 const ALL = '';                 // "Tüm ilçeler"
 const CACHE_MIN = 30;           // liste bu kadar dakikadan eskiyse açılışta / öne gelişte yenilenir
@@ -863,7 +921,8 @@ let searchRes = null;           // { q, mode:'match'|'near'|'none'|'busy', items
 let geoSeq = 0;
 let lastOpts = { full: false, near: false };     // son aramanın seçenekleri: liste yenilenince arama aynı biçimde yinelenir
 // Sonraki nöbet günü: viewDay 1 iken ekran nextData'yı gösterir (bellekte tutulur, saklanmaz).
-let viewDay = 0, nextData = null, nextState = '', nextSeq = 0;      // nextState: '' | 'loading' | 'ok' | 'none' | 'error'
+let oldShown = false;           // eski liste bir yükleme denemesinden sonra uyarıyla gösterildi mi
+let viewDay = 0, nextData = null, nextState = '', nextSeq = 0;      // nextState: '' | 'loading' | 'ok' | 'none' | 'early' | 'error'
 function V(){ return (viewDay === 1 && nextState === 'ok' && nextData) ? nextData : data; }   // ekranda gösterilen liste
 function nextDutyOf(d){ const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + 1); return ymd(x); }
 // Mesafeye göre sıralama: konum yalnız bellekte tutulur.
@@ -941,7 +1000,14 @@ function findMatches(text){
 }
 // Yer adını koordinata çevirir (OpenStreetMap Nominatim; anahtar gerekmez).
 // Arama ilin sınır kutusuyla sınırlanır: aynı adlı yer başka ildeyse sonuç sayılmaz.
+// Nominatim kullanım koşulu: saniyede en çok bir istek, aynı sorgu yeniden sorulmaz (bulunan yer bellekte tutulur).
+const geoCache = new Map(); let geoLast = 0;
 async function geocode(place, city){
+  const gk = norm(place) + '|' + city;
+  if(geoCache.has(gk)) return geoCache.get(gk);
+  const wait = geoLast + 1100 - Date.now();
+  if(wait > 0 && wait <= 1100) await new Promise(c => setTimeout(c, wait));
+  geoLast = Date.now();
   const bb = sourceOf(city).bbox && sourceOf(city).bbox[city];
   const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=tr&accept-language=tr'
     + (bb ? '&bounded=1&viewbox=' + [bb[0], bb[3], bb[2], bb[1]].join(',') : '')
@@ -953,6 +1019,8 @@ async function geocode(place, city){
   const lat = parseFloat(hit.lat), lng = parseFloat(hit.lon);
   if(!isFinite(lat) || !isFinite(lng)) return null;
   if(bb && (lng < bb[0] || lng > bb[2] || lat < bb[1] || lat > bb[3])) return null;
+  if(geoCache.size > 50) geoCache.clear();
+  geoCache.set(gk, { lat, lng });
   return { lat, lng };
 }
 // Nöbeti bitmiş eczane sayılmaz; nöbeti henüz başlamamış olanlar nöbettekilerden sonra gelir.
@@ -1075,6 +1143,8 @@ async function loadNext(){
   if(!data || !data.duty) return;
   const want = nextDutyOf(data.duty), src = sourceOf(selCity), seq = ++nextSeq;
   if(nextData && nextData.duty === want && (Date.now() - nextData.at) < CACHE_MIN * 60000){ nextState = 'ok'; render(); return; }
+  // Sabah nöbet değişmeden önce "sonraki gün" bugündür: site bugünün tarihine hâlâ önceki listeyi verir, istek yapılmaz.
+  if(want >= trNow().ymd && data.duty < trNow().ymd && !isOutdated(data)){ nextData = null; nextState = 'early'; render(); return; }
   nextData = null; nextState = 'loading'; render();
   try{
     const d = await src.fetchAll(want);
@@ -1085,6 +1155,11 @@ async function loadNext(){
   }catch(e){
     if(seq !== nextSeq) return;
     nextState = /eczane bulunamadı|listeyi vermedi/.test(String(e && e.message)) ? 'none' : 'error';
+  }
+  // Liste yüklenirken yapılan arama / en yakın sonucu geçerli günün listesinden çıkmıştı; gelen listeyle yinelenir.
+  if(nextState === 'ok' && searchRes && searchRes.mode !== 'busy'){
+    if(searchRes.here){ if(myPos) nearResult(myPos); else clearSearch(); }
+    else { runSearch(query, { full: lastOpts.full, near: lastOpts.near }); return; }
   }
   render();
 }
@@ -1120,10 +1195,10 @@ function reportHref(p, to){
     + '&body=' + encodeURIComponent('Eczane: ' + p.name + '\nAdres: ' + p.address + '\nİlçe: ' + p.district + (gun ? '\nNöbet günü: ' + gun : '')
       + '\nUygulama sürümü: ' + APP_VERSION + '\n\nSorun (ör. kapalıydı, adres yanlış, telefon yanlış):\n');
 }
-// Geri bildirim e-postası: metne yalnız uygulama sürümü ve Android sürümü / modeli eklenir; konum, arama ya da liste eklenmez.
+// Geri bildirim e-postası: metne yalnız uygulama sürümü ve Android sürümü eklenir; telefon modeli, konum, arama ya da liste eklenmez.
 function feedbackUrl(kind, to){
-  const ua = navigator.userAgent || '', m = ua.match(/Android\s+([\d.]+)(?:;\s*([^;)]+))?/);
-  const dev = m ? 'Android ' + m[1] + (m[2] && !/^wv$/i.test(m[2].trim()) ? ' · ' + m[2].replace(/\s*Build\/.*$/i, '').trim() : '') : '';
+  const m = (navigator.userAgent || '').match(/Android\s+([\d.]+)/);
+  const dev = m ? 'Android ' + m[1] : '';
   const info = ['Ankara Nöbetçi Eczane ' + APP_VERSION, dev].filter(Boolean).join(' · ');
   const subject = kind === 'hata' ? 'Hata bildirimi' : 'Öneri', lead = kind === 'hata' ? 'Ne yapıyordum, ne oldu:' : 'Önerim:';
   return 'mailto:' + (to || SUPPORT_EMAIL) + '?subject=' + encodeURIComponent('Ankara Nöbetçi Eczane — ' + subject)
@@ -1220,7 +1295,7 @@ function stopSpeak(){
   if(P && P.sus){ try{ P.sus(); }catch(e){} }
   else if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
 }
-function autoSpeak(text){ if(lsGet(LS.speak, '1') === '1') speak(text); }
+function autoSpeak(text){ if(lsGet(LS.speak, '1') === '1') speak(searchRes && text === searchRes.speech ? resSpeech() : text); }
 
 /* ---------- 5) Ekran ---------- */
 function telHref(phone){
@@ -1277,7 +1352,7 @@ function openPicker(title, items, value, cb, from){
   pickCb = cb; pickFrom = from || null;
   $('pickTitle').textContent = title;
   $('pickList').innerHTML = items.map((it, i) =>
-    '<button type="button" class="opt' + (it.v === value ? ' sel' : '') + (it.n === 0 ? ' zero' : '') + '" data-i="' + i + '">'
+    '<button type="button" class="opt' + (it.v === value ? ' sel' : '') + (it.n === 0 ? ' zero' : '') + '"' + (it.v === value ? ' aria-current="true"' : '') + ' data-i="' + i + '">'
     + '<span>' + escapeHtml(it.t) + '</span>' + (it.n != null ? '<em>' + it.n + '</em>' : '') + '</button>').join('');
   $('pickList')._items = items;
   $('pickBd').hidden = false;
@@ -1296,8 +1371,9 @@ function closePicker(){
 }
 function cityItems(){ return CITIES.map(c => ({ v: c, t: c })); }
 function distItems(city, withCount){
-  return [{ v: ALL, t: 'Tüm ilçeler', n: withCount && data ? countIn(city, ALL) : null }]
-    .concat(districtsOf(city).map(d => ({ v: d, t: d, n: withCount && data ? countIn(city, d) : null })));
+  const cnt = withCount && data && !(viewDay === 1 && nextState !== 'ok');      // sonraki gün gelmediyse sayı gösterilmez
+  return [{ v: ALL, t: 'Tüm ilçeler', n: cnt ? countIn(city, ALL) : null }]
+    .concat(districtsOf(city).map(d => ({ v: d, t: d, n: cnt ? countIn(city, d) : null })));
 }
 function renderPickers(){
   if(!CITIES.includes(selCity)) selCity = CITIES[0];
@@ -1324,7 +1400,8 @@ function render(){
   }
   const n = countIn(selCity, selDist);
   // Eski liste: yenisi gelene kadar gösterilmez; gelmezse uyarıyla gösterilir.
-  const old = !nextView && isOutdated(data), waitNew = old && loading;
+  const old = !nextView && isOutdated(data);
+  const waitNew = old && loading && !oldShown;      // uyarıyla bir kez gösterilen eski liste, yeniden denemeler sırasında gizlenmez
   $('heroCount').textContent = data && !waitNew && !nextWait ? String(n) : '–';
   const place = selDist === ALL ? selCity : selCity + ' · ' + selDist;
   $('heroSub').textContent = loading && !data ? 'Liste yükleniyor…' : place;
@@ -1332,6 +1409,10 @@ function render(){
   $('locBtn').disabled = !!(searchRes && searchRes.here && searchRes.mode === 'busy');
 
   // Sitenin uyarısı (ör. sabah nöbet değişene kadar dünkü liste geçerli)
+  // Gündüz notu: eczaneler açık, nöbet henüz başlamadı
+  const opn = openNow(), ob = $('openBox');
+  ob.hidden = !opn;
+  if(opn) ob.innerHTML = '<b>Şu an eczaneler açık.</b> Nöbet saat ' + opn.ek + ' başlar; aşağıdaki eczaneler o saatten sonra nöbetçidir.';
   const nb = $('noticeBox');
   nb.hidden = nextView ? nextState !== 'ok' : !(data && data.notice && !searchRes && !old);
   nb.textContent = nextView ? 'Bu, bir sonraki nöbet gününün listesidir; o güne kadar değişebilir.' : ((data && data.notice) || '');
@@ -1393,8 +1474,9 @@ function render(){
     // Sonraki gün: yükleniyor / yayımlanmamış / alınamadı
     if(nextState === 'loading' || nextState === '') list.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
     else {
-      list.innerHTML = '<div class="empty"><b>' + (nextState === 'none' ? 'Bu günün listesi henüz yayımlanmamış' : 'Liste alınamadı') + '</b>'
-        + (nextState === 'none' ? 'Oda sonraki günün nöbet listesini henüz vermiyor. Daha sonra yeniden deneyin.' : 'İnternet bağlantısını kontrol edin.')
+      list.innerHTML = '<div class="empty"><b>' + (nextState === 'early' ? 'Bu günün listesi sabah 09:30’dan sonra görünür' : nextState === 'none' ? 'Bu günün listesi henüz yayımlanmamış' : 'Liste alınamadı') + '</b>'
+        + (nextState === 'early' ? 'Şu an önceki günün nöbeti sürüyor; oda yeni listeyi nöbet değişince verir.'
+          : nextState === 'none' ? 'Oda sonraki günün nöbet listesini henüz vermiyor. Daha sonra yeniden deneyin.' : 'Liste alınamadı; biraz sonra yeniden deneyin.')
         + '<br><button class="btn" type="button" id="dayBack">Geçerli listeye dön</button> <button class="btn primary" type="button" id="dayRetry">Yeniden dene</button></div>';
       $('dayBack').onclick = () => setDay(0);
       $('dayRetry').onclick = () => loadNext();
@@ -1430,7 +1512,7 @@ function render(){
   $('footNote').innerHTML = data
     ? 'Kaynak: <a href="' + escapeHtml(src.url) + '" target="_blank" rel="noopener">' + escapeHtml(src.ad) + '</a>'
       + ' · Güncelleme ' + clock(new Date((vd || data).at))
-      + (data.stale && !nextView ? ' · <b>çevrimdışı, kayıtlı liste</b>' : '') + '<br>Gitmeden önce eczaneyi arayın.'
+      + (data.stale && !nextView ? ' · <b>yenilenemedi, kayıtlı liste</b>' : '') + '<br>Gitmeden önce eczaneyi arayın.'
     : '';
   $('aboutUpdated').innerHTML = '<b>Son güncelleme:</b> ' + (data ? escapeHtml(dateLabel(new Date(data.at)) + ' ' + clock(new Date(data.at))) : '—');
   renderSettings();
@@ -1452,27 +1534,35 @@ function cacheRead(id){
 // Seçili şehir başka bir kaynağa aitse eldeki liste bırakılır, o kaynağın kayıtlı listesi (varsa) alınır.
 function syncSource(){
   const id = sourceOf(selCity).id;
-  if(!data || data.src !== id){ data = cacheRead(id); loadError = ''; loadDetail = ''; }
+  if(!data || data.src !== id){ data = cacheRead(id); loadError = ''; loadDetail = ''; oldShown = false; }
 }
-// Liste eski mi: site geçerlilik sonunu söylediyse o an geçince, söylemediyse liste önceki bir günde alındıysa.
-function isOutdated(d){
-  if(!d) return false;
-  if(d.until) return Date.now() >= d.until;
-  return new Date(d.at).toDateString() !== new Date().toDateString();
+// Listenin geçerlilik sonu: site söylediyse o an; söylemediyse listenin alındığı andan sonraki ilk nöbet değişimi
+// (09:30, Türkiye saati). Gece yarısı sayılmaz: nöbet sabaha kadar sürer.
+function validEnd(d){
+  if(d.until) return d.until;
+  const off = 3 * 3600000, turn = DUTY_END_MIN * 60000;
+  let t = Math.floor((d.at + off) / 864e5) * 864e5 - off + turn;
+  if(t <= d.at) t += 864e5;
+  return t;
 }
+// Liste eski mi: geçerlilik sonu geçtiyse.
+function isOutdated(d){ return !!d && Date.now() >= validEnd(d); }
 // Gelecekte alınmış görünen liste (telefon saati sonradan düzeltilmiş) taze sayılmaz.
 function isFresh(d){ if(!d) return false; const age = Date.now() - d.at; return age >= 0 && age < CACHE_MIN * 60000 && !isOutdated(d); }
-// Uygulama açıkken nöbet değişirse (sitenin söylediği saat ya da gece yarısı) liste kendiliğinden yenilenir.
+// Uygulama açıkken nöbet değişirse (sitenin söylediği saat; söylemediyse 09:30) liste kendiliğinden yenilenir.
 let turnTimer = null, retryN = 0;
 const RETRY_SEC = [60, 120, 300, 600];          // eski listeyle kalındıysa yeniden deneme aralıkları
 function scheduleTurn(){
   clearTimeout(turnTimer);
   if(!data) return;
-  const now = Date.now(), mid = new Date(); mid.setHours(24, 0, 5, 0);
+  const now = Date.now();
   const stale = isOutdated(data);
-  let next = stale ? now + RETRY_SEC[Math.min(retryN, RETRY_SEC.length - 1)] * 1000 : (data.until > now ? data.until + 5000 : mid.getTime());
+  let next = stale ? now + RETRY_SEC[Math.min(retryN, RETRY_SEC.length - 1)] * 1000 : validEnd(data) + 5000;
   // Bir eczanenin nöbeti başlayınca / bitince ekran yeniden çizilir (liste yeniden istenmez).
   data.list.forEach(p => { [p.from, p.to].forEach(t => { if(t && t > now && t + 1000 < next) next = t + 1000; }); });
+  // Nöbetin başladığı / bittiği saatlerde (09:30, 13:00, 19:00 Türkiye saati) gündüz notu için ekran yeniden çizilir.
+  const day0 = Math.floor((now + 3 * 3600000) / 864e5) * 864e5 - 3 * 3600000;
+  [570, 780, 1140, 1440 + 570].forEach(m => { const t = day0 + m * 60000 + 1000; if(t > now && t < next) next = t; });
   turnTimer = setTimeout(() => { if(document.hidden) return; if(isOutdated(data)){ if(stale) retryN++; load(true); } else { render(); scheduleTurn(); } }, Math.max(1000, next - now));
 }
 
@@ -1496,15 +1586,16 @@ async function load(force){
     data = { src: src.id, duty: d.duty, districts: d.districts, list, at: Date.now(), notice: d.notice || '', until: d.until || 0 };
     data.late = !!(data.until && data.at >= data.until);      // cevap geldi ama site henüz yeni nöbet listesine geçmemiş
     if(!isOutdated(data)) retryN = 0;
+    oldShown = isOutdated(data);                               // eski kaldıysa artık uyarıyla ekranda; yeniden denemelerde gizlenmez
     lsSet(cacheKey(src.id), JSON.stringify(data));
     scheduleTurn();
     // Açık arama yeni listeyle yinelenir. Süren konum araması bölünmez (sonucu zaten yeni listeye göre çıkar);
     // "konumuma en yakın" sonucu aynı konumla yeniden hesaplanır, eski nöbetin eczaneleri ekranda kalmaz.
-    if(searchRes && searchRes.here){ if(myPos && searchRes.mode === 'near') nearResult(myPos); }
+    if(searchRes && searchRes.here){ if(searchRes.mode === 'near'){ if(myPos) nearResult(myPos); else clearSearch(); } }
     else if(searchRes && searchRes.mode !== 'busy'){ loading = false; runSearch(query, { full: lastOpts.full, near: lastOpts.near }); return; }
   }catch(e){
     if(seq !== loadSeq) return;
-    if(data){ data.stale = true; data.late = false; if(!isOutdated(data)) toast('Liste yenilenemedi, kayıtlı liste gösteriliyor'); scheduleTurn(); }
+    if(data){ data.stale = true; data.late = false; oldShown = isOutdated(data); if(!isOutdated(data)) toast('Liste yenilenemedi, kayıtlı liste gösteriliyor'); scheduleTurn(); }
     else {
       loadDetail = String((e && e.message) || e || '').slice(0, 200);
       loadError = !NATIVE_APP ? 'Tarayıcı bu siteyi doğrudan okuyamaz (CORS). Uygulama telefonda çalışır.'
@@ -1520,7 +1611,7 @@ function applyTheme(){
   if(t !== 'dark' && t !== 'light') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
 }
-function segSet(id, val){ $(id).querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === val)); }
+function segSet(id, val){ $(id).querySelectorAll('button').forEach(b => { const s = b.dataset.v === val; b.classList.toggle('sel', s); b.setAttribute('aria-pressed', String(s)); }); }
 function segBind(id, fn){ $(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if(b) fn(b.dataset.v); }); }
 
 function renderSettings(){
@@ -1587,7 +1678,7 @@ function showView(tab){
   if(tab === 'ayarlar'){ setOpen = null; setApply(); }        // sekmeye her gelişte bölüm kutuları
   $('view-liste').hidden = tab !== 'liste';
   $('view-ayarlar').hidden = tab !== 'ayarlar';
-  $('appTabs').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $('appTabs').querySelectorAll('button').forEach(b => { const s = b.dataset.tab === tab; b.classList.toggle('active', s); if(s) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
   if(tab !== 'liste') stopSpeak();
 }
@@ -1625,7 +1716,7 @@ $('oldRetry').addEventListener('click', () => load(true));
 $('micBtn').addEventListener('click', micListen);
 $('locBtn').addEventListener('click', nearMe);
 $('resultClose').addEventListener('click', () => { clearSearch(); render(); });
-$('setLoc').addEventListener('change', e => { lsSet(LS.loc, e.target.checked ? '1' : '0'); if(!e.target.checked){ sortNear = false; myPos = null; } locShow(); render(); });
+$('setLoc').addEventListener('change', e => { lsSet(LS.loc, e.target.checked ? '1' : '0'); if(!e.target.checked){ sortNear = false; myPos = null; if(searchRes && searchRes.here) clearSearch(); } locShow(); render(); });
 $('sortBtn').addEventListener('click', toggleSort);
 segBind('daySeg', v => setDay(Number(v)));
 segBind('navSeg', v => { lsSet(LS.nav, v); renderSettings(); });
@@ -1640,7 +1731,7 @@ $('list').addEventListener('click', async e => {
     if(!(await openInMapApp(p))) window.open(dir.href, '_blank', 'noopener');
   }
 });
-$('speakBtn').addEventListener('click', () => { if(speaking) stopSpeak(); else if(searchRes) speak(searchRes.speech); });
+$('speakBtn').addEventListener('click', () => { if(speaking) stopSpeak(); else if(searchRes) speak(resSpeech()); });
 $('searchClear').addEventListener('click', () => { clearSearch(); render(); $('searchInput').focus(); });
 let typeTimer = null;
 $('searchInput').addEventListener('input', e => {
@@ -1648,6 +1739,8 @@ $('searchInput').addEventListener('input', e => {
   clearTimeout(typeTimer);
   typeTimer = setTimeout(() => { if(query.trim().length >= 2) runSearch(query, { full: false }); else { geoSeq++; searchRes = null; render(); } }, 220);
 });
+// Klavye açılınca sonuç klavyenin altında kalmasın: arama kutusu ekranın üstüne alınır, sonuç hemen altında görünür.
+$('searchInput').addEventListener('focus', e => { setTimeout(() => { if(document.activeElement === e.target) e.target.scrollIntoView({ block: 'start' }); }, 300); });
 $('searchInput').addEventListener('keydown', e => {
   if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(typeTimer); e.target.blur(); runSearch(query, { full: true }); }
 });
@@ -1673,7 +1766,7 @@ if(window.matchMedia){
   if(mq.addEventListener) mq.addEventListener('change', applyTheme);
 }
 // Uygulama öne gelince liste eskiyse yenilenir (nöbet günü sabah değişir).
-document.addEventListener('visibilitychange', () => { if(!document.hidden){ scheduleTurn(); load(false); } else stopSpeak(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ render(); scheduleTurn(); load(false); } else stopSpeak(); });
 
 /* ---------- Açılış ---------- */
 (function init(){

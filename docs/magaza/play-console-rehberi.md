@@ -114,7 +114,7 @@ Bu form Görev & Not'takinden farklı dolar. Google'ın tanımıyla "toplama", v
 | Konum (yaklaşık ve kesin) | Hayır. Mesafe telefonda hesaplanır. | Beyan edilmez |
 | Seçilen şehir / ilçe, ayarlar, kayıtlı liste | Hayır. | Beyan edilmez |
 | Ses | Uygulama almaz; telefonun ses tanıma servisi işler, uygulama mikrofon izni istemez. | Beyan edilmez |
-| Aranan yer adı | **Evet**, ayar açıkken ve kullanıcı "en yakını bul" dediğinde OpenStreetMap Nominatim'e gider. | Aşağıya bakın |
+| Aranan yer adı | **Evet**, "Bulunamazsa en yakını göster" ayarı açıkken, aramada (Enter ya da sesli arama) adres eşleşmezse ya da kullanıcı "En yakını bul" dediğinde OpenStreetMap Nominatim'e gider. | Aşağıya bakın |
 | Nöbet listesi isteği | Odanın sitesine yalnız tarih gider; kullanıcıya ait veri gitmez. | Beyan edilmez |
 
 **Aranan yer adı için önerdiğim cevap (temkinli yol):**
