@@ -162,7 +162,7 @@ Uygulama kategorisi "Sağlık ve Fitness" olduğu için Console büyük olasıl�
 **Önce bana söyleyin.** Paketi hazırlamadan önce üç şeyi birlikte kesinleştireceğiz:
 
 1. **Uygulama kimliği.** Şu an `app.simsec.eczane`. Mağazaya yüklendikten sonra hiç değişmez. `app.simsec.<uygulama>` düzeninize uyuyor; site ve e-posta adı `ankaraeczane` olduğu için kimliği de `app.simsec.ankaraeczane` yapmak isteyebilirsiniz. Değişirse telefonunuzdaki şimdiki kurulum ayrı bir uygulama olarak kalır (silinip yenisi kurulur; kaybolacak veri yalnız ayarlardır).
-2. **Sürüm adı.** `package.json`'da şu an `0.1.0`; mağazaya `1.0` olarak çıkmak isteyebilirsiniz.
+2. **Sürüm adı.** `package.json`'da şu an `0.2.0`; mağazaya `1.0` olarak çıkmak isteyebilirsiniz.
 3. **Sürüm sayacı (`versionCode`).** Kullanıcı görmez; her yüklemede 1 artması gerekir. `android/` klasörü depoda tutulmadığı ve yeniden üretildiği için bu sayı şu an hiçbir yerde saklanmıyor; paket hazırlığından önce `package.json`'a ekleyip betiğin `build.gradle`'a yazmasını sağlayacağım. Bu yapılmadan ikinci sürüm yüklenemez.
 
 **İmza anahtarı (bir kez oluşturulur)**
