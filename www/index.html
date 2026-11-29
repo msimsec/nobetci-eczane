@@ -399,7 +399,7 @@
 </head>
 <body>
 <!-- Animasyonlu açılış (kullanıcı, 2026-11-29; Görev & Not'takinden uyarlandı; yalnız uygulamada, tarayıcıda hiç görünmez).
-     İğne telefonun durağan açılış ekranındaki boyut ve kırmızıyla (simgenin rengi) başlar; renk seçimi yeşilse büyürken yeşile döner. -->
+     İğne telefonun durağan açılış ekranındaki boyut ve kırmızıyla (simgenin rengi) başlar ve kırmızı kalır. -->
 <div id="acilis" aria-hidden="true">
   <div class="ac-bg"></div><div class="ac-glow"></div>
   <svg class="ac-art" viewBox="0 0 512 512">
@@ -430,10 +430,9 @@ function acilisKapat(){
 (function(){
   const el = document.getElementById('acilis');
   if(!acilisAcik){ if(el) el.remove(); return; }
-  const grn = document.documentElement.getAttribute('data-accent') !== 'red';
-  // [simgenin kırmızısı, seçili renk]: iğnenin iki geçiş rengi, artı, ışıltı / halka
-  const C = { s0: [[232, 51, 79], grn ? [40, 173, 124] : [232, 51, 79]], s1: [[165, 13, 38], grn ? [22, 116, 79] : [165, 13, 38]],
-              x: [[200, 16, 46], grn ? [29, 138, 97] : [200, 16, 46]], g: [[224, 58, 83], grn ? [40, 173, 124] : [224, 58, 83]] };
+  // İğne her zaman simgenin kırmızısıdır, renk seçimine göre boyanmaz: telefonun durağan açılış ekranı kırmızı olduğu için
+  // yeşil seçiliyken kırmızıdan yeşile dönüş göze batıyordu (kullanıcının telefon testi, 2026-11-29).
+  const C = { s0: [[232, 51, 79], [232, 51, 79]], s1: [[165, 13, 38], [165, 13, 38]], x: [[200, 16, 46], [200, 16, 46]], g: [[224, 58, 83], [224, 58, 83]] };
   const K = ACILIS_SURE / 2250, T = { grow: [0, 450], drop: [380, 800], ring: [760, 1350], plusH: [700, 950], plusV: [860, 1120], pop: [1100, 1320], title: [900, 1250], tag: [1100, 1450], exit: [1800, 2250] };
   Object.keys(T).forEach(k => { T[k] = T[k].map(x => x * K); });
   const clamp = x => Math.min(1, Math.max(0, x)), prog = (t, r) => clamp((t - r[0]) / (r[1] - r[0]));

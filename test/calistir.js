@@ -758,7 +758,7 @@ const CAP = () => {
     await ctx.close();
   });
 
-  await dene('açılış animasyonu: uygulamada oturumda bir kez oynar, dokununca atlanır, seçili renge döner; tarayıcıda yok', async () => {
+  await dene('açılış animasyonu: uygulamada oturumda bir kez oynar, dokununca atlanır, iğne hep simgenin renginde; tarayıcıda yok', async () => {
     const ctx = await tarayici.newContext({ viewport: { width: 390, height: 800 }, timezoneId: 'Europe/Istanbul' });
     const page = await ctx.newPage(); const hata = []; page.on('pageerror', e => hata.push(String(e)));
     await ctx.addInitScript(() => { window.__acilisOynasin = true; localStorage.setItem('nobetciEczane_accent_v1', 'green'); });
@@ -772,11 +772,11 @@ const CAP = () => {
     await page.waitForSelector('#list .ph');
     await page.reload(); await page.waitForSelector('#list .ph');                            // aynı oturumda yeniden oynamaz
     assert.strictEqual(await page.locator('#acilis').count(), 0);
-    // Yeni oturum: başta simgenin kırmızısı (telefonun durağan açılış ekranı), sonra seçili renk (burada yeşil); dokununca hemen kalkar
+    // Yeni oturum: başta simgenin kırmızısı (telefonun durağan açılış ekranı), renk seçimi yeşil olsa da değişmez; dokununca hemen kalkar
     const p2 = await ctx.newPage(); await p2.goto(adres);
     const renk = t => p2.evaluate(t => { window.__acilisCiz(t); return document.querySelector('#acilis .ac-s0').getAttribute('stop-color'); }, t);
     assert.strictEqual(await renk(0), 'rgb(232,51,79)');
-    assert.strictEqual(await renk(1000), 'rgb(40,173,124)');
+    assert.strictEqual(await renk(1000), 'rgb(232,51,79)');                                   // yeşil seçiliyken de simgenin kırmızısı kalır
     const t0 = Date.now(); await p2.locator('#acilis').dispatchEvent('pointerdown');
     await p2.waitForSelector('#acilis', { state: 'detached', timeout: 3000 });
     assert.ok(Date.now() - t0 < 1500, 'dokununca atlanmadı');
