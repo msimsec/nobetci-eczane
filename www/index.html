@@ -677,6 +677,11 @@ function acilisKapat(){
         <p>Ankara ve Kırıkkale dışındaysanız uygulama bunu söyler. Haritadaki yeri bilinmeyen eczane sıralamada sona düşer. Bu düğmeleri Ayarlar → <b>Konum</b> bölümünden kapatabilirsiniz.</p>
       </details>
       <details>
+        <summary>Ana ekran widget'ı nasıl eklenir?</summary>
+        <p>Ana ekranda boş bir yere uzun basın, <b>Widget'lar</b>'ı açın ve <b>Ankara Nöbetçi Eczane</b>'yi bulun. İki widget vardır: küçük kare (<b>En yakın</b> düğmesi) ve ince şerit (sağında <b>harita</b> düğmesi).</p>
+        <p>Düğmeye dokununca uygulama açılır, konumunuza en yakın nöbetçi eczaneyi bulur ve yol tarifini harita uygulamasında açar. Widget'ın geri kalanına dokunmak uygulamayı listeyle açar. Konum yalnız o an kullanılır; widget arka planda konum almaz.</p>
+      </details>
+      <details>
         <summary>Karttaki düğmeler ne işe yarar?</summary>
         <p><b>Ara</b> eczaneyi telefonla arar. <b>Yol tarifi</b> harita uygulamasında yol tarifini açar; Ayarlar → <b>Yol tarifi</b> bölümünden <b>Google Haritalar</b> ya da <b>Her seferinde seç</b> (telefonunuzdaki harita uygulamaları listelenir) seçebilirsiniz. <b>Paylaş</b> düğmesi eczanenin adını, adresini, telefonunu ve yol tarifi bağlantısını başkasına göndermenizi sağlar.</p>
       </details>
@@ -723,7 +728,7 @@ function acilisKapat(){
       </ul>
       <h4 class="pv-h">İzinler ve telefonun servisleri</h4>
       <ul class="pv-list">
-        <li><span class="pv-ic" aria-hidden="true">📍</span><div><b>Konum</b><small>Yalnız “Konumuma en yakın” ya da “Yakına göre” düğmesine basarsanız istenir. Konum bu telefonda mesafe hesabı için o an kullanılır; saklanmaz, hiçbir yere gönderilmez. Düğmeleri Ayarlar → Konum'dan kapatabilirsiniz.</small></div></li>
+        <li><span class="pv-ic" aria-hidden="true">📍</span><div><b>Konum</b><small>Yalnız “Konumuma en yakın” ya da “Yakına göre” düğmesine ya da ana ekran widget'ındaki düğmeye basarsanız istenir. Widget arka planda konum almaz. Konum bu telefonda mesafe hesabı için o an kullanılır; saklanmaz, hiçbir yere gönderilmez. Düğmeleri Ayarlar → Konum'dan kapatabilirsiniz.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🌐</span><div><b>İnternet</b><small>Nöbet listesi Ankara Eczacı Odası'nın sitesinden (aeo.org.tr) alınır; her sitede olduğu gibi IP adresiniz o sunucuda görülebilir. “Bulunamazsa en yakını göster” açıkken aradığınız yer adı koordinat için OpenStreetMap'e (Nominatim) gönderilir (IP adresiniz orada da görülebilir); konumunuz gönderilmez.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🎤</span><div><b>Sesli arama</b><small>Uygulama mikrofon izni istemez; telefonun ses tanıma penceresi açılır ve konuşmanız o servise (çoğu telefonda Google) gider. Uygulamaya yalnız yazıya çevrilmiş metin gelir.</small></div></li>
         <li><span class="pv-ic" aria-hidden="true">🗺️</span><div><b>Ara, Yol tarifi, Paylaş</b><small>Telefonunuzdaki başka bir uygulamayı açar (telefon, harita, mesajlaşma). Oraya eczanenin adı, adresi, telefonu ve konumu gider.</small></div></li>
@@ -749,7 +754,7 @@ function acilisKapat(){
       <p id="aboutSrc"></p>
       <p>Yer adından konum bulma: © OpenStreetMap katkıcıları (Nominatim).</p>
       <p id="aboutUpdated"><b>Son güncelleme:</b> —</p>
-      <p>Nöbet listesi son anda değişebilir. Gitmeden önce eczaneyi arayın. Acil durumda 112'yi arayın.</p>
+      <p>Nöbet listesi son anda değişebilir. Gitmeden önce eczaneyi arayın.</p>
       <p>Bu uygulama Ankara Eczacı Odası'nın resmî uygulaması değildir; liste odanın herkese açık nöbet sayfasından okunur.</p>
       <p id="aboutVer"></p>
     </div>
@@ -1245,7 +1250,7 @@ function nearResult(pt){
   searchRes = { q: '', mode: 'near', items: near, speech, here: true };
 }
 function nearMe(){
-  if(!V()){ toast('Liste henüz yüklenmedi'); return; }
+  if(!V()){ widgetGo = false; toast('Liste henüz yüklenmedi'); return; }
   const seq = ++geoSeq;
   clearTimeout(typeTimer); stopSpeak();
   query = ''; $('searchInput').value = ''; $('searchClear').hidden = true;
@@ -1264,11 +1269,17 @@ function nearMe(){
       selCity = c; selDist = ALL; saveSel(); syncSource(); render();
       await load(false);
       if(seq !== geoSeq) return;
-      if(!data){ searchRes = null; render(); return; }           // liste alınamadı: hata ekranı görünür
+      if(!data){ widgetGo = false; searchRes = null; render(); return; }           // liste alınamadı: hata ekranı görünür
     }
     nearResult(pt); render();
+    if(widgetGo){                                               // widget'tan gelindi: en yakın eczaneye yol tarifi açılır
+      widgetGo = false;
+      const it = searchRes && searchRes.mode === 'near' && !isOutdated(data) ? searchRes.items[0] : null;
+      if(it) goDirections(it.p);
+    }
   }, err => {
     if(seq !== geoSeq) return;
+    widgetGo = false;
     if(selCity === prevCity && selDist === ALL) selDist = prevDist;
     const msg = err && err.code === 1 ? 'Konum izni verilmedi. İzni telefonun uygulama ayarlarından açabilirsiniz.'
       : 'Konum alınamadı. Telefonda konumun açık olduğunu kontrol edin.';
@@ -1340,6 +1351,40 @@ async function openInMapApp(p){
   const P = paylasPlugin();
   if(!P || !P.harita) return false;
   try{ await P.harita({ lat: p.lat, lng: p.lng, ad: p.name, adres: p.address }); return true; }catch(e){ return false; }
+}
+/* ---------- Ana ekran widget'ı (uygulamada kendi eklentimiz: Widget) ----------
+   Widget'taki düğme uygulamayı bir istekle açar: "enyakin" → konum alınır, en yakın nöbetçi bulunur, yol tarifi açılır;
+   "liste" → uygulama listeyle açılır. Widget kendi başına konum almaz (arka planda konum izni gerekmesin). */
+function widgetPlugin(){ return (NATIVE_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.Widget) || null; }
+let widgetGo = false;           // "en yakın" sonucu gelince yol tarifi açılsın
+// Yol tarifini kullanıcı bağlantıya dokunmadan açar (widget): seçime göre harita uygulaması seçtirilir ya da Google Haritalar açılır.
+async function goDirections(p){
+  if(lsGet(LS.nav, 'google') === 'sec' && await openInMapApp(p)) return;
+  const P = paylasPlugin();
+  if(P && P.yol){ try{ await P.yol({ url: mapHref(p) }); return; }catch(e){} }
+  try{ window.open(mapHref(p), '_blank', 'noopener'); }catch(e){}
+}
+async function widgetAction(ac){
+  closePicker(); showView('liste');
+  if(ac !== 'enyakin') return;
+  if(!locAvail() || lsGet(LS.loc, '1') !== '1'){ toast('Konum düğmeleri kapalı. Ayarlar → Konum’dan açabilirsiniz.'); return; }
+  if(viewDay === 1) setDay(0);
+  syncSource();
+  if(!data || isOutdated(data)) load(false);
+  for(let i = 0; i < 100 && loading; i++) await new Promise(c => setTimeout(c, 200));      // liste gelsin (en çok ~20 sn)
+  if(!data || isOutdated(data)){ toast('Güncel liste alınamadı; yol tarifi açılmadı.'); return; }   // eski listeyle yanlış eczaneye götürmesin
+  widgetGo = true; nearMe();
+}
+let widgetBusy = false;
+async function widgetPull(){
+  const W = widgetPlugin();
+  if(!W || widgetBusy) return;
+  widgetBusy = true;
+  try{
+    const r = await W.bekleyen();
+    if(r && r.ac){ if(typeof acilisKapat === 'function') acilisKapat(); await widgetAction(r.ac); }   // widget'tan açılışta animasyon oynamaz
+  }catch(e){}
+  widgetBusy = false;
 }
 function reportHref(p, to){
   const vd = V(), gun = vd && vd.duty ? dateLabel(new Date(vd.duty + 'T12:00:00')) : '';
@@ -1982,6 +2027,12 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden){ rend
         P.App.exitApp();
       });
       if(P.App.getInfo) P.App.getInfo().then(i => { if(i && i.version) $('aboutVer').textContent = 'Sürüm ' + i.version; }).catch(() => {});
+    }
+    // Widget: açılışta bekleyen istek, uygulama açıkken gelen istek ("ac" olayı) ve öne geliş
+    if(P.Widget){
+      if(P.Widget.addListener) P.Widget.addListener('ac', () => widgetPull());
+      document.addEventListener('visibilitychange', () => { if(!document.hidden) widgetPull(); });
+      widgetPull();
     }
   }
 })();

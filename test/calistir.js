@@ -125,7 +125,7 @@ const CAP = () => {
     assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Koyu · Kırmızı');
     await page.click('#setHome [data-set="helpCard"]');
     // Yardım: başlıklar kapalı gelir, dokununca açılır
-    assert.strictEqual(await page.locator('#helpCard details').count(), 13);
+    assert.strictEqual(await page.locator('#helpCard details').count(), 14);
     assert.ok((await page.locator('#helpCard').innerHTML()).includes('ankaraeczane@simsec.app'));
     assert.strictEqual(await page.locator('#helpCard details[open]').count(), 0);
     await page.click('#helpCard summary:has-text("Sesli arama")');
@@ -789,6 +789,47 @@ const CAP = () => {
     assert.strictEqual(await p4.locator('#acilis').count(), 0);
     await c3.close(); await c4.close();
     assert.deepStrictEqual(hata, []);
+  });
+
+  await dene('widget: "en yakın" isteğiyle açılınca en yakın nöbetçiye yol tarifi açılır; liste eskiyse açılmaz', async () => {
+    const kur = async (saat, cevap, ac) => {
+      const ctx = await tarayici.newContext({ viewport: { width: 390, height: 800 }, timezoneId: 'Europe/Istanbul', geolocation: { latitude: 39.969, longitude: 32.831 }, permissions: ['geolocation'] });
+      await ctx.addInitScript(CAP);
+      await ctx.addInitScript(ac => {
+        const k = window.__w = { yol: [], bekleyen: ac, dinle: null };
+        window.Capacitor.Plugins.Widget = { bekleyen: async () => { const a = k.bekleyen; k.bekleyen = ''; return { ac: a }; }, addListener: (ad, fn) => { k.dinle = fn; } };
+        window.Capacitor.Plugins.Paylas = { metin: async () => {}, harita: async () => {}, yol: async o => { k.yol.push(o.url); } };
+      }, ac);
+      const durum = { cevap };
+      await ctx.route('https://www.aeo.org.tr/**', async r => { const c = await durum.cevap(); return c === null ? r.abort('internetdisconnected') : r.fulfill({ status: 200, contentType: 'text/html', body: JSON.stringify({ status: 'success', html: c }) }); });
+      const page = await ctx.newPage(); await page.clock.setFixedTime(new Date(saat)); await page.goto(adres);
+      return { ctx, page, durum };
+    };
+    let s = await kur('2026-11-21T20:00:00+03:00', () => YAPAY, 'enyakin');
+    await s.page.waitForFunction(() => window.__w.yol.length === 1);
+    const url = await s.page.evaluate(() => window.__w.yol[0]);
+    assert.ok(url.startsWith('https://www.google.com/maps/dir/'), url);
+    assert.strictEqual(url, await s.page.evaluate(() => mapHref(searchRes.items[0].p)));     // listedeki en yakın eczane
+    assert.strictEqual(await s.page.evaluate(() => searchRes.mode), 'near');
+    // Uygulama açıkken widget'a yeniden dokunulur
+    await s.page.evaluate(() => { window.__w.bekleyen = 'enyakin'; window.__w.dinle(); });
+    await s.page.waitForFunction(() => window.__w.yol.length === 2);
+    // "liste" isteği: yol tarifi açılmaz, liste sekmesi gelir
+    await s.page.click('#appTabs button[data-tab="ayarlar"]');
+    await s.page.evaluate(() => { window.__w.bekleyen = 'liste'; window.__w.dinle(); });
+    await s.page.waitForSelector('#view-liste:not([hidden])');
+    assert.strictEqual(await s.page.evaluate(() => window.__w.yol.length), 2);
+    await s.ctx.close();
+    // Liste eski ve yenilenemiyor: yanlış eczaneye götürmemek için yol tarifi açılmaz
+    s = await kur('2026-11-21T20:00:00+03:00', () => YAPAY, '');
+    await s.page.waitForSelector('#list .ph');
+    s.durum.cevap = () => null;
+    await s.page.clock.setFixedTime(new Date('2026-11-22T14:00:00+03:00'));
+    await s.page.evaluate(() => { window.__w.bekleyen = 'enyakin'; window.__w.dinle(); });
+    await s.page.waitForSelector('#toast.show, .toast.show, #toast:not([hidden])', { timeout: 30000 }).catch(() => {});
+    await s.page.waitForFunction(() => !widgetBusy, null, { timeout: 30000 });
+    assert.strictEqual(await s.page.evaluate(() => window.__w.yol.length), 0);
+    await s.ctx.close();
   });
 
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {

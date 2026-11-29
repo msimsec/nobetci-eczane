@@ -12,6 +12,8 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  * metin({metin, baslik}):          metni telefonun paylaşma penceresiyle paylaşır (WhatsApp, SMS, e-posta ...).
  * harita({lat, lng, ad, adres}):   konumu telefondaki harita uygulamalarından biriyle açar; kullanıcı uygulamayı seçer.
  *                                  Konum yoksa ad + adres aranır.
+ * yol({url}):                    Google Haritalar yol tarifi bağlantısını açar (widget'tan gelen istek için: sayfadaki
+ *                                  bağlantıya dokunulmadığından tarayıcı yolu kullanılamaz). Yalnız kodda üretilen maps adresi kabul edilir.
  * Uygulama hiçbir izin istemez; veri yalnız kullanıcının seçtiği uygulamaya gider.
  */
 @CapacitorPlugin(name = "Paylas")
@@ -56,6 +58,23 @@ public class PaylasPlugin extends Plugin {
                 return;
             }
             getActivity().startActivity(Intent.createChooser(i, "Harita uygulaması"));
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("harita açılamadı");
+        }
+    }
+
+    @PluginMethod
+    public void yol(PluginCall call) {
+        String url = call.getString("url", "");
+        if (url == null || !url.startsWith("https://www.google.com/maps/")) {
+            call.reject("geçersiz adres");
+            return;
+        }
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getActivity().startActivity(i);
             call.resolve();
         } catch (Exception e) {
             call.reject("harita açılamadı");
