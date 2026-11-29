@@ -546,41 +546,45 @@
       <h3>Yardım</h3>
       <details>
         <summary>Nöbetçi eczaneleri nasıl görürüm?</summary>
-        <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir. Üstteki renkli kartta nöbet günü ve nöbetçi sayısı yazar.</p>
+        <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir; ilçe penceresinde her ilçenin yanında o günkü nöbetçi sayısı yazar. Üstteki renkli kartta nöbet günü ve nöbetçi sayısı görünür. Uygulama yalnız <b>Ankara</b> ve <b>Kırıkkale</b>'yi kapsar.</p>
+        <p>Liste uygulama açılınca ve nöbet değişince kendiliğinden yenilenir; sağ üstteki <b>yenile</b> düğmesiyle siz de yenileyebilirsiniz.</p>
         <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz Ayarlar → <b>Açılış yeri</b> bölümünden sabit bir yer seçin.</p>
       </details>
       <details>
         <summary>Gündüz neden “Şu an eczaneler açık” yazıyor?</summary>
-        <p>Hafta içi ve cumartesi günleri nöbet akşam <b>19:00</b>'da başlar ve ertesi sabah <b>09:30</b>'a kadar sürer. Gündüz bütün eczaneler açık olduğu için uygulama bunu üstte söyler; listedeki eczaneler o akşamın nöbetçileridir.</p>
+        <p>Hafta içi ve cumartesi günleri nöbet akşam <b>19:00</b>'da başlar ve ertesi sabah <b>09:30</b>'a kadar sürer. Gündüz bütün eczaneler açık olduğu için uygulama bunu üstte söyler; listedeki eczaneler o akşamın nöbetçileridir. Aynı kutuda listenin hangi güne ve saate kadar geçerli olduğu da yazar. Sesli yanıt da bu bilgiyle başlar.</p>
         <p><b>Pazar</b> günleri, resmî tatillerde ve bayramlarda nöbet sabah 09:30'dan ertesi sabah 09:30'a kadar tam gündür. <b>Arife</b> günleri ve <b>28 Ekim</b>'de nöbet 13:00'te başlar.</p>
         <p>Bu saatler Ankara ve Kırıkkale'deki genel uygulamadır; özel bir günde değişmiş olabilir. Emin olmak için eczaneyi arayın.</p>
       </details>
       <details>
         <summary>Yarının nöbetçilerine nasıl bakarım?</summary>
         <p><b>Nöbet günü</b> satırındaki ikinci düğme bir sonraki günün listesini getirir. Bu liste o güne kadar değişebilir. Oda sonraki günü henüz yayımlamadıysa “henüz yayımlanmamış” yazar. Sabah 09:30’dan önce ikinci düğme o günün akşamıdır; o liste nöbet değişince görünür.</p>
-        <p>Nöbet sabah değişir. Sabah erken saatlerde ilk düğme hâlâ bir önceki günün nöbetini gösterir; bu doğrudur, o eczaneler sabaha kadar nöbetçidir.</p>
+        <p>Sonraki günün listesi açıkken üstte “sonraki nöbet gününün listesidir” yazar; arama, en yakın ve sesli yanıt da o güne göredir (sesli yanıt günü söyler). İlk düğmeyle geçerli listeye dönersiniz.</p>
+        <p>Nöbet sabah değişir. Sabah erken saatlerde ilk düğme hâlâ bir önceki günün nöbetini gösterir; bu doğrudur, o eczaneler sabaha kadar nöbetçidir. Akşam ve gece, listenin üstündeki sarı kutuda odanın “… saat 09:30'a kadar … tarihli nöbet listesi geçerlidir” satırı görünür.</p>
       </details>
       <details>
         <summary>Cadde ya da mahalle adıyla nasıl ararım?</summary>
-        <p>Arama kutusuna cadde, sokak, mahalle ya da eczane adını yazın. Küçük yazım hataları sorun olmaz (“cinah” yazsanız da Cinnah bulunur). Arama seçili şehrin tamamında yapılır; ilçe seçiliyse o ilçedeki sonuçlar üstte gelir.</p>
+        <p>Arama kutusuna cadde, sokak, mahalle ya da eczane adını yazın. Küçük yazım hataları sorun olmaz (“cinah” yazsanız da Cinnah bulunur). Arama seçili şehrin tamamında yapılır; ilçe seçiliyse o ilçedeki sonuçlar üstte, ötekiler <b>Diğer ilçelerde</b> başlığıyla altta gelir. “Cd”, “Mh” gibi kısaltmalar da anlaşılır. Birebir eşleşme yoksa benzer adresler “tam eşleşme yok” notuyla gösterilir. Aramayı kapatmak için sonuç satırındaki ya da kutudaki <b>✕</b> işaretine dokunun.</p>
         <p>Adreste nöbetçi yoksa yazdığınız yere en yakın üç eczane mesafesiyle gösterilir: klavyede <b>Ara</b>’ya basınca ya da sesli aramada kendiliğinden, yazarken <b>En yakını bul</b> düğmesiyle. Bunun için yer adı koordinata çevrilmek üzere OpenStreetMap’e gönderilir; Ayarlar → <b>Sesli arama</b> → <b>Bulunamazsa en yakını göster</b> ile kapatabilirsiniz.</p>
       </details>
       <details>
         <summary>Sesli arama ve sesli okuma</summary>
         <p>Arama kutusunun yanındaki <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir; <b>Sonucu sesli oku</b> açıksa sesli de okunur.</p>
-        <p>Okumayı kesmek için sonuç satırındaki <b>kare (durdur)</b> düğmesine basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz.</p>
+        <p>Okumayı kesmek için sonuç satırındaki <b>kare (durdur)</b> düğmesine basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz; <b>Sesi dene</b> düğmesi seçtiğiniz hızı dinletir.</p>
+        <p>Mikrofon düğmesi görünmüyorsa ya ayardan kapatılmıştır ya da telefonunuzda ses tanıma yoktur. “Telefonda Türkçe ses yüklü değil” uyarısı çıkarsa telefonun Ayarlar → Metin okuma bölümünden Türkçe sesi indirin. Uygulama mikrofon izni istemez; telefonun kendi ses tanıma penceresi açılır.</p>
       </details>
       <details>
         <summary>Bana en yakın eczaneyi nasıl bulurum?</summary>
-        <p><b>Konumuma en yakın nöbetçi</b> düğmesi size en yakın beş eczaneyi gösterir. Liste başlığındaki <b>Yakına göre</b> düğmesi ise bütün listeyi yakından uzağa sıralar ve her kartta mesafeyi yazar.</p>
-        <p>İlk kullanımda telefon konum izni ister. Mesafeler kuş uçuşudur; yol mesafesi daha uzun olabilir. Konumunuz yalnız bu telefonda hesap için kullanılır, hiçbir yere gönderilmez.</p>
+        <p><b>Konumuma en yakın nöbetçi</b> düğmesi, seçili şehre ve ilçeye bakmadan size en yakın beş eczaneyi gösterir. Liste başlığındaki <b>Yakına göre</b> düğmesi ise bütün listeyi yakından uzağa sıralar ve her kartta mesafeyi yazar.</p>
+        <p>İlk kullanımda telefon konum izni ister. Mesafeler kuş uçuşudur; yol mesafesi daha uzun olabilir. Konumunuz yalnız bu telefonda hesap için kullanılır, saklanmaz, hiçbir yere gönderilmez.</p>
+        <p>Ankara ve Kırıkkale dışındaysanız uygulama bunu söyler. Haritadaki yeri bilinmeyen eczane sıralamada sona düşer. Bu düğmeleri Ayarlar → <b>Konum</b> bölümünden kapatabilirsiniz.</p>
       </details>
       <details>
         <summary>Karttaki düğmeler ne işe yarar?</summary>
-        <p><b>Ara</b> eczaneyi telefonla arar. <b>Yol tarifi</b> harita uygulamasında yol tarifini açar; hangi uygulamanın açılacağını <b>Yol tarifi</b> bölümünden seçebilirsiniz. <b>Paylaş</b> düğmesi eczanenin adını, adresini, telefonunu ve yol tarifi bağlantısını başkasına göndermenizi sağlar.</p>
+        <p><b>Ara</b> eczaneyi telefonla arar. <b>Yol tarifi</b> harita uygulamasında yol tarifini açar; Ayarlar → <b>Yol tarifi</b> bölümünden <b>Google Haritalar</b> ya da <b>Her seferinde seç</b> (telefonunuzdaki harita uygulamaları listelenir) seçebilirsiniz. <b>Paylaş</b> düğmesi eczanenin adını, adresini, telefonunu ve yol tarifi bağlantısını başkasına göndermenizi sağlar.</p>
       </details>
       <details>
-        <summary>Kırmızı “Bu liste güncel olmayabilir” uyarısı ne demek?</summary>
+        <summary>“Bu liste güncel olmayabilir” uyarısı ne demek?</summary>
         <p>Ekrandaki liste eski bir nöbete ait olabilir: ya internet yoktur ya da oda sitesi henüz yeni nöbet listesine geçmemiştir. Uygulama kısa aralıklarla kendiliğinden yeniden dener; <b>Yeniden dene</b> düğmesine de basabilirsiniz. Bu uyarı varken gitmeden önce eczaneyi mutlaka arayın.</p>
       </details>
       <details>
@@ -595,6 +599,10 @@
       <details>
         <summary>Görünümü nasıl değiştiririm?</summary>
         <p>Ayarlar → <b>Görünüm</b> bölümünde temayı (<b>Sistem</b>, <b>Açık</b>, <b>Koyu</b>) ve rengi (<b>Yeşil</b>, <b>Kırmızı</b>) seçin. Sistem, telefonunuzun koyu / açık ayarını izler.</p>
+      </details>
+      <details>
+        <summary>Bilgilerim bir yere gidiyor mu?</summary>
+        <p>Hesap, reklam ve izleme yoktur; konumunuz telefondan çıkmaz. Dışarı giden tek şey, adres bulunamadığında aradığınız yer adıdır (OpenStreetMap; kapatılabilir). Ayrıntılar Ayarlar → <b>Gizlilik</b> bölümünde.</p>
       </details>
       <details>
         <summary>Hata ya da öneri nasıl bildirilir?</summary>
@@ -741,6 +749,12 @@ function kmSpeech(km){ return km < 0.025 ? 'elli metreden yakın' : km < 0.975 ?
 const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const GUNLER = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 function dateLabel(d){ return d.getDate() + ' ' + AYLAR[d.getMonth()] + ' ' + GUNLER[d.getDay()]; }
+// "26 Kasım 09:30’a": Türkiye saatiyle gün ve saat, yönelme ekiyle (ek, okunuşun son sayısına göre).
+function untilText(ms){
+  const d = new Date(ms + 3 * 3600000), h = d.getUTCHours(), m = d.getUTCMinutes(), n = m || h;
+  const EK1 = ['', 'e', 'ye', 'e', 'e', 'e', 'ya', 'ye', 'e', 'a'], EK10 = ['a', 'a', 'ye', 'a', 'a', 'ye'];
+  return d.getUTCDate() + ' ' + AYLAR[d.getUTCMonth()] + ' ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + '’' + (n % 10 ? EK1[n % 10] : EK10[Math.floor(n / 10)]);
+}
 function clock(d){ return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
 
 /* ---------- Ağ: uygulamada Capacitor'ın yerel HTTP'si (CORS'a takılmaz), tarayıcıda fetch ---------- */
@@ -1446,9 +1460,14 @@ function render(){
   // Gündüz notu: eczaneler açık, nöbet henüz başlamadı
   const opn = openNow(), ob = $('openBox');
   ob.hidden = !opn;
-  if(opn) ob.innerHTML = '<b>Şu an eczaneler açık.</b> Nöbet saat ' + opn.ek + ' başlar; aşağıdaki eczaneler o saatten sonra nöbetçidir.';
+  // Gündüz sitenin geçerlilik satırı ayrı kutu olmaz, gündüz notuna eklenir (açılışta liste ekrana sığsın; kullanıcı, 2026-11-29).
+  // Yalnız satırdan geçerlilik saati okunabildiyse birleştirilir; okunamadıysa site ne dediyse ayrı kutuda aynen gösterilir.
+  const merge = !!(opn && data && data.notice && data.until);
+  if(opn) ob.innerHTML = merge
+    ? '<b>Şu an eczaneler açık.</b> Nöbet ' + opn.ek + ' başlar. Liste ' + untilText(data.until) + ' kadar geçerli.'
+    : '<b>Şu an eczaneler açık.</b> Nöbet saat ' + opn.ek + ' başlar; aşağıdaki eczaneler o saatten sonra nöbetçidir.';
   const nb = $('noticeBox');
-  nb.hidden = nextView ? nextState !== 'ok' : !(data && data.notice && !searchRes && !old);
+  nb.hidden = nextView ? nextState !== 'ok' : !(data && data.notice && !searchRes && !old && !merge);
   nb.textContent = nextView ? 'Bu, bir sonraki nöbet gününün listesidir; o güne kadar değişebilir.' : ((data && data.notice) || '');
 
   $('oldBox').hidden = !(old && !loading);
