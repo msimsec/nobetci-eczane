@@ -12,13 +12,24 @@
 <script>
   // İlk boyama: tema, sayfa çizilmeden önce uygulanır (açılışta renk sıçraması olmasın).
   (function(){
-    var t = 'system';
-    try{ t = localStorage.getItem('nobetciEczane_theme_v1') || 'system'; }catch(e){}
+    // Varsayılan: açık tema, kırmızı renk (kullanıcı, 2026-11-29). "Sistem" yalnız kullanıcı seçtiyse.
+    var t = 'light';
+    try{ t = localStorage.getItem('nobetciEczane_theme_v1') || 'light'; }catch(e){}
     if(t !== 'dark' && t !== 'light'){
       t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
     }
     document.documentElement.setAttribute('data-theme', t);
-    try{ if(localStorage.getItem('nobetciEczane_accent_v1') === 'red') document.documentElement.setAttribute('data-accent', 'red'); }catch(e){}
+    var a = 'red';
+    try{ a = localStorage.getItem('nobetciEczane_accent_v1') || 'red'; }catch(e){}
+    if(a !== 'green') document.documentElement.setAttribute('data-accent', 'red');
+    // Animasyonlu açılış: yalnız telefondaki uygulamada, oturumda bir kez; "hareketi azalt" açıksa gösterilmez.
+    try{
+      if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && !sessionStorage.getItem('nobetciEczane_acilis')
+         && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+        sessionStorage.setItem('nobetciEczane_acilis', '1');
+        document.documentElement.classList.add('acilis');
+      }
+    }catch(e){}
   })();
 </script>
 <style>
@@ -95,6 +106,16 @@
     --hero:#C8102E; --ok:#1D8A61; --ok-text:#16744F; --ok-soft:rgba(29,138,97,0.10);
     --shadow:0 2px 10px rgba(80,20,30,0.07);
   }
+
+  /* Animasyonlu açılış (#acilis): zemin telefonun açılış ekranıyla aynı koyu renk, tema ve renk seçiminden bağımsız */
+  #acilis{display:none;}
+  html.acilis #acilis{display:block;position:fixed;inset:0;z-index:1200;overflow:hidden;background:#170E0F;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+  #acilis .ac-bg,#acilis .ac-glow,#acilis .ac-art,#acilis .ac-title,#acilis .ac-tag{position:absolute;}
+  #acilis .ac-bg{inset:0;background:linear-gradient(180deg,#2B1B1D 0%,#120A0B 100%);opacity:0;}
+  #acilis .ac-glow{left:50%;top:41%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;}
+  #acilis .ac-art{left:50%;top:41%;width:300px;height:300px;margin:-150px 0 0 -150px;transform:scale(.42);}
+  #acilis .ac-title{left:12px;right:12px;top:calc(63% + 4px);text-align:center;color:#fff;font:700 26px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.2px;opacity:0;}
+  #acilis .ac-tag{left:8px;right:8px;top:calc(63% + 58px);text-align:center;color:rgba(255,255,255,.82);font:500 15px/1.25 Inter,system-ui,sans-serif;letter-spacing:.2px;opacity:0;}
 
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -377,6 +398,102 @@
 </style>
 </head>
 <body>
+<!-- Animasyonlu açılış (kullanıcı, 2026-11-29; Görev & Not'takinden uyarlandı; yalnız uygulamada, tarayıcıda hiç görünmez).
+     İğne telefonun durağan açılış ekranındaki boyut ve kırmızıyla (simgenin rengi) başlar; renk seçimi yeşilse büyürken yeşile döner. -->
+<div id="acilis" aria-hidden="true">
+  <div class="ac-bg"></div><div class="ac-glow"></div>
+  <svg class="ac-art" viewBox="0 0 512 512">
+    <defs><linearGradient id="acG" x1="0" y1="0" x2="1" y2="1"><stop class="ac-s0" offset="0" stop-color="#E8334F"/><stop class="ac-s1" offset="1" stop-color="#A50D26"/></linearGradient></defs>
+    <ellipse class="ac-ring" cx="256" cy="412" rx="58" ry="12" fill="none" stroke-width="5" opacity="0"/>
+    <ellipse class="ac-ring2" cx="256" cy="412" rx="58" ry="12" fill="none" stroke-width="4" opacity="0"/>
+    <ellipse class="ac-sh" cx="256" cy="412" rx="58" ry="12" fill="#000" opacity="0.35"/>
+    <g class="ac-pin">
+      <path d="M256 408 C196 330 158 282 158 220 A98 98 0 1 1 354 220 C354 282 316 330 256 408Z" fill="url(#acG)"/>
+      <circle cx="256" cy="220" r="62" fill="#fff"/>
+      <rect class="ac-h" x="218" y="208" width="76" height="24" rx="7"/>
+      <rect class="ac-v" x="244" y="182" width="24" height="76" rx="7"/>
+    </g>
+  </svg>
+  <div class="ac-title">Ankara Nöbetçi Eczane</div>
+  <div class="ac-tag">Tek dokunuşla nöbetçi eczanenizi bulun</div>
+</div>
+<script>
+// Açılış animasyonu: iğne büyür → hafifçe kalkıp yerine düşer, yerde halka yayılır → artı çizilir → ad ve slogan → perde yukarı çekilir.
+// Toplam ACILIS_SURE ms; dokununca perdeye atlar. Takılı kalmasın diye başladıktan en geç ACILIS_SURE + 2,5 sn sonra kalkar.
+var ACILIS_SURE = 1750, acilisAcik = document.documentElement.classList.contains('acilis');
+function acilisKapat(){
+  if(!acilisAcik) return;
+  acilisAcik = false;
+  document.documentElement.classList.remove('acilis');
+  var el = document.getElementById('acilis'); if(el) el.remove();
+}
+(function(){
+  const el = document.getElementById('acilis');
+  if(!acilisAcik){ if(el) el.remove(); return; }
+  const grn = document.documentElement.getAttribute('data-accent') !== 'red';
+  // [simgenin kırmızısı, seçili renk]: iğnenin iki geçiş rengi, artı, ışıltı / halka
+  const C = { s0: [[232, 51, 79], grn ? [40, 173, 124] : [232, 51, 79]], s1: [[165, 13, 38], grn ? [22, 116, 79] : [165, 13, 38]],
+              x: [[200, 16, 46], grn ? [29, 138, 97] : [200, 16, 46]], g: [[224, 58, 83], grn ? [40, 173, 124] : [224, 58, 83]] };
+  const K = ACILIS_SURE / 2250, T = { grow: [0, 450], drop: [380, 800], ring: [760, 1350], plusH: [700, 950], plusV: [860, 1120], pop: [1100, 1320], title: [900, 1250], tag: [1100, 1450], exit: [1800, 2250] };
+  Object.keys(T).forEach(k => { T[k] = T[k].map(x => x * K); });
+  const clamp = x => Math.min(1, Math.max(0, x)), prog = (t, r) => clamp((t - r[0]) / (r[1] - r[0]));
+  const easeOut = x => 1 - Math.pow(1 - x, 3), easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const backOut = x => 1 + 2.6 * Math.pow(x - 1, 3) + 1.6 * Math.pow(x - 1, 2), lerp = (a, b, x) => a + (b - a) * x;
+  const bounce = x => { const n = 7.5625, d = 2.75; if(x < 1 / d) return n * x * x; if(x < 2 / d){ x -= 1.5 / d; return n * x * x + .75; } if(x < 2.5 / d){ x -= 2.25 / d; return n * x * x + .9375; } x -= 2.625 / d; return n * x * x + .984375; };
+  const mix = (c, x) => 'rgb(' + c[0].map((v, i) => Math.round(lerp(v, c[1][i], x))).join(',') + ')';
+  const q = c => el.querySelector(c), bg = q('.ac-bg'), glow = q('.ac-glow'), art = q('.ac-art'), pin = q('.ac-pin'), sh = q('.ac-sh'), ring = q('.ac-ring'), ring2 = q('.ac-ring2'),
+        ph = q('.ac-h'), pv = q('.ac-v'), s0 = q('.ac-s0'), s1 = q('.ac-s1'), title = q('.ac-title'), tag = q('.ac-tag');
+  function render(t){
+    bg.style.opacity = easeOut(prog(t, [0, 350 * K]));
+    const cx = easeInOut(prog(t, T.grow));                                     // simgenin kırmızısından seçili renge
+    s0.setAttribute('stop-color', mix(C.s0, cx)); s1.setAttribute('stop-color', mix(C.s1, cx));
+    ph.setAttribute('fill', mix(C.x, cx)); pv.setAttribute('fill', mix(C.x, cx));
+    const gc = C.g[0].map((v, i) => Math.round(lerp(v, C.g[1][i], cx))).join(',');
+    glow.style.background = 'radial-gradient(circle,rgba(' + gc + ',.30) 0%,rgba(' + gc + ',0) 62%)';
+    ring.setAttribute('stroke', 'rgb(' + gc + ')'); ring2.setAttribute('stroke', 'rgb(' + gc + ')');
+    glow.style.opacity = .9 * easeOut(prog(t, T.grow));
+    const ex = easeInOut(prog(t, T.exit));
+    art.style.transform = 'scale(' + (lerp(.42, 1, backOut(prog(t, T.grow))) * (1 + .05 * Math.sin(Math.PI * prog(t, T.pop))) * (1 + .5 * ex)) + ')';
+    art.style.opacity = 1 - ex;
+    const d = prog(t, T.drop), up = d < .35 ? easeOut(d / .35) : 1 - bounce((d - .35) / .65), lift = 46 * up;
+    pin.setAttribute('transform', 'translate(0 ' + (-lift) + ')');
+    sh.setAttribute('rx', 58 - lift * .5); sh.setAttribute('opacity', .35 - lift * .004);
+    const r1 = prog(t, T.ring), r2 = prog(t, [T.ring[0] + 180 * K, T.ring[1] + 180 * K]);
+    ring.setAttribute('rx', 58 + 120 * easeOut(r1)); ring.setAttribute('ry', 12 + 25 * easeOut(r1)); ring.setAttribute('opacity', r1 > 0 && r1 < 1 ? .8 * (1 - r1) : 0);
+    ring2.setAttribute('rx', 58 + 120 * easeOut(r2)); ring2.setAttribute('ry', 12 + 25 * easeOut(r2)); ring2.setAttribute('opacity', r2 > 0 && r2 < 1 ? .6 * (1 - r2) : 0);
+    // artı: başta tam (durağan açılış ekranındaki gibi) görünür; iğne kalkarken silinir, yere değince yeniden çizilir
+    const hide = prog(t, [T.drop[0], T.drop[0] + 120 * K]);
+    const h = t < T.plusH[0] ? 1 - hide : easeOut(prog(t, T.plusH)), v = t < T.plusV[0] ? 1 - hide : easeOut(prog(t, T.plusV));
+    ph.setAttribute('width', 76 * h); ph.setAttribute('x', 256 - 38 * h); ph.setAttribute('opacity', h > 0 ? 1 : 0);
+    pv.setAttribute('height', 76 * v); pv.setAttribute('y', 220 - 38 * v); pv.setAttribute('opacity', v > 0 ? 1 : 0);
+    const ti = easeOut(prog(t, T.title)), ta = easeOut(prog(t, T.tag));
+    title.style.opacity = ti * (1 - ex); title.style.transform = 'translateY(' + ((1 - ti) * 14 - ex * 20) + 'px)';
+    tag.style.opacity = ta * (1 - ex); tag.style.transform = 'translateY(' + ((1 - ta) * 10 - ex * 20) + 'px)';
+    el.style.transform = 'translateY(' + (-100 * easeInOut(prog(t, [T.exit[0] + 120 * K, T.exit[1]]))) + '%)';
+    el.style.borderRadius = '0 0 ' + (40 * ex) + 'px ' + (40 * ex) + 'px';
+  }
+  // Süre sayfa yüklenince başlar ve kare başına en çok 100 ms ilerler (yüklenirken ana iş parçacığı doluyken süre boşa akmasın).
+  let t = 0, last = null, basladi = false, atla = false;
+  const loop = n => {
+    if(!acilisAcik) return;
+    if(last != null) t += Math.min(n - last, 100);
+    last = n;
+    if(atla){ atla = false; t = Math.max(t, T.exit[0]); }
+    if(t >= T.exit[1]){ acilisKapat(); return; }
+    render(t); requestAnimationFrame(loop);
+  };
+  const basla = () => {
+    if(basladi || !acilisAcik) return; basladi = true;
+    requestAnimationFrame(() => requestAnimationFrame(loop));
+    setTimeout(acilisKapat, ACILIS_SURE + 2500);                               // takılırsa
+  };
+  el.addEventListener('pointerdown', () => { atla = true; });                 // dokununca kalan adımlar atlanır
+  window.__acilisCiz = render;                                                 // test ve önizleme için
+  render(0);
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
+  setTimeout(acilisKapat, 10000);                                              // sayfa hiç yüklenmezse de kalkar
+})();
+</script>
 <div class="app">
 
   <!-- ============ Eczaneler ============ -->
@@ -478,8 +595,8 @@
       </div>
       <div class="field" style="margin-top:14px"><span class="f-lbl">Renk</span></div>
       <div class="seg" id="accentSeg" role="group" aria-label="Renk">
-        <button type="button" data-v="green">Yeşil</button>
         <button type="button" data-v="red">Kırmızı</button>
+        <button type="button" data-v="green">Yeşil</button>
       </div>
     </div>
 
@@ -599,7 +716,7 @@
       </details>
       <details>
         <summary>Görünümü nasıl değiştiririm?</summary>
-        <p>Ayarlar → <b>Görünüm</b> bölümünde temayı (<b>Sistem</b>, <b>Açık</b>, <b>Koyu</b>) ve rengi (<b>Yeşil</b>, <b>Kırmızı</b>) seçin. Sistem, telefonunuzun koyu / açık ayarını izler.</p>
+        <p>Ayarlar → <b>Görünüm</b> bölümünde temayı (<b>Sistem</b>, <b>Açık</b>, <b>Koyu</b>) ve rengi (<b>Kırmızı</b>, <b>Yeşil</b>) seçin. Uygulama açık tema ve kırmızı renkle gelir. Sistem, telefonunuzun koyu / açık ayarını izler.</p>
       </details>
       <details>
         <summary>Bilgilerim bir yere gidiyor mu?</summary>
@@ -1688,18 +1805,18 @@ async function load(force){
 
 /* ---------- 6) Ayarlar ---------- */
 function applyTheme(){
-  let t = lsGet(LS.theme, 'system');
+  let t = lsGet(LS.theme, 'light');
   if(t !== 'dark' && t !== 'light') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
-  if(lsGet(LS.accent, 'green') === 'red') document.documentElement.setAttribute('data-accent', 'red');
+  if(lsGet(LS.accent, 'red') !== 'green') document.documentElement.setAttribute('data-accent', 'red');
   else document.documentElement.removeAttribute('data-accent');
 }
 function segSet(id, val){ $(id).querySelectorAll('button').forEach(b => { const s = b.dataset.v === val; b.classList.toggle('sel', s); b.setAttribute('aria-pressed', String(s)); }); }
 function segBind(id, fn){ $(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if(b) fn(b.dataset.v); }); }
 
 function renderSettings(){
-  segSet('themeSeg', lsGet(LS.theme, 'system'));
-  segSet('accentSeg', lsGet(LS.accent, 'green') === 'red' ? 'red' : 'green');
+  segSet('themeSeg', lsGet(LS.theme, 'light'));
+  segSet('accentSeg', lsGet(LS.accent, 'red') === 'green' ? 'green' : 'red');
   const start = lsGet(LS.start, 'last');
   segSet('startSeg', start);
   $('fixedPick').hidden = start !== 'fixed';
@@ -1726,7 +1843,7 @@ function saveDef(city, dist){ lsSet(LS.def, JSON.stringify({ city, dist })); }
 let setOpen = null;
 function setSections(){
   const on = k => lsGet(k, '1') === '1' ? 'Açık' : 'Kapalı';
-  const theme = ({ system: 'Sistem', light: 'Açık', dark: 'Koyu' }[lsGet(LS.theme, 'system')] || 'Sistem') + (lsGet(LS.accent, 'green') === 'red' ? ' · Kırmızı' : '');
+  const theme = ({ system: 'Sistem', light: 'Açık', dark: 'Koyu' }[lsGet(LS.theme, 'light')] || 'Açık') + (lsGet(LS.accent, 'red') === 'green' ? ' · Yeşil' : ' · Kırmızı');
   const def = defRead();
   const start = lsGet(LS.start, 'last') === 'fixed' ? def.city + (def.dist === ALL ? '' : ' · ' + def.dist) : 'Son seçtiğim';
   return [

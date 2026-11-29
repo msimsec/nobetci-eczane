@@ -25,6 +25,8 @@ const sunucu = http.createServer((q, r) => {
 
 // Capacitor taklidi: uygulama yerel HTTP yolunu (CapacitorHttp) kullanır.
 const CAP = () => {
+  // Açılış animasyonu testlerde oynamaz (ekranı 1,75 sn kapatır, sahte saatle hiç bitmez); kendi testi bu işareti koymaz.
+  if (!window.__acilisOynasin) { try { sessionStorage.setItem('nobetciEczane_acilis', '1'); } catch (e) {} }
   window.Capacitor = { isNativePlatform: () => true, Plugins: { CapacitorHttp: {
     get: async o => { const r = await fetch(o.url); return { status: r.status, data: await r.text() }; }
   } } };
@@ -113,14 +115,14 @@ const CAP = () => {
     await page.click('#appTabs button[data-tab="ayarlar"]');
     assert.deepStrictEqual(await page.locator('#setHome .set-tile b').allInnerTexts(), ['Görünüm', 'Açılış yeri', 'Konum', 'Sesli arama', 'Yardım', 'Gizlilik', 'Geri bildirim']);
     assert.strictEqual(await page.locator('#view-ayarlar > .card:visible').count(), 0);
-    assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Sistem');
+    assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Açık · Kırmızı');
     await page.click('#setHome [data-set="aboutCard"]');
     assert.strictEqual(await page.locator('#view-ayarlar > .card:visible').count(), 1);
     assert.strictEqual(await metin(page, '#aboutVer'), 'Sürüm ' + require('../package.json').version);
     await page.click('#setBackBtn');
     assert.strictEqual(await page.locator('#setHome .set-tile').first().isVisible(), true);
     await page.click('#setHome [data-set="lookCard"]'); await page.click('#themeSeg button[data-v="dark"]'); await page.click('#setBackBtn');
-    assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Koyu');
+    assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Koyu · Kırmızı');
     await page.click('#setHome [data-set="helpCard"]');
     // Yardım: başlıklar kapalı gelir, dokununca açılır
     assert.strictEqual(await page.locator('#helpCard details').count(), 13);
@@ -677,14 +679,15 @@ const CAP = () => {
     await ctx.close();
   });
 
-  await dene('renk: Kırmızı seçilince koyu ve açık temada uygulanır, hatırlanır; dolu düğmelerde beyaz yazı okunur', async () => {
+  await dene('renk: kurulumda açık + kırmızı; seçilen renk koyu ve açık temada uygulanır, hatırlanır; dolu düğmelerde beyaz yazı okunur', async () => {
     const { ctx, page } = await sayfaAc({ saat: '2026-11-23T14:00:00+03:00', cevap: () => YAPAY });
     await page.waitForSelector('#list .ph');
+    assert.deepStrictEqual(await page.evaluate(() => [document.documentElement.getAttribute('data-theme'), document.documentElement.getAttribute('data-accent')]), ['light', 'red']);   // kurulumda açık tema + kırmızı
     const oran = () => page.evaluate(() => {
       const L = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => x / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
       return ['#micBtn', '#daySeg button.sel', '#list .p-act a.call'].map(q => { const e = document.querySelector(q), cs = getComputedStyle(e), a = L(cs.backgroundColor), b = L(cs.color); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); });
     });
-    for (const tema of ['dark', 'light']) for (const renk of ['green', 'red']) {
+    for (const tema of ['dark', 'light']) for (const renk of ['red', 'green']) {
       await ayar(page, 'lookCard');
       await page.click('#themeSeg button[data-v="' + tema + '"]'); await page.click('#accentSeg button[data-v="' + renk + '"]');
       assert.strictEqual(await page.getAttribute('html', 'data-accent'), renk === 'red' ? 'red' : null);
@@ -695,9 +698,9 @@ const CAP = () => {
       assert.ok(k[1] > k[0], tema + ' ' + renk + ' not rengi ' + k);
     }
     await page.reload(); await page.waitForSelector('#list .ph');
-    assert.strictEqual(await page.getAttribute('html', 'data-accent'), 'red');                // ilk boyamada da kırmızı
+    assert.strictEqual(await page.getAttribute('html', 'data-accent'), null);                 // seçilen yeşil hatırlanır (ilk boyamada da)
     await ayar(page, 'lookCard');
-    assert.strictEqual(await page.getAttribute('#accentSeg button[data-v="red"]', 'aria-pressed'), 'true');
+    assert.strictEqual(await page.getAttribute('#accentSeg button[data-v="green"]', 'aria-pressed'), 'true');
     await ctx.close();
   });
 
@@ -753,6 +756,38 @@ const CAP = () => {
     await page.fill('#searchInput', 'cinnah'); await page.waitForSelector('#resultBox:not([hidden])');
     assert.strictEqual(await page.locator('#list .sub-head').count(), 0);                    // aramada yok
     await ctx.close();
+  });
+
+  await dene('açılış animasyonu: uygulamada oturumda bir kez oynar, dokununca atlanır, seçili renge döner; tarayıcıda yok', async () => {
+    const ctx = await tarayici.newContext({ viewport: { width: 390, height: 800 }, timezoneId: 'Europe/Istanbul' });
+    const page = await ctx.newPage(); const hata = []; page.on('pageerror', e => hata.push(String(e)));
+    await ctx.addInitScript(() => { window.__acilisOynasin = true; localStorage.setItem('nobetciEczane_accent_v1', 'green'); });
+    await ctx.addInitScript(CAP);
+    await ctx.route('https://www.aeo.org.tr/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: JSON.stringify({ status: 'success', html: YAPAY }) }));
+    await page.goto(adres);
+    assert.strictEqual(await page.locator('#acilis').isVisible(), true);
+    assert.strictEqual(await metin(page, '#acilis .ac-title'), 'Ankara Nöbetçi Eczane');
+    await page.waitForSelector('#acilis', { state: 'detached', timeout: 6000 });             // kendiliğinden biter
+    assert.strictEqual(await page.evaluate(() => document.documentElement.classList.contains('acilis')), false);
+    await page.waitForSelector('#list .ph');
+    await page.reload(); await page.waitForSelector('#list .ph');                            // aynı oturumda yeniden oynamaz
+    assert.strictEqual(await page.locator('#acilis').count(), 0);
+    // Yeni oturum: başta simgenin kırmızısı (telefonun durağan açılış ekranı), sonra seçili renk (burada yeşil); dokununca hemen kalkar
+    const p2 = await ctx.newPage(); await p2.goto(adres);
+    const renk = t => p2.evaluate(t => { window.__acilisCiz(t); return document.querySelector('#acilis .ac-s0').getAttribute('stop-color'); }, t);
+    assert.strictEqual(await renk(0), 'rgb(232,51,79)');
+    assert.strictEqual(await renk(1000), 'rgb(40,173,124)');
+    const t0 = Date.now(); await p2.locator('#acilis').dispatchEvent('pointerdown');
+    await p2.waitForSelector('#acilis', { state: 'detached', timeout: 3000 });
+    assert.ok(Date.now() - t0 < 1500, 'dokununca atlanmadı');
+    await ctx.close();
+    const c3 = await tarayici.newContext(); const p3 = await c3.newPage(); await p3.goto(adres);   // tarayıcı: Capacitor yok
+    assert.strictEqual(await p3.locator('#acilis').count(), 0);
+    const c4 = await tarayici.newContext({ reducedMotion: 'reduce' }); const p4 = await c4.newPage();   // hareketi azalt
+    await p4.addInitScript(() => { window.__acilisOynasin = true; }); await p4.addInitScript(CAP); await p4.goto(adres);
+    assert.strictEqual(await p4.locator('#acilis').count(), 0);
+    await c3.close(); await c4.close();
+    assert.deepStrictEqual(hata, []);
   });
 
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {
