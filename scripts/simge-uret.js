@@ -1,5 +1,5 @@
 // Uygulama simgesini ve açılış ekranını android-ek/res/ altına üretir ("npm run simge:uret").
-// Kaynak çizim bu dosyadadır (konum iğnesi içinde artı, koyu zemin). Çıktılar depoda durur;
+// Kaynak çizim bu dosyadadır (kırmızı konum iğnesi içinde artı, koyu zemin; eczane tabelası kırmızısı). Çıktılar depoda durur;
 // "npm run android:hazirla" onları Android projesine kopyalar. Yalnız çizim değişince yeniden çalıştırılır.
 // Playwright gerekir (npm test ile aynı).
 const fs = require('fs');
@@ -10,15 +10,15 @@ catch (e) { console.error('Playwright bulunamadı. Kurmak için:  npm i -D playw
 
 const RES = path.join(__dirname, '..', 'android-ek', 'res');
 const DEFS = '<defs>'
-  + '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#28AD7C"/><stop offset="1" stop-color="#16744F"/></linearGradient>'
-  + '<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2638"/><stop offset="1" stop-color="#0D1017"/></linearGradient>'
+  + '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8334F"/><stop offset="1" stop-color="#A50D26"/></linearGradient>'
+  + '<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1B1D"/><stop offset="1" stop-color="#120A0B"/></linearGradient>'
   + '</defs>';
 const ZEMIN = '<rect width="512" height="512" fill="url(#n)"/>';
 // İğne: 512'lik karede ortalanmış çizim
 const IGNE = '<ellipse cx="256" cy="412" rx="58" ry="12" fill="#000" opacity="0.35"/>'
   + '<path d="M256 408 C196 330 158 282 158 220 A98 98 0 1 1 354 220 C354 282 316 330 256 408Z" fill="url(#g)"/>'
   + '<circle cx="256" cy="220" r="62" fill="#fff"/>'
-  + '<rect x="218" y="208" width="76" height="24" rx="7" fill="#1D8A61"/><rect x="244" y="182" width="24" height="76" rx="7" fill="#1D8A61"/>';
+  + '<rect x="218" y="208" width="76" height="24" rx="7" fill="#C8102E"/><rect x="244" y="182" width="24" height="76" rx="7" fill="#C8102E"/>';
 const svg = (govde, ek) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" ' + (ek || '') + '>' + DEFS + govde + '</svg>';
 // Uyarlanır simge katmanları 108 dp'dir, görünen alan ortadaki 72 dp: çizim 2/3 ölçekle ortaya konur.
 const ON = svg('<g transform="translate(85.33 85.33) scale(0.6667)">' + IGNE + '</g>');
@@ -35,7 +35,7 @@ const ACILIS = { 'drawable': [480, 320], 'drawable-land-mdpi': [480, 320], 'draw
   async function ciz(dosya, en, boy, html, saydam) {
     fs.mkdirSync(path.dirname(dosya), { recursive: true });
     await page.setViewportSize({ width: en, height: boy });
-    await page.setContent('<body style="margin:0;background:' + (saydam ? 'transparent' : '#10131B') + ';display:flex;align-items:center;justify-content:center;width:' + en + 'px;height:' + boy + 'px;overflow:hidden">' + html + '</body>');
+    await page.setContent('<body style="margin:0;background:' + (saydam ? 'transparent' : '#170E0F') + ';display:flex;align-items:center;justify-content:center;width:' + en + 'px;height:' + boy + 'px;overflow:hidden">' + html + '</body>');
     await page.screenshot({ path: dosya, omitBackground: !!saydam });
   }
   for (const [ad, k] of Object.entries(BOYUT)) {

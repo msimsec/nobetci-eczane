@@ -110,10 +110,13 @@ if (fs.existsSync(resKaynak)) {
   const stilYol = path.join(resHedef, 'values', 'styles.xml');
   if (fs.existsSync(stilYol)) {
     const st = fs.readFileSync(stilYol, 'utf8');
-    if (!st.includes('windowSplashScreenBackground')) {
-      const st2 = st.replace(/(<style name="AppTheme\.NoActionBarLaunch" parent="Theme\.SplashScreen">)/, '$1\n        <item name="windowSplashScreenBackground">#10131B</item>');
-      if (st2 !== st) fs.writeFileSync(stilYol, st2); else simgeNot += ', açılış zemin rengi yazılamadı (stil bulunamadı)';
-    }
+    const ZEMIN = '#170E0F';      // simge-uret.js'teki açılış zemini ve index.html'deki #acilis ile aynı
+    const satir = '<item name="windowSplashScreenBackground">' + ZEMIN + '</item>';
+    const st2 = st.includes('windowSplashScreenBackground')
+      ? st.replace(/<item name="windowSplashScreenBackground">[^<]*<\/item>/, satir)      // önceki rengi (ör. eski yeşil simgenin zemini) günceller
+      : st.replace(/(<style name="AppTheme\.NoActionBarLaunch" parent="Theme\.SplashScreen">)/, '$1\n        ' + satir);
+    if (st2 !== st) fs.writeFileSync(stilYol, st2);
+    else if (!st.includes(satir)) simgeNot += ', açılış zemin rengi yazılamadı (stil bulunamadı)';
   }
 }
 
