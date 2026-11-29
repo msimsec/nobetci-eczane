@@ -18,6 +18,7 @@
       t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
     }
     document.documentElement.setAttribute('data-theme', t);
+    try{ if(localStorage.getItem('nobetciEczane_accent_v1') === 'red') document.documentElement.setAttribute('data-accent', 'red'); }catch(e){}
   })();
 </script>
 <style>
@@ -35,6 +36,10 @@
     --text:#E7E9EE;
     --text-soft:#8A93A6;
     --green:#22996C;
+    --btn:#1B7F5A;                /* dolu düğme zemini: beyaz yazıyla karşıtlık 4,5'in üstünde */
+    --btn-hover:#187A56;
+    --ok:#22996C; --ok-text:#4CC79A; --ok-soft:rgba(34,153,108,0.16);   /* olumlu not ("eczaneler açık"): renk seçiminden bağımsız yeşil */
+    --stop:var(--danger); --stop-text:#FFFFFF;
     --green-hover:#28AD7C;
     --accent-text:#4CC79A;
     --accent-soft:rgba(34,153,108,0.16);
@@ -59,6 +64,9 @@
     --text:#1B1F27;
     --text-soft:#5C6577;
     --green:#1D8A61;
+    --btn:#197D58;
+    --btn-hover:#146B4A;
+    --ok:#1D8A61; --ok-text:#16744F; --ok-soft:rgba(34,153,108,0.12);
     --green-hover:#16744F;
     --accent-text:#16744F;
     --accent-soft:rgba(34,153,108,0.12);
@@ -66,9 +74,26 @@
     --amber-soft:rgba(154,91,18,0.10);
     --danger:#B3261E;
     --danger-soft:rgba(179,38,30,0.08);
-    --hero:#1D8A61;
+    --hero:#197D58;
     --shadow:0 2px 10px rgba(20,30,50,0.06);
     color-scheme:light;
+  }
+
+  /* Kırmızı renk (Ayarlar → Görünüm → Renk; kullanıcı, 2026-11-29): eczane tabelası kırmızısı. Koyu ve açık temayla birlikte çalışır.
+     Vurgu kırmızı olunca uyarı kırmızısıyla karışmasın diye: uyarı bordo / mercan, "durdur" düğmesi nötr (yazı rengi zemin). */
+  :root[data-accent="red"]{
+    --bg:#170E0F; --panel:#211516; --card:#2B1B1D; --card-hover:#372326; --border:#472B2F; --text:#F3E8E9; --text-soft:#B79EA1;
+    --green:#E03A53; --green-hover:#EA5068; --btn:#D12C47; --btn-hover:#C5223D; --accent-text:#FF8E9E; --accent-soft:rgba(224,58,83,0.17);
+    --amber:#E0B25A; --amber-soft:rgba(224,178,90,0.13); --danger:#FF6B5E; --danger-soft:rgba(255,107,94,0.15);
+    --hero:#B5122B; --ok:#2FAE80; --ok-text:#5FD3A5; --ok-soft:rgba(47,174,128,0.14);
+    --stop:var(--text); --stop-text:var(--bg);
+  }
+  :root[data-accent="red"][data-theme="light"]{
+    --bg:#FBF5F5; --panel:#FFFFFF; --card:#F7EEEE; --card-hover:#F0E2E2; --border:#E8D5D6; --text:#231517; --text-soft:#70565A;
+    --green:#C8102E; --green-hover:#A50D26; --btn:#C8102E; --btn-hover:#A50D26; --accent-text:#A50D26; --accent-soft:rgba(200,16,46,0.09);
+    --amber:#8A5A10; --amber-soft:rgba(138,90,16,0.10); --danger:#7A1022; --danger-soft:rgba(122,16,34,0.10);
+    --hero:#C8102E; --ok:#1D8A61; --ok-text:#16744F; --ok-soft:rgba(29,138,97,0.10);
+    --shadow:0 2px 10px rgba(80,20,30,0.07);
   }
 
   *{box-sizing:border-box;}
@@ -152,8 +177,8 @@
   .notice{border:1px solid var(--amber);background:var(--amber-soft);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:13.5px;}
   /* Eski liste uyarısı: gösterilen liste güncel nöbete ait olmayabilir */
   /* Gündüz: eczaneler açık, nöbet henüz başlamadı */
-  .notice.open{border-color:var(--green);background:var(--accent-soft);}
-  .notice.open b{color:var(--accent-text);}
+  .notice.open{border-color:var(--ok);background:var(--ok-soft);}
+  .notice.open b{color:var(--ok-text);}
   .notice.old{border:2px solid var(--danger);background:var(--danger-soft);padding:12px 14px;font-size:14px;}
   .notice.old b{display:block;font-size:15px;font-weight:800;color:var(--danger);margin-bottom:3px;}
   .notice.old .btn{margin-top:10px;}
@@ -168,10 +193,10 @@
   .search-clear{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:transparent;color:var(--text-soft);border-radius:12px;display:flex;align-items:center;justify-content:center;}
   .search-clear svg{width:18px;height:18px;}
   .mic-btn{
-    width:52px;height:52px;border-radius:16px;border:0;background:var(--green);color:#fff;flex:none;
+    width:52px;height:52px;border-radius:16px;border:0;background:var(--btn);color:#fff;flex:none;
     display:flex;align-items:center;justify-content:center;
   }
-  .mic-btn:active{background:var(--green-hover);}
+  .mic-btn:active{background:var(--btn-hover);}
   .mic-btn svg{width:24px;height:24px;}
   .loc-btn{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;}
   .loc-btn svg{width:18px;height:18px;flex:none;}
@@ -194,7 +219,7 @@
   #speakBtn .i-stop{display:none;}
   #speakBtn.on .i-stop{display:block;}
   #speakBtn.on .i-play{display:none;}
-  #speakBtn.on{background:var(--danger);color:#fff;}
+  #speakBtn.on{background:var(--stop);color:var(--stop-text);}
 
   .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px;}
   .list-head h2{margin:0;font-size:15px;font-weight:700;color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -234,7 +259,7 @@
     height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;
     text-decoration:none;font-weight:700;font-size:14.5px;border:1px solid var(--border);background:var(--card);color:var(--text);
   }
-  .ph .p-act a.call{background:var(--green);border-color:var(--green);color:#fff;}
+  .ph .p-act a.call{background:var(--btn);border-color:var(--btn);color:#fff;}
   .ph .p-act a:active{filter:brightness(0.93);}
   .ph .p-act svg{width:18px;height:18px;}
 
@@ -245,7 +270,7 @@
   .empty button{margin-top:14px;}
   .err-detail{margin-top:8px;font-size:12px;opacity:0.85;overflow-wrap:anywhere;}
   .btn{height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--border);background:var(--card);font-weight:700;font-size:14.5px;}
-  .btn.primary{background:var(--green);border-color:var(--green);color:#fff;}
+  .btn.primary{background:var(--btn);border-color:var(--btn);color:#fff;}
   .btn:active{filter:brightness(0.93);}
   .foot-note{font-size:12px;color:var(--text-soft);text-align:center;margin:16px 8px 0;}
   .foot-note a{color:var(--accent-text);}
@@ -276,12 +301,12 @@
   .set-row .s-s{font-size:12.5px;color:var(--text-soft);margin-top:2px;}
   .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:4px;}
   .seg button{border:0;background:transparent;min-height:40px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--text-soft);padding:0 6px;}
-  .seg button.sel{background:var(--green);color:#fff;}
+  .seg button.sel{background:var(--btn);color:#fff;}
   .sw{position:relative;width:52px;height:30px;flex:none;}
   .sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1;}
   .sw i{position:absolute;inset:0;border-radius:999px;background:var(--border);transition:background .15s;}
   .sw i::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,0.3);}
-  .sw input:checked + i{background:var(--green);}
+  .sw input:checked + i{background:var(--btn);}
   .sw input:checked + i::after{transform:translateX(22px);}
   .sw input:focus-visible + i{outline:2px solid var(--accent-text);outline-offset:2px;}
   .set-gap{margin-top:12px;}
@@ -450,6 +475,11 @@
         <button type="button" data-v="light">Açık</button>
         <button type="button" data-v="dark">Koyu</button>
       </div>
+      <div class="field" style="margin-top:14px"><span class="f-lbl">Renk</span></div>
+      <div class="seg" id="accentSeg" role="group" aria-label="Renk">
+        <button type="button" data-v="green">Yeşil</button>
+        <button type="button" data-v="red">Kırmızı</button>
+      </div>
     </div>
 
     <div class="card" id="startCard">
@@ -516,7 +546,7 @@
       <h3>Yardım</h3>
       <details>
         <summary>Nöbetçi eczaneleri nasıl görürüm?</summary>
-        <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir. Üstteki yeşil kartta nöbet günü ve nöbetçi sayısı yazar.</p>
+        <p><b>Eczaneler</b> sekmesinde şehir ve ilçe seçin; o ilçenin nöbetçi eczaneleri listelenir. <b>Tüm ilçeler</b> şehrin tamamını gösterir. Üstteki renkli kartta nöbet günü ve nöbetçi sayısı yazar.</p>
         <p>Seçiminiz hatırlanır. Uygulama her açılışta aynı yeri göstersin isterseniz Ayarlar → <b>Açılış yeri</b> bölümünden sabit bir yer seçin.</p>
       </details>
       <details>
@@ -537,8 +567,8 @@
       </details>
       <details>
         <summary>Sesli arama ve sesli okuma</summary>
-        <p>Arama kutusunun yanındaki yeşil <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir; <b>Sonucu sesli oku</b> açıksa sesli de okunur.</p>
-        <p>Okumayı kesmek için sonuç satırındaki <b>kırmızı kare</b> düğmeye basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz.</p>
+        <p>Arama kutusunun yanındaki <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir; <b>Sonucu sesli oku</b> açıksa sesli de okunur.</p>
+        <p>Okumayı kesmek için sonuç satırındaki <b>kare (durdur)</b> düğmesine basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz.</p>
       </details>
       <details>
         <summary>Bana en yakın eczaneyi nasıl bulurum?</summary>
@@ -555,12 +585,16 @@
       </details>
       <details>
         <summary>İnternet yokken çalışır mı?</summary>
-        <p>Son alınan liste telefonda saklanır ve internet yokken de görünür; altında “yenilenemedi, kayıtlı liste” yazar. Liste eskiyse kırmızı uyarı çıkar. Yer adına göre en yakını bulma ve sonraki günün listesi internet ister.</p>
+        <p>Son alınan liste telefonda saklanır ve internet yokken de görünür; altında “yenilenemedi, kayıtlı liste” yazar. Liste eskiyse üstte uyarı kutusu çıkar. Yer adına göre en yakını bulma ve sonraki günün listesi internet ister.</p>
       </details>
       <details>
         <summary>Liste yanlışsa ya da eczane kapalıysa?</summary>
         <p>Liste Ankara Eczacı Odası'nın sitesinden okunur; nöbetler son anda değişebilir. Bu yüzden gitmeden önce <b>Ara</b> düğmesiyle eczaneyi arayıp teyit edin. Üstteki yenile düğmesi listeyi yeniden alır. Acil durumda 112'yi arayın.</p>
         <p>Bir eczanenin bilgisi yanlışsa (kapalıydı, adres ya da telefon hatalı) kartın altındaki <b>Yanlış bilgi bildir</b> bağlantısına dokunun. E-posta uygulamanız, eczanenin adı ve nöbet günü yazılmış hâlde açılır; ne gördüğünüzü ekleyip gönderin.</p>
+      </details>
+      <details>
+        <summary>Görünümü nasıl değiştiririm?</summary>
+        <p>Ayarlar → <b>Görünüm</b> bölümünde temayı (<b>Sistem</b>, <b>Açık</b>, <b>Koyu</b>) ve rengi (<b>Yeşil</b>, <b>Kırmızı</b>) seçin. Sistem, telefonunuzun koyu / açık ayarını izler.</p>
       </details>
       <details>
         <summary>Hata ya da öneri nasıl bildirilir?</summary>
@@ -662,7 +696,7 @@ function escapeHtml(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 const LS = {
-  theme:'nobetciEczane_theme_v1', sel:'nobetciEczane_sel_v1', start:'nobetciEczane_start_v1', def:'nobetciEczane_def_v1',
+  theme:'nobetciEczane_theme_v1', accent:'nobetciEczane_accent_v1', sel:'nobetciEczane_sel_v1', start:'nobetciEczane_start_v1', def:'nobetciEczane_def_v1',
   mic:'nobetciEczane_mic_v1', speak:'nobetciEczane_speak_v1', near:'nobetciEczane_near_v1', rate:'nobetciEczane_rate_v1', loc:'nobetciEczane_loc_v1', nav:'nobetciEczane_nav_v1',
   cache:'nobetciEczane_cache_v1'
 };
@@ -1610,12 +1644,15 @@ function applyTheme(){
   let t = lsGet(LS.theme, 'system');
   if(t !== 'dark' && t !== 'light') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
+  if(lsGet(LS.accent, 'green') === 'red') document.documentElement.setAttribute('data-accent', 'red');
+  else document.documentElement.removeAttribute('data-accent');
 }
 function segSet(id, val){ $(id).querySelectorAll('button').forEach(b => { const s = b.dataset.v === val; b.classList.toggle('sel', s); b.setAttribute('aria-pressed', String(s)); }); }
 function segBind(id, fn){ $(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if(b) fn(b.dataset.v); }); }
 
 function renderSettings(){
   segSet('themeSeg', lsGet(LS.theme, 'system'));
+  segSet('accentSeg', lsGet(LS.accent, 'green') === 'red' ? 'red' : 'green');
   const start = lsGet(LS.start, 'last');
   segSet('startSeg', start);
   $('fixedPick').hidden = start !== 'fixed';
@@ -1642,7 +1679,7 @@ function saveDef(city, dist){ lsSet(LS.def, JSON.stringify({ city, dist })); }
 let setOpen = null;
 function setSections(){
   const on = k => lsGet(k, '1') === '1' ? 'Açık' : 'Kapalı';
-  const theme = { system: 'Sistem', light: 'Açık', dark: 'Koyu' }[lsGet(LS.theme, 'system')] || 'Sistem';
+  const theme = ({ system: 'Sistem', light: 'Açık', dark: 'Koyu' }[lsGet(LS.theme, 'system')] || 'Sistem') + (lsGet(LS.accent, 'green') === 'red' ? ' · Kırmızı' : '');
   const def = defRead();
   const start = lsGet(LS.start, 'last') === 'fixed' ? def.city + (def.dist === ALL ? '' : ' · ' + def.dist) : 'Son seçtiğim';
   return [
@@ -1749,6 +1786,7 @@ $('setHome').addEventListener('click', e => { const b = e.target.closest('button
 $('setBackBtn').addEventListener('click', setNavHome);
 
 segBind('themeSeg', v => { lsSet(LS.theme, v); applyTheme(); renderSettings(); });
+segBind('accentSeg', v => { lsSet(LS.accent, v === 'red' ? 'red' : 'green'); applyTheme(); renderSettings(); });
 segBind('startSeg', v => { lsSet(LS.start, v); if(v === 'fixed' && !lsGet(LS.def, '')) lsSet(LS.def, JSON.stringify({ city: selCity, dist: selDist })); renderSettings(); });
 segBind('rateSeg', v => { lsSet(LS.rate, v); renderSettings(); });
 $('defCityBtn').addEventListener('click', e => openPicker('Şehir', cityItems(), defRead().city, v => {

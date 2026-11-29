@@ -123,7 +123,7 @@ const CAP = () => {
     assert.strictEqual(await page.locator('#setHome .set-tile:has-text("Görünüm") small').innerText(), 'Koyu');
     await page.click('#setHome [data-set="helpCard"]');
     // Yardım: başlıklar kapalı gelir, dokununca açılır
-    assert.strictEqual(await page.locator('#helpCard details').count(), 11);
+    assert.strictEqual(await page.locator('#helpCard details').count(), 12);
     assert.ok((await page.locator('#helpCard').innerHTML()).includes('ankaraeczane@simsec.app'));
     assert.strictEqual(await page.locator('#helpCard details[open]').count(), 0);
     await page.click('#helpCard summary:has-text("Sesli arama")');
@@ -674,6 +674,30 @@ const CAP = () => {
     const uzun = await page.evaluate(() => SRC_AEO.parse('<div class="inline-box" data-district="ÇANKAYA"><h4>A ECZANESİ</h4><div class="text"><p>' + 'x'.repeat(5000) + '<br>t<span>0312</span></p></div></div>', '2026-11-21').list[0].address.length);
     assert.strictEqual(uzun, 400);
     assert.deepStrictEqual(durum.hata, []);
+    await ctx.close();
+  });
+
+  await dene('renk: Kırmızı seçilince koyu ve açık temada uygulanır, hatırlanır; dolu düğmelerde beyaz yazı okunur', async () => {
+    const { ctx, page } = await sayfaAc({ saat: '2026-11-23T14:00:00+03:00', cevap: () => YAPAY });
+    await page.waitForSelector('#list .ph');
+    const oran = () => page.evaluate(() => {
+      const L = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => x / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      return ['#micBtn', '#daySeg button.sel', '#list .p-act a.call'].map(q => { const e = document.querySelector(q), cs = getComputedStyle(e), a = L(cs.backgroundColor), b = L(cs.color); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); });
+    });
+    for (const tema of ['dark', 'light']) for (const renk of ['green', 'red']) {
+      await ayar(page, 'lookCard');
+      await page.click('#themeSeg button[data-v="' + tema + '"]'); await page.click('#accentSeg button[data-v="' + renk + '"]');
+      assert.strictEqual(await page.getAttribute('html', 'data-accent'), renk === 'red' ? 'red' : null);
+      await page.click('#appTabs button[data-tab="liste"]');
+      (await oran()).forEach(o => assert.ok(o >= 4.5, tema + ' ' + renk + ' karşıtlık ' + o.toFixed(2)));
+      // "eczaneler açık" notu renk seçiminden bağımsız yeşil kalır (kırmızıyken uyarı sanılmasın)
+      const k = await page.evaluate(() => getComputedStyle(document.getElementById('openBox')).borderColor.match(/\d+/g).map(Number));
+      assert.ok(k[1] > k[0], tema + ' ' + renk + ' not rengi ' + k);
+    }
+    await page.reload(); await page.waitForSelector('#list .ph');
+    assert.strictEqual(await page.getAttribute('html', 'data-accent'), 'red');                // ilk boyamada da kırmızı
+    await ayar(page, 'lookCard');
+    assert.strictEqual(await page.getAttribute('#accentSeg button[data-v="red"]', 'aria-pressed'), 'true');
     await ctx.close();
   });
 
