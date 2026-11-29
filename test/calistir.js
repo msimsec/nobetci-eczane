@@ -25,6 +25,8 @@ const sunucu = http.createServer((q, r) => {
 
 // Capacitor taklidi: uygulama yerel HTTP yolunu (CapacitorHttp) kullanır.
 const CAP = () => {
+  // Açılış animasyonu testlerde oynamaz (ekranı 1,75 sn kapatır, sahte saatle hiç bitmez); kendi testi bu işareti koymaz.
+  if (!window.__acilisOynasin) { try { sessionStorage.setItem('nobetciEczane_acilis', '1'); } catch (e) {} }
   window.Capacitor = { isNativePlatform: () => true, Plugins: { CapacitorHttp: {
     get: async o => { const r = await fetch(o.url); return { status: r.status, data: await r.text() }; }
   } } };
@@ -753,6 +755,38 @@ const CAP = () => {
     await page.fill('#searchInput', 'cinnah'); await page.waitForSelector('#resultBox:not([hidden])');
     assert.strictEqual(await page.locator('#list .sub-head').count(), 0);                    // aramada yok
     await ctx.close();
+  });
+
+  await dene('açılış animasyonu: uygulamada oturumda bir kez oynar, dokununca atlanır, seçili renge döner; tarayıcıda yok', async () => {
+    const ctx = await tarayici.newContext({ viewport: { width: 390, height: 800 }, timezoneId: 'Europe/Istanbul' });
+    const page = await ctx.newPage(); const hata = []; page.on('pageerror', e => hata.push(String(e)));
+    await ctx.addInitScript(() => { window.__acilisOynasin = true; localStorage.setItem('nobetciEczane_accent_v1', 'red'); });
+    await ctx.addInitScript(CAP);
+    await ctx.route('https://www.aeo.org.tr/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: JSON.stringify({ status: 'success', html: YAPAY }) }));
+    await page.goto(adres);
+    assert.strictEqual(await page.locator('#acilis').isVisible(), true);
+    assert.strictEqual(await metin(page, '#acilis .ac-title'), 'Ankara Nöbetçi Eczane');
+    await page.waitForSelector('#acilis', { state: 'detached', timeout: 6000 });             // kendiliğinden biter
+    assert.strictEqual(await page.evaluate(() => document.documentElement.classList.contains('acilis')), false);
+    await page.waitForSelector('#list .ph');
+    await page.reload(); await page.waitForSelector('#list .ph');                            // aynı oturumda yeniden oynamaz
+    assert.strictEqual(await page.locator('#acilis').count(), 0);
+    // Yeni oturum: başta yeşil (telefonun durağan açılış ekranı), sonra seçili renk; dokununca hemen kalkar
+    const p2 = await ctx.newPage(); await p2.goto(adres);
+    const renk = t => p2.evaluate(t => { window.__acilisCiz(t); return document.querySelector('#acilis .ac-s0').getAttribute('stop-color'); }, t);
+    assert.strictEqual(await renk(0), 'rgb(40,173,124)');
+    assert.strictEqual(await renk(1000), 'rgb(232,51,79)');
+    const t0 = Date.now(); await p2.locator('#acilis').dispatchEvent('pointerdown');
+    await p2.waitForSelector('#acilis', { state: 'detached', timeout: 3000 });
+    assert.ok(Date.now() - t0 < 1500, 'dokununca atlanmadı');
+    await ctx.close();
+    const c3 = await tarayici.newContext(); const p3 = await c3.newPage(); await p3.goto(adres);   // tarayıcı: Capacitor yok
+    assert.strictEqual(await p3.locator('#acilis').count(), 0);
+    const c4 = await tarayici.newContext({ reducedMotion: 'reduce' }); const p4 = await c4.newPage();   // hareketi azalt
+    await p4.addInitScript(() => { window.__acilisOynasin = true; }); await p4.addInitScript(CAP); await p4.goto(adres);
+    assert.strictEqual(await p4.locator('#acilis').count(), 0);
+    await c3.close(); await c4.close();
+    assert.deepStrictEqual(hata, []);
   });
 
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {
