@@ -13,7 +13,7 @@ Ankara ve Kırıkkale için ilçe seçilince o günün nöbetçi eczanelerini li
 - `arsiv/diger-iller/`: Ankara dışındaki iller için yapılan çalışma (Kayseri / Mersin kaynak kodu, örnekleri, testleri; 60 eczacı odasının tarama sonucu; bakılan API'ler). Uygulamaya ve teste dahil değildir.
 - `site-ankaraeczane/`: uygulamanın sitesi (`index.html`, `gizlilik.html`); `firebase.json` ile Firebase Hosting'e yayımlanır. Uygulamanın kendisi (`www/`) Firebase'e gitmez.
 - `android/`: `npx cap add android` ile kullanıcının bilgisayarında üretilir; depoya konmaz (`.gitignore`). Android'e özgü her şey `android-ek/` ve `scripts/android-ek.js` üzerinden gider.
-- Sürüm: `package.json` → `version`. `index.html` içindeki `APP_VERSION` aynı olmalıdır (test denetler).
+- Sürüm: `package.json` → `version`. `index.html` içindeki `APP_VERSION` aynı olmalıdır (test denetler). Güncel: **0.2.0** (2026-11-29, kullanıcı "sürüm yükselt" dedi, numara söylemedi; 0.1.0'dan bir basamak artırıldı. `package-lock.json` da güncellenir). Mağaza sürümü ayrıca konuşulacak.
 - Uygulama adı "Ankara Nöbetçi Eczane" (`capacitor.config.json` → `appName`; `android-ek.js` bunu Android'in `strings.xml`'ine yazar). Ana ekranda simgenin altında "Ank Nöbetçi Eczane" yazar (`package.json` → `simgeAdi` → `title_activity_main`; kullanıcı, 2026-11-25). Uygulama kimliği `app.simsec.eczane` değişmedi (değişirse telefonda ayrı bir uygulama olarak kurulur).
 
 ## Kararlar (kullanıcı)
