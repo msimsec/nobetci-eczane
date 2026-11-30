@@ -667,19 +667,19 @@ function acilisKapat(){
       <details>
         <summary>Sesli arama ve sesli okuma</summary>
         <p>Arama kutusunun yanındaki <b>mikrofon</b> düğmesine basıp cadde ya da mahalle adını söyleyin. Sonuç ekrana gelir; <b>Sonucu sesli oku</b> açıksa sesli de okunur.</p>
-        <p>Okumayı kesmek için sonuç satırındaki <b>kare (durdur)</b> düğmesine basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz; <b>Sesi dene</b> düğmesi seçtiğiniz hızı dinletir.</p>
+        <p>Okumayı kesmek için sonuç satırındaki <b>kare (durdur)</b> düğmesine basın. Aynı yerdeki hoparlör düğmesi sonucu yeniden okur. Son sesli aramanız hatırlanır: uygulamayı yeniden açtığınızda aynı arama ekrana gelir (aramayı ✕ ile kapatınca ya da ilçe seçince unutulur). Mikrofonu, sesli okumayı ve konuşma hızını Ayarlar → <b>Sesli arama</b> bölümünden ayarlayabilirsiniz; <b>Sesi dene</b> düğmesi seçtiğiniz hızı dinletir.</p>
         <p>Mikrofon düğmesi görünmüyorsa ya ayardan kapatılmıştır ya da telefonunuzda ses tanıma yoktur. “Telefonda Türkçe ses yüklü değil” uyarısı çıkarsa telefonun Ayarlar → Metin okuma bölümünden Türkçe sesi indirin. Uygulama mikrofon izni istemez; telefonun kendi ses tanıma penceresi açılır.</p>
       </details>
       <details>
         <summary>Bana en yakın eczaneyi nasıl bulurum?</summary>
         <p><b>Konumuma en yakın nöbetçi</b> düğmesi, seçili şehre ve ilçeye bakmadan size en yakın beş eczaneyi gösterir; ilçe seçimi <b>Tüm ilçeler</b>'e döner. Liste başlığındaki <b>Yakına göre</b> düğmesi ise bütün listeyi yakından uzağa sıralar ve her kartta mesafeyi yazar.</p>
-        <p>İlk kullanımda telefon konum izni ister. Mesafeler kuş uçuşudur; yol mesafesi daha uzun olabilir. Konumunuz yalnız bu telefonda hesap için kullanılır, saklanmaz, hiçbir yere gönderilmez.</p>
+        <p>İlk kullanımda telefon konum izni ister. Telefonunuzun konumu kapalıysa uygulama bunu söyler ve <b>Konumu aç</b> düğmesiyle ayar ekranını açar; konumu açıp dönünce arama kendiliğinden sürer. Mesafeler kuş uçuşudur; yol mesafesi daha uzun olabilir. Konumunuz yalnız bu telefonda hesap için kullanılır, saklanmaz, hiçbir yere gönderilmez.</p>
         <p>Ankara ve Kırıkkale dışındaysanız uygulama bunu söyler. Haritadaki yeri bilinmeyen eczane sıralamada sona düşer. Bu düğmeleri Ayarlar → <b>Konum</b> bölümünden kapatabilirsiniz.</p>
       </details>
       <details>
         <summary>Ana ekran widget'ı nasıl eklenir?</summary>
-        <p>Ana ekranda boş bir yere uzun basın, <b>Widget'lar</b>'ı açın ve <b>Ankara Nöbetçi Eczane</b>'yi bulun. İki widget vardır: tek simgelik küçük olan (köşesinde kırmızı <b>konum</b> işareti olan simge) ve ince şerit (sağında <b>harita</b> düğmesi).</p>
-        <p>Küçük widget'a ya da şeritteki harita düğmesine dokununca uygulama açılır, konumunuza en yakın nöbetçi eczaneyi bulur ve yol tarifini harita uygulamasında açar. Şeridin yazılı kısmına dokunmak uygulamayı listeyle açar. Konum yalnız o an kullanılır; widget arka planda konum almaz.</p>
+        <p>Ana ekranda boş bir yere uzun basın, <b>Widget'lar</b>'ı açın ve <b>Ankara Nöbetçi Eczane</b>'yi bulun. Dört widget vardır: tek simgelik kırmızı <b>yol tarifi</b> düğmesi (1×1), simge ile <b>En yakın eczane</b> düğmesi (2×1), simge ile <b>mikrofon</b> düğmesi (2×1) ve ince şerit (4×1, sağında <b>harita</b> düğmesi).</p>
+        <p>Yol tarifi, <b>En yakın eczane</b> ya da harita düğmesine dokununca uygulama açılır, konumunuza en yakın nöbetçi eczaneyi bulur ve yol tarifini harita uygulamasında açar. Mikrofon düğmesi uygulamayı açıp sesli aramayı başlatır; cadde ya da mahalle adını söyleyin. Widget'taki uygulama simgesine dokunmak uygulamayı listeyle açar. Konum yalnız o an kullanılır; widget arka planda konum almaz.</p>
       </details>
       <details>
         <summary>Karttaki düğmeler ne işe yarar?</summary>
@@ -806,7 +806,7 @@ function escapeHtml(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 const LS = {
-  theme:'nobetciEczane_theme_v1', accent:'nobetciEczane_accent_v1', sel:'nobetciEczane_sel_v1', start:'nobetciEczane_start_v1', def:'nobetciEczane_def_v1',
+  theme:'nobetciEczane_theme_v1', accent:'nobetciEczane_accent_v1', voice:'nobetciEczane_voice_v1', sel:'nobetciEczane_sel_v1', start:'nobetciEczane_start_v1', def:'nobetciEczane_def_v1',
   mic:'nobetciEczane_mic_v1', speak:'nobetciEczane_speak_v1', near:'nobetciEczane_near_v1', rate:'nobetciEczane_rate_v1', loc:'nobetciEczane_loc_v1', nav:'nobetciEczane_nav_v1',
   cache:'nobetciEczane_cache_v1'
 };
@@ -1249,8 +1249,40 @@ function nearResult(pt){
   const speech = 'Size en yakın nöbetçi eczane ' + kmSpeech(f.km) + ' uzaklıkta: ' + speechName(f.p) + '. Adres: ' + speechAddr(f.p) + '.';
   searchRes = { q: '', mode: 'near', items: near, speech, here: true };
 }
-function nearMe(){
+// Telefonun konumu (GPS) kapalı mı: uygulamadaki eklenti söyler. Kapalıyken konum isteği uzun süre bekleyip sonuçsuz kalıyordu
+// (kullanıcının telefon testi, 2026-11-30); önce buna bakılır, kapalıysa "Konumu aç" düğmesiyle ayar ekranı açılır.
+function konumPlugin(){ return (NATIVE_APP && window.Capacitor.Plugins && window.Capacitor.Plugins.Konum) || null; }
+async function locIsOff(){
+  const K = konumPlugin();
+  if(!K || !K.durum) return false;
+  try{ const r = await K.durum(); return !!(r && r.acik === false); }catch(e){ return false; }
+}
+let locWait = '';               // konumun açılması bekleniyor: 'near' | 'sort' (uygulama öne gelince kendiliğinden sürdürülür)
+function locOffShow(kind){
+  locWait = kind;
+  if(kind === 'near'){
+    geoSeq++; clearTimeout(typeTimer); stopSpeak();
+    query = ''; $('searchInput').value = ''; $('searchClear').hidden = true;
+    searchRes = { q: '', mode: 'none', items: [], speech: '', here: true, locOff: true, msg: 'Telefonunuzun konumu kapalı.' };
+    render();
+  } else toast('Telefonunuzun konumu kapalı. Açıp yeniden deneyin.');
+}
+async function locOpenSettings(){
+  const K = konumPlugin();
+  if(K && K.ac){ try{ await K.ac(); return; }catch(e){} }
+  toast('Konumu telefonun ayarlarından açın');
+}
+// Kullanıcı ayarlardan dönünce: konum açıldıysa bekleyen iş sürdürülür.
+async function locResume(){
+  if(!locWait) return;
+  if(await locIsOff()) return;
+  const k = locWait; locWait = '';
+  if(k === 'near') nearMe(); else toggleSort();
+}
+async function nearMe(){
   if(!V()){ widgetGo = false; toast('Liste henüz yüklenmedi'); return; }
+  if(await locIsOff()){ locOffShow('near'); return; }                // widgetGo korunur: konum açılınca yol tarifi yine açılır
+  locWait = ''; lastVoiceForget();
   const seq = ++geoSeq;
   clearTimeout(typeTimer); stopSpeak();
   query = ''; $('searchInput').value = ''; $('searchClear').hidden = true;
@@ -1294,6 +1326,8 @@ function getPos(){
 }
 async function toggleSort(){
   if(sortNear){ sortNear = false; render(); return; }
+  if(await locIsOff()){ locOffShow('sort'); locOpenSettings(); return; }
+  locWait = '';
   $('sortBtn').disabled = true;
   try{ myPos = await getPos(); sortNear = true; }
   catch(err){ toast(err && err.code === 1 ? 'Konum izni verilmedi' : 'Konum alınamadı'); }
@@ -1366,6 +1400,12 @@ async function goDirections(p){
 }
 async function widgetAction(ac){
   closePicker(); showView('liste');
+  if(ac === 'ses'){                                              // mikrofonlu widget: sesli arama başlar
+    if(viewDay === 1) setDay(0);
+    await micInit();                                             // açılışta ses tanıma denetimi henüz bitmemiş olabilir
+    if(!micAvail || lsGet(LS.mic, '1') !== '1'){ toast(micAvail ? 'Mikrofon düğmesi kapalı. Ayarlar → Sesli arama’dan açabilirsiniz.' : 'Bu telefonda ses tanıma bulunamadı'); return; }
+    micListen(); return;
+  }
   if(ac !== 'enyakin') return;
   if(!locAvail() || lsGet(LS.loc, '1') !== '1'){ toast('Konum düğmeleri kapalı. Ayarlar → Konum’dan açabilirsiniz.'); return; }
   if(viewDay === 1) setDay(0);
@@ -1380,11 +1420,13 @@ async function widgetPull(){
   const W = widgetPlugin();
   if(!W || widgetBusy) return;
   widgetBusy = true;
+  let istek = false;
   try{
     const r = await W.bekleyen();
-    if(r && r.ac){ if(typeof acilisKapat === 'function') acilisKapat(); await widgetAction(r.ac); }   // widget'tan açılışta animasyon oynamaz
+    if(r && r.ac){ istek = true; if(typeof acilisKapat === 'function') acilisKapat(); await widgetAction(r.ac); }   // widget'tan açılışta animasyon oynamaz
   }catch(e){}
   widgetBusy = false;
+  if(!istek) lastVoiceRestore();                                 // widget isteği yoksa son sesli arama gösterilebilir
 }
 function reportHref(p, to){
   const vd = V(), gun = vd && vd.duty ? dateLabel(new Date(vd.duty + 'T12:00:00')) : '';
@@ -1448,7 +1490,20 @@ async function micListen(){
 function voiceResult(text){
   const t = text.slice(0, 80);
   query = t; $('searchInput').value = t; $('searchClear').hidden = false;
+  lsSet(LS.voice, JSON.stringify({ q: t, city: selCity }));      // son sesli arama hatırlanır (açılışta yeniden gösterilir)
   runSearch(t, { full: true, voice: true });
+}
+// Son sesli arama: şehir / ilçe seçimi gibi hatırlanır (kullanıcı, 2026-11-30). Arama kapatılınca, yazılınca, ilçe seçilince
+// ya da "en yakın"a basılınca unutulur. Açılışta sessizce yeniden yapılır (sesli okunmaz).
+function lastVoiceForget(){ try{ localStorage.removeItem(LS.voice); }catch(e){} }
+function lastVoiceRestore(){
+  if(lsGet(LS.start, 'last') !== 'last' || searchRes || query || widgetBusy || widgetGo || !data) return;
+  const v = lsJson(LS.voice, null);
+  if(!v || typeof v.q !== 'string' || !v.q.trim() || !CITIES.includes(v.city)){ return; }
+  if(v.city !== selCity){ selCity = v.city; selDist = ALL; syncSource(); if(!data) return; }
+  query = v.q.slice(0, 80); $('searchInput').value = query; $('searchClear').hidden = false;
+  runSearch(query, { full: true });
+  lsSet(LS.voice, JSON.stringify({ q: query, city: selCity }));  // runSearch öncesi temizlenmiş olabilir
 }
 
 function speakRate(){ const r = parseFloat(lsGet(LS.rate, '1')); return (r >= 0.5 && r <= 2) ? r : 1; }
@@ -1709,7 +1764,10 @@ function render(){
       list.innerHTML = '<div class="empty"><b>Adreste eşleşen nöbetçi yok</b>“' + escapeHtml(searchRes.q) + '” için en yakın nöbetçi eczaneye bakabilirsiniz.<br><button class="btn primary" type="button" id="nearBtn">En yakını bul</button></div>';
       $('nearBtn').onclick = () => runSearch(query, { full: true });
     } else if(searchRes && searchRes.here){
-      list.innerHTML = '<div class="empty"><b>En yakın eczane gösterilemedi</b>Şehir ve ilçe seçerek listeye bakabilirsiniz.</div>';
+      if(searchRes.locOff){
+        list.innerHTML = '<div class="empty"><b>Telefonunuzun konumu kapalı</b>En yakın nöbetçi eczaneyi bulmak için konumu açın; açınca arama kendiliğinden sürer.<br><button class="btn primary" type="button" id="locOnBtn">Konumu aç</button></div>';
+        $('locOnBtn').onclick = locOpenSettings;
+      } else list.innerHTML = '<div class="empty"><b>En yakın eczane gösterilemedi</b>Şehir ve ilçe seçerek listeye bakabilirsiniz.</div>';
     } else if(searchRes){
       list.innerHTML = '<div class="empty"><b>Sonuç yok</b>Başka bir cadde ya da mahalle adı deneyin.</div>';
     } else {
@@ -1910,7 +1968,7 @@ function showView(tab){
 
 /* ---------- Olaylar ---------- */
 function saveSel(){ lsSet(LS.sel, JSON.stringify({ city: selCity, dist: selDist })); }
-function clearSearch(){ geoSeq++; query = ''; searchRes = null; $('searchInput').value = ''; $('searchClear').hidden = true; stopSpeak(); }
+function clearSearch(){ geoSeq++; locWait = ''; widgetGo = false; lastVoiceForget(); query = ''; searchRes = null; $('searchInput').value = ''; $('searchClear').hidden = true; stopSpeak(); }
 
 $('cityBtn').addEventListener('click', e => openPicker('Şehir', cityItems(), selCity, v => {
   if(v !== selCity){ selCity = v; selDist = ALL; }
@@ -1960,6 +2018,7 @@ $('speakBtn').addEventListener('click', () => { if(speaking) stopSpeak(); else i
 $('searchClear').addEventListener('click', () => { clearSearch(); render(); $('searchInput').focus(); });
 let typeTimer = null;
 $('searchInput').addEventListener('input', e => {
+  lastVoiceForget();
   query = e.target.value; $('searchClear').hidden = !query;
   clearTimeout(typeTimer);
   typeTimer = setTimeout(() => { if(query.trim().length >= 2) runSearch(query, { full: false }); else { geoSeq++; searchRes = null; render(); } }, 220);
@@ -1992,7 +2051,7 @@ if(window.matchMedia){
   if(mq.addEventListener) mq.addEventListener('change', applyTheme);
 }
 // Uygulama öne gelince liste eskiyse yenilenir (nöbet günü sabah değişir).
-document.addEventListener('visibilitychange', () => { if(!document.hidden){ render(); scheduleTurn(); load(false); } else stopSpeak(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ render(); scheduleTurn(); load(false); locResume(); } else stopSpeak(); });
 
 /* ---------- Açılış ---------- */
 (function init(){
@@ -2010,7 +2069,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden){ rend
   $('fbCard').hidden = !SUPPORT_EMAIL;
   if(SUPPORT_EMAIL){ $('fbBug').href = feedbackUrl('hata'); $('fbIdea').href = feedbackUrl('oneri'); }
   scheduleTurn();
-  load(false);
+  Promise.resolve(load(false)).then(lastVoiceRestore, () => {});      // son sesli arama, liste hazır olunca yeniden gösterilir
 
   if(NATIVE_APP){
     const P = window.Capacitor.Plugins || {};

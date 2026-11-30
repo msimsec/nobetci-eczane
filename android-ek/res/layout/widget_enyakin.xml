@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Küçük widget (1×1): yalnız uygulama simgesi (kullanıcı, 2026-11-29: "1×1 olsa, sadece iconlu olsa").
-     Dokununca en yakın nöbetçi eczaneye yol tarifi başlar. Uygulamanın kendi kısayolundan ayırt edilsin diye
-     köşesinde küçük kırmızı konum rozeti var. Zemin yok: ana ekranda simge gibi durur. -->
+<!-- Küçük widget (1×1): kırmızı kare içinde yol tarifi işareti (kullanıcı, 2026-11-30: taslaklardaki B).
+     Uygulamanın kısayolundan açıkça farklı durur. Dokununca en yakın nöbetçi eczaneye yol tarifi başlar. Zemin yok. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/w_git"
     android:layout_width="match_parent"
@@ -9,29 +8,16 @@
     android:contentDescription="@string/widget_git_aciklama">
 
     <FrameLayout
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_gravity="center">
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_kare">
 
         <ImageView
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            android:layout_gravity="top|start"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
             android:contentDescription="@null"
-            android:src="@mipmap/ic_launcher" />
-
-        <FrameLayout
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_gravity="bottom|end"
-            android:background="@drawable/widget_rozet">
-
-            <ImageView
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/widget_konum" />
-        </FrameLayout>
+            android:src="@drawable/widget_yon" />
     </FrameLayout>
 </FrameLayout>

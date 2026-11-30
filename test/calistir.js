@@ -832,6 +832,65 @@ const CAP = () => {
     await s.ctx.close();
   });
 
+  await dene('konum kapalıysa beklemeden söylenir, "Konumu aç" ayarı açar, konum açılınca arama kendiliğinden sürer', async () => {
+    const ctx = await tarayici.newContext({ viewport: { width: 390, height: 800 }, timezoneId: 'Europe/Istanbul', geolocation: { latitude: 39.969, longitude: 32.831 }, permissions: ['geolocation'] });
+    await ctx.addInitScript(CAP);
+    await ctx.addInitScript(() => { const k = window.__k = { acik: false, ayar: 0 }; window.Capacitor.Plugins.Konum = { durum: async () => ({ acik: k.acik }), ac: async () => { k.ayar++; } }; });
+    await ctx.route('https://www.aeo.org.tr/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: JSON.stringify({ status: 'success', html: YAPAY }) }));
+    const page = await ctx.newPage(); await page.clock.setFixedTime(new Date('2026-11-21T20:00:00+03:00')); await page.goto(adres);
+    await page.waitForSelector('#list .ph');
+    const t0 = Date.now(); await page.click('#locBtn');
+    await page.waitForSelector('#locOnBtn');
+    assert.ok(Date.now() - t0 < 3000, 'konum kapalıyken beklememeli');
+    assert.ok((await metin(page, '#resultBox')).includes('konumu kapalı'));
+    await page.click('#locOnBtn');
+    assert.strictEqual(await page.evaluate(() => window.__k.ayar), 1);
+    // Kullanıcı konumu açıp uygulamaya döner
+    await page.evaluate(() => { window.__k.acik = true; document.dispatchEvent(new Event('visibilitychange')); });
+    await page.waitForFunction(() => searchRes && searchRes.mode === 'near');
+    assert.strictEqual((await adlar(page)).length, 5);
+    // "Yakına göre" de konum kapalıyken ayarı açar
+    await page.click('#resultClose');
+    await page.evaluate(() => { window.__k.acik = false; });
+    await page.click('#sortBtn');
+    await page.waitForFunction(() => window.__k.ayar === 2);
+    assert.strictEqual(await page.evaluate(() => sortNear), false);
+    await ctx.close();
+  });
+
+  await dene('son sesli arama hatırlanır: uygulama yeniden açılınca aynı arama gelir; kapatılınca unutulur; ses widget\'ı dinlemeyi başlatır', async () => {
+    const ctx = await tarayici.newContext({ viewport: { width: 390, height: 800 }, timezoneId: 'Europe/Istanbul' });
+    await ctx.addInitScript(CAP);
+    await ctx.addInitScript(() => {
+      const k = window.__s = { dinle: 0, oku: [], soz: 'cinnah caddesi', bekleyen: '', haber: null };
+      window.Capacitor.Plugins.Ses = { durum: async () => ({ var: true }), dinle: async () => { k.dinle++; return { metin: k.soz }; }, oku: async o => { k.oku.push(o.metin); return { ok: true }; }, sus: async () => {}, addListener: () => {} };
+      window.Capacitor.Plugins.Widget = { bekleyen: async () => { const a = k.bekleyen; k.bekleyen = ''; return { ac: a }; }, addListener: (ad, fn) => { k.haber = fn; } };
+    });
+    await ctx.route('https://www.aeo.org.tr/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: JSON.stringify({ status: 'success', html: YAPAY }) }));
+    const page = await ctx.newPage(); await page.clock.setFixedTime(new Date('2026-11-21T20:00:00+03:00')); await page.goto(adres);
+    await page.waitForSelector('#list .ph'); await page.waitForSelector('#micBtn:not([hidden])');
+    await page.click('#micBtn');
+    await page.waitForFunction(() => searchRes && searchRes.mode === 'match');
+    assert.deepStrictEqual(await adlar(page), ['CİNNAH ÖRNEK ECZANESİ']);
+    const okunan = await page.evaluate(() => window.__s.oku.length);
+    assert.ok(okunan >= 1);
+    await page.reload();                                                                     // uygulama yeniden açılır
+    await page.waitForFunction(() => searchRes && searchRes.mode === 'match');
+    assert.strictEqual(await page.inputValue('#searchInput'), 'cinnah caddesi');
+    assert.deepStrictEqual(await adlar(page), ['CİNNAH ÖRNEK ECZANESİ']);
+    assert.strictEqual(await page.evaluate(() => window.__s.oku.length), 0);                 // açılışta sesli okunmaz
+    await page.click('#resultClose');                                                        // kapatınca unutulur
+    await page.reload(); await page.waitForSelector('#list .ph');
+    await page.waitForTimeout(300);
+    assert.strictEqual(await page.evaluate(() => searchRes), null);
+    assert.strictEqual((await adlar(page)).length, 5);
+    // Mikrofonlu widget: uygulama açıkken istek gelir, dinleme başlar ve sonuç gösterilir
+    await page.evaluate(() => { window.__s.soz = 'etlik'; window.__s.bekleyen = 'ses'; window.__s.haber(); });
+    await page.waitForFunction(() => window.__s.dinle === 1 && searchRes && searchRes.mode === 'match');
+    assert.strictEqual((await adlar(page))[0], 'ETLİK ECZANESİ');
+    await ctx.close();
+  });
+
   await dene('bozuk ya da boş cevapta "Liste alınamadı" ve ayrıntı görünür', async () => {
     let s = await sayfaAc({ saat: '2026-11-21T20:00:00+03:00', cevap: () => '<div class="baska-yapi">yok</div>' });
     await s.page.waitForSelector('#retryBtn');
