@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SesPlugin.class); // Sesli arama ve sesli yanıt
         registerPlugin(PaylasPlugin.class); // Paylaşma penceresi ve harita uygulaması seçimi
         registerPlugin(WidgetPlugin.class); // Ana ekran widget'larından gelen istek
+        registerPlugin(KonumPlugin.class); // Telefonun konumu açık mı; kapalıysa ayar ekranı
         WidgetPlugin.niyetGeldi(getIntent());
         super.onCreate(savedInstanceState);
     }

@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ana ekran widget'larının yazıları (ayrı dosya: Capacitor'ın strings.xml'ine dokunulmaz). -->
 <resources>
-    <string name="widget_enyakin_ad">En yakın nöbetçi</string>
+    <string name="widget_enyakin_ad">En yakın nöbetçi (simge)</string>
+    <string name="widget_enyakin2_ad">En yakın nöbetçi (düğme)</string>
+    <string name="widget_ses_ad">Sesli arama</string>
     <string name="widget_serit_ad">En yakın nöbetçi (şerit)</string>
     <string name="widget_enyakin_aciklama">Tek dokunuşla en yakın nöbetçi eczaneye yol tarifi</string>
+    <string name="widget_enyakin2_aciklama">Simge uygulamayı açar; düğme en yakın nöbetçi eczaneye yol tarifini açar</string>
+    <string name="widget_ses_aciklama">Mikrofona dokunun, cadde ya da mahalle adını söyleyin</string>
     <string name="widget_serit_aciklama">Harita düğmesi en yakın nöbetçi eczaneye yol tarifini açar</string>
     <string name="widget_baslik">Nöbetçi Eczane</string>
+    <string name="widget_en_yakin_eczane">En yakın eczane</string>
     <string name="widget_serit_baslik">En yakın nöbetçi eczane</string>
     <string name="widget_serit_alt">Dokunun, yol tarifi açılsın</string>
     <string name="widget_git_aciklama">En yakın nöbetçi eczaneye yol tarifi</string>
