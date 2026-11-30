@@ -39,3 +39,21 @@ Firebase projesi aynı: `gunluk-haftalik-rapor` (`.firebaserc`).
 
 `site-ankaraeczane/` içindeki bir dosya değişince: `firebase deploy --only hosting`. Uygulamadaki Ayarlar → Gizlilik bölümü ile
 `site-ankaraeczane/gizlilik.html` aynı şeyi anlatır; biri değişirse diğeri de güncellenir.
+
+## simsec.app (kök site)
+
+`site-simsec/` klasörü `simsec.app` adresindeki tanıtım sayfasıdır. İlk kurulum bir kez yapılır:
+
+1. **Firebase Console → Hosting → Başka site ekle.** Site kimliği olarak `simsec-app` yazın. Bu ad alınmışsa başka bir ad seçin ve `firebase.json` içindeki `"site": "simsec-app"` satırını aynı adla değiştirin.
+2. Bilgisayarda yayımlayın:
+
+   ```bash
+   firebase deploy --only hosting:simsec-app
+   ```
+
+   Sayfa önce `https://simsec-app.web.app` adresinde açılır; burada bakıp doğrulayın.
+3. **Firebase Console → o site → Özel alan adı ekle → `simsec.app`.** Firebase kök alan adı için kayıtlar gösterir (genelde bir ya da iki `A` kaydı ve bir `TXT` doğrulama kaydı).
+4. **Cloudflare → DNS**'e bu kayıtları ekleyin. Bulut simgesi **gri ("DNS only")** kalmalı; turuncu olursa Firebase sertifika alamaz. `simsec.app` için daha önce eklenmiş başka bir `A` / `CNAME` kaydı varsa çakışır, onu kaldırın.
+5. Sertifika gelene kadar (dakikalar ile birkaç saat arası) tarayıcı sertifika uyarısı verebilir; `ankaraeczane` kurulumunda da böyle olmuştu.
+
+Sonraki güncellemelerde yalnız 2. adım gerekir. `firebase deploy --only hosting` iki siteyi birlikte yayımlar.

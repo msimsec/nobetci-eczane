@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simsec uygulamaları</title>
+<meta name="description" content="simsec: Görev &amp; Not ve Ankara Nöbetçi Eczane. Günlük işler için sade Android uygulamaları.">
+<meta name="theme-color" content="#4B3FCF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="simsec uygulamaları">
+<meta property="og:description" content="Görev &amp; Not ve Ankara Nöbetçi Eczane: günlük işler için sade Android uygulamaları.">
+<meta property="og:url" content="https://simsec.app/">
+<link rel="icon" type="image/png" href="simge-gorevnot.png">
+<style>
+/* Yazı tipleri sitenin kendi dosyalarıdır (SIL OFL 1.1, lisansları fonts/ içinde): Google Fonts'a ya da başka bir yere istek gitmez. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url("fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url("fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url("fonts/figtree-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+/* Düzen fikri: düz indigo bir açılış bandı, banttan aşağı taşan iki telefon;
+   altında her uygulama için geniş, sırayla sağa-sola dönen birer bölüm. */
+:root {
+  --paper: #F6F4FD;
+  --card: #FFFFFF;
+  --ink: #1B1840;
+  --muted: #5B5878;
+  --line: #DEDAF3;
+  --band: #4B3FCF;
+  --on-band: #FFFFFF;
+  --mango: #FFCE6B;
+  --on-mango: #2A2160;
+  --accent-text: #4B3FCF;
+  --coral: #D93D42;
+  --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14122B; --card: #1E1B3D; --ink: #EFEDFB; --muted: #ABA7CC; --line: #322E5E;
+    --band: #2F2796; --accent-text: #FFCE6B; --coral: #FF7A7E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14122B; --card: #1E1B3D; --ink: #EFEDFB; --muted: #ABA7CC; --line: #322E5E;
+  --band: #2F2796; --accent-text: #FFCE6B; --coral: #FF7A7E;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-text); }
+:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.05; letter-spacing: -0.02em; }
+
+/* Üst bant */
+.band { background: var(--band); color: var(--on-band); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 0; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--on-band); text-decoration: none; letter-spacing: -0.03em; }
+.logo i { width: 14px; height: 14px; border-radius: 4px; background: var(--mango); display: block; transform: rotate(45deg); }
+.nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav-links a { color: var(--on-band); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 12px; border-radius: 10px; }
+.nav-links a:hover { background: rgba(255,255,255,.14); }
+.lang { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: var(--on-band); font: 700 14px var(--body); cursor: pointer; }
+.lang:hover { background: rgba(255,255,255,.14); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; align-items: end; padding: 48px 0 0; }
+.hero-copy { padding-bottom: 72px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 78px); font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--mango); }
+.hero p { margin: 0; font-size: 19px; max-width: 34em; color: rgba(255,255,255,.88); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; font: 700 16px var(--body); text-decoration: none; border: none; cursor: pointer; }
+.btn-mango { background: var(--mango); color: var(--on-mango); }
+.btn-mango:hover { filter: brightness(1.06); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { opacity: .9; }
+.btn[aria-disabled="true"] { background: transparent; color: var(--muted); border: 1.5px dashed var(--line); cursor: default; }
+
+/* Telefonlar */
+.phones { position: relative; height: 460px; margin-bottom: -90px; }
+.phone { position: absolute; width: 232px; height: 480px; border-radius: 36px; border: 9px solid #15122F; background: #15122F; overflow: hidden; box-shadow: 0 24px 50px rgba(15, 10, 60, .38); }
+.phones .p1 { left: 4%; top: 0; transform: rotate(-5deg); z-index: 2; }
+.phones .p2 { right: 2%; top: 46px; transform: rotate(6deg); }
+.app-visual .phone { position: relative; flex: none; }
+
+.phone img { display: block; width: 100%; height: 100%; border-radius: 26px; object-fit: cover; object-position: top; background: var(--card); }
+.shot-note { margin: 0; font-size: 13.5px; color: var(--muted); }
+.app-links { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.app-links a.more { font-weight: 700; }
+
+/* Bölümler */
+main.wrap { padding-top: 150px; }
+.section-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; max-width: 40em; }
+.section-head h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; }
+.section-head p { margin: 0; color: var(--muted); }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+.app:nth-of-type(even) .app-visual { order: 2; }
+.app-visual { display: flex; justify-content: center; padding: 28px; border-radius: 32px; background: var(--card); border: 1px solid var(--line); }
+.app-visual.tint-mango { background: var(--mango); border-color: transparent; }
+.app-visual.tint-band { background: var(--band); border-color: transparent; }
+.app-copy { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.app-id { display: flex; align-items: center; gap: 14px; }
+.app-id img { width: 64px; height: 64px; flex: none; border-radius: 16px; display: block; }
+.app-id h3 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; }
+.app-id span { display: block; font: 600 14px var(--body); color: var(--muted); letter-spacing: 0; margin-top: 6px; }
+.app-copy > p { margin: 0; max-width: 34em; }
+.features { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.features li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; }
+.features li::before { content: ""; width: 26px; height: 26px; border-radius: 9px; margin-top: 1px; background: var(--mango) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A2160' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.features b { display: block; }
+.features span { color: var(--muted); font-size: 16px; }
+
+/* Hakkında + iletişim */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 56px 0 72px; border-top: 1px solid var(--line); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.panel h2 { font-size: 30px; font-weight: 800; }
+.panel p { margin: 0; color: var(--muted); }
+.mail { font: 700 18px var(--body); word-break: break-all; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+footer .legal { display: flex; flex-direction: column; gap: 6px; }
+footer a { color: var(--muted); }
+.mails { display: flex; flex-direction: column; gap: 10px; }
+.mails small { display: block; color: var(--muted); font-weight: 600; font-size: 14px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { padding-bottom: 8px; }
+  .phones { height: 430px; max-width: 420px; width: 100%; margin-left: auto; margin-right: auto; }
+  .app, .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .app:nth-of-type(even) .app-visual { order: 0; }
+  main.wrap { padding-top: 130px; }
+}
+@media (max-width: 440px) {
+  .phones .p1 { left: 0; } .phones .p2 { right: 0; }
+  .phone { width: 196px; height: 410px; }
+  .phones { height: 380px; }
+  .app-visual .phone { width: 232px; height: 480px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phones .p1 { animation: settle1 .7s ease-out both; }
+  .phones .p2 { animation: settle2 .7s .08s ease-out both; }
+  @keyframes settle1 { from { transform: rotate(-9deg) translateY(18px); } to { transform: rotate(-5deg); } }
+  @keyframes settle2 { from { transform: rotate(10deg) translateY(18px); } to { transform: rotate(6deg); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Site">
+      <a class="logo" href="#top"><i></i>simsec</a>
+      <div class="nav-links">
+        <a href="#uygulamalar" data-i="nav_apps">Uygulamalar</a>
+        <a href="#hakkinda" data-i="nav_about">Hakkında</a>
+        <a href="#iletisim" data-i="nav_contact">İletişim</a>
+        <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+      </div>
+    </nav>
+
+    <div class="hero" id="top">
+      <div class="hero-copy">
+        <h1 data-i="hero_h1">Günlük işler için <em>sade</em> Android uygulamaları.</h1>
+        <p data-i="hero_p">Görevlerinizi ve notlarınızı düzenleyin, Ankara’da bu geceki nöbetçi eczaneyi sesinizle bulun. simsec uygulamaları tek bir işi iyi yapar ve yolunuza çıkmaz.</p>
+        <a class="btn btn-mango" href="#uygulamalar" data-i="hero_cta">Uygulamaları gör</a>
+      </div>
+
+      <div class="phones" aria-hidden="true">
+        <div class="phone p1"><img data-shot="gorevnot" src="ekran-gorevnot-tr.jpg" alt="" width="390" height="800"></div>
+        <div class="phone p2"><img src="ekran-eczane.jpg" alt="" width="390" height="800"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="section-head" id="uygulamalar">
+    <h2 data-i="apps_h2">Uygulamalar</h2>
+    <p data-i="apps_p">İkisi de yakında Google Play'de. Hesap açmazsınız, reklam yoktur; açık ve koyu tema ikisinde de var.</p>
+  </div>
+
+  <!-- GÖREV & NOT -->
+  <section class="app" id="gorev-not">
+    <div class="app-visual tint-mango">
+      <div class="phone"><img data-shot="gorevnot" data-alt="gn_alt" src="ekran-gorevnot-tr.jpg" alt="Görev &amp; Not: Görevler ekranı" width="390" height="800" loading="lazy"></div>
+    </div>
+    <div class="app-copy">
+      <div class="app-id">
+        <img src="simge-gorevnot.png" alt="" width="64" height="64">
+        <h3 data-i="gn_name">Görev &amp; Not<span>Günlük görevler, notlar ve haftalık rapor</span></h3>
+      </div>
+      <p data-i="gn_p">Günün görevlerini ve notlarını tek yerde tutan sade bir planlayıcı. Hesap ve internet gerekmez; yazdıklarınız telefonunuzda kalır.</p>
+      <ul class="features">
+        <li><div><b data-i="gn_f1">Gün gün görevler</b><span data-i="gn_f1d">Her gün için görev listesi, hafta satırı ve ilerleme çubuğu; tekrarlayan görevler ve renkli kategoriler.</span></div></li>
+        <li><div><b data-i="gn_f4">Hatırlatıcılar ve widget</b><span data-i="gn_f4d">Saatli görevlere hatırlatma; ana ekrandaki “Bugün” widget’ından uygulamayı açmadan işaretleme.</span></div></li>
+        <li><div><b data-i="gn_f2">Notlar ve haftalık rapor</b><span data-i="gn_f2d">Her güne notlar; haftanın özeti PDF ya da e-posta taslağı olarak hazır.</span></div></li>
+        <li><div><b data-i="gn_f3">Yedekleme</b><span data-i="gn_f3d">Otomatik tam yedek telefonunuzda; dosya olarak paylaşın, istediğinizde geri yükleyin.</span></div></li>
+      </ul>
+      <div class="app-links"><a class="btn btn-ink" data-play="gorevnot" href="#">Google Play'de aç</a><a class="more" href="https://tasknote.simsec.app/" data-i="more">Ayrıntılar ve görüntüler</a></div>
+    </div>
+  </section>
+
+  <!-- NÖBETÇİ ECZANE -->
+  <section class="app" id="nobetci-eczane">
+    <div class="app-visual tint-band">
+      <div class="phone"><img data-alt="ne_alt" src="ekran-eczane.jpg" alt="Ankara Nöbetçi Eczane: günün nöbetçi eczaneleri listesi" width="390" height="800" loading="lazy"></div>
+    </div>
+    <div class="app-copy">
+      <div class="app-id">
+        <img src="simge-eczane.png" alt="" width="64" height="64">
+        <h3 data-i="ne_name">Ankara Nöbetçi Eczane<span>Ankara ve Kırıkkale · seçin ya da söyleyin</span></h3>
+      </div>
+      <p data-i="ne_p">Gece yarısı eczane ararken menülerde kaybolmayın. İlçeyi seçin, bulunduğunuz caddeyi söyleyin ya da tek dokunuşla size en yakın nöbetçiyi bulun.</p>
+      <ul class="features">
+        <li><div><b data-i="ne_f1">İlçeye göre liste</b><span data-i="ne_f1d">Ankara ve Kırıkkale’de o günün nöbetçi eczaneleri; yakın ilçelerdekiler ve ertesi günün listesi de.</span></div></li>
+        <li><div><b data-i="ne_f2">Sesli arama</b><span data-i="ne_f2d">Cadde ya da mahalle adını söyleyin ya da yazın. Uygulama sonucu gösterir ve sesli yanıt verir.</span></div></li>
+        <li><div><b data-i="ne_f3">En yakın nöbetçi</b><span data-i="ne_f3d">Konumunuza en yakın nöbetçileri mesafesiyle gösterir; ana ekran widget’ıyla tek dokunuşla yol tarifi açılır.</span></div></li>
+      </ul>
+      <div class="app-links"><a class="btn btn-ink" data-play="eczane" href="#">Google Play'de aç</a><a class="more" href="https://ankaraeczane.simsec.app/" data-i="more">Ayrıntılar ve görüntüler</a></div>
+      <p class="shot-note" data-i="ne_note">Uygulama Türkçedir. Ankara Eczacı Odası’nın resmî uygulaması değildir; görüntüdeki eczaneler örnektir.</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="panel" id="hakkinda">
+      <h2 data-i="about_h">Hakkında</h2>
+      <p data-i="about_p1">simsec, her gün kullanılan küçük Android uygulamaları geliştirir. Her uygulama tek bir işe odaklanır ve ilk açılışta anlaşılır olacak şekilde tasarlanır. Uygulamalarda hesap, reklam ve izleme yoktur.</p>
+      <p data-i="about_p2">Yeni uygulamalar hazır olduğunda bu sayfaya eklenir.</p>
+    </div>
+    <div class="panel" id="iletisim">
+      <h2 data-i="contact_h">İletişim</h2>
+      <p data-i="contact_p">Bir hata mı buldunuz, bir özellik mi istiyorsunuz? Yazın, okuyoruz.</p>
+      <div class="mails" id="mail"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="legal">
+      <span>© <span id="year">2026</span> simsec.app</span>
+      <span data-i="foot">Google Play, Google LLC'nin ticari markasıdır.</span>
+    </div>
+    <div class="legal">
+      <a href="https://tasknote.simsec.app/gizlilik.html" data-i="pp_gn">Gizlilik politikası · Görev &amp; Not</a>
+      <a href="https://ankaraeczane.simsec.app/gizlilik.html" data-i="pp_ne">Gizlilik politikası · Ankara Nöbetçi Eczane</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* ====== BURAYI DOLDURUN ======
+   Uygulamalar henüz Google Play'de yayımlanmadı; yayımlanınca adresleri buraya yazılır (boşken düğme "yakında" der).
+   Görev & Not:           https://play.google.com/store/apps/details?id=app.simsec.tasknote
+   Ankara Nöbetçi Eczane: https://play.google.com/store/apps/details?id=app.simsec.eczane (kimlik mağazadan önce kesinleşecek) */
+var PLAY_LINKS = {
+  gorevnot: "",
+  eczane: ""
+};
+// İletişim: her uygulamanın kendi destek adresi (ikisi de çalışıyor). Tek bir genel adres istenirse CONTACT_EMAIL doldurulur.
+var CONTACT_EMAIL = "";
+var APP_EMAILS = [["gn_mail", "tasknote@simsec.app"], ["ne_mail", "ankaraeczane@simsec.app"]];
+/* ============================= */
+
+var EN = {
+  nav_apps: "Apps", nav_about: "About", nav_contact: "Contact",
+  hero_h1: "<em>Simple</em> Android apps for everyday things.",
+  hero_p: "Keep your tasks and notes in order, and find tonight's on-duty pharmacy in Ankara with your voice. simsec apps do one job well and stay out of your way.",
+  hero_cta: "See the apps",
+  apps_h2: "Apps", apps_p: "Both are coming soon to Google Play. No account, no ads; both support light and dark themes.",
+  gn_name: "Task &amp; Note<span>Daily tasks, notes and a weekly report</span>",
+  gn_p: "A simple planner that keeps your daily tasks and notes in one place. No account and no internet needed; what you write stays on your phone.",
+  gn_f1: "Tasks, day by day", gn_f1d: "A task list for each day with a week strip and a progress bar; repeating tasks and color-coded categories.",
+  gn_f4: "Reminders and widget", gn_f4d: "Reminders for timed tasks; check tasks off from the “Today” home screen widget without opening the app.",
+  gn_f2: "Notes and weekly report", gn_f2d: "Notes for each day; the week's summary is ready as a PDF or an email draft.",
+  gn_f3: "Backup", gn_f3d: "Automatic full backup on your phone; share it as a file and restore whenever you need.",
+  gn_alt: "Task & Note: the Tasks screen",
+  ne_name: "Ankara Nöbetçi Eczane<span>Ankara and Kırıkkale · pick it or say it</span>",
+  ne_p: "No digging through menus when you need a pharmacy at midnight. Pick the district, say the street you are on, or find the nearest on-duty pharmacy with one tap.",
+  ne_f1: "List by district", ne_f1d: "Today's on-duty pharmacies in Ankara and Kırıkkale, plus nearby districts and the next day's list.",
+  ne_f2: "Voice search", ne_f2d: "Say or type a street or neighborhood name. The app shows the result and reads it aloud.",
+  ne_f3: "Nearest on duty", ne_f3d: "Shows the on-duty pharmacies nearest to you with distances; a home screen widget opens directions with one tap.",
+  ne_note: "The app is in Turkish. It is not the official app of the Ankara Chamber of Pharmacists; the pharmacies in the screenshot are examples.",
+  ne_alt: "Ankara Nöbetçi Eczane: the list of today's on-duty pharmacies",
+  more: "Details and screenshots",
+  play: "Open on Google Play", play_soon: "Coming soon to Google Play",
+  about_h: "About",
+  about_p1: "simsec builds small Android apps for everyday use. Each app focuses on one job and is designed to make sense the first time you open it. The apps have no accounts, no ads and no tracking.",
+  about_p2: "New apps are added to this page as they are released.",
+  contact_h: "Contact", contact_p: "Found a bug or want a feature? Write to us. We read everything.",
+  gn_mail: "Task & Note", ne_mail: "Ankara Nöbetçi Eczane",
+  pp_gn: "Privacy policy · Task &amp; Note", pp_ne: "Privacy policy · Ankara Nöbetçi Eczane",
+  foot: "Google Play is a trademark of Google LLC."
+};
+var TR = { play: "Google Play'de aç", play_soon: "Yakında Google Play'de", gn_mail: "Görev & Not", ne_mail: "Ankara Nöbetçi Eczane",
+  gn_alt: "Görev & Not: Görevler ekranı", ne_alt: "Ankara Nöbetçi Eczane: günün nöbetçi eczaneleri listesi" };
+var nodes = document.querySelectorAll("[data-i]");
+nodes.forEach(function (n) { var k = n.getAttribute("data-i"); if (!(k in TR)) TR[k] = n.innerHTML; });
+
+function setLang(lang) {
+  var dict = lang === "en" ? EN : TR;
+  document.documentElement.lang = lang;
+  nodes.forEach(function (n) { var k = n.getAttribute("data-i"); if (dict[k] != null) n.innerHTML = dict[k]; });
+  document.querySelectorAll("[data-play]").forEach(function (a) {
+    var url = PLAY_LINKS[a.getAttribute("data-play")];
+    if (url) { a.href = url; a.removeAttribute("aria-disabled"); a.textContent = dict.play; }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = dict.play_soon; }
+  });
+  // Görev & Not'un ekran görüntüsü dile göre değişir (uygulama iki dilli); görsellerin alt metinleri de.
+  document.querySelectorAll("img[data-shot]").forEach(function (g) { g.src = "ekran-" + g.getAttribute("data-shot") + "-" + (lang === "en" ? "en" : "tr") + ".jpg"; });
+  document.querySelectorAll("img[data-alt]").forEach(function (g) { g.alt = dict[g.getAttribute("data-alt")] || ""; });
+  var mail = document.getElementById("mail");
+  mail.textContent = "";
+  var adres = function (ad, etiket) {
+    var d = document.createElement("div");
+    if (etiket) { var k = document.createElement("small"); k.textContent = etiket; d.appendChild(k); }
+    var m = document.createElement("a"); m.className = "mail"; m.href = "mailto:" + ad; m.textContent = ad; d.appendChild(m);
+    mail.appendChild(d);
+  };
+  if (CONTACT_EMAIL) adres(CONTACT_EMAIL, "");
+  else APP_EMAILS.forEach(function (e) { adres(e[1], dict[e[0]]); });
+  var btn = document.getElementById("langBtn");
+  btn.textContent = lang === "en" ? "TR" : "EN";
+  btn.setAttribute("aria-label", lang === "en" ? "Türkçeye geç" : "Switch to English");
+  document.title = lang === "en" ? "simsec apps" : "simsec uygulamaları";
+  try { localStorage.setItem("simsec-lang", lang); } catch (e) {}
+}
+var saved = null;
+try { saved = localStorage.getItem("simsec-lang"); } catch (e) {}
+var start = saved || ((navigator.language || "tr").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+setLang(start);
+document.getElementById("langBtn").addEventListener("click", function () {
+  setLang(document.documentElement.lang === "en" ? "tr" : "en");
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
